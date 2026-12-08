@@ -1,7 +1,7 @@
 {
-  "name": "mr-kinako-visiting-card",
+  "name": "mk-personal-page",
   "private": true,
-  "version": "1.4.7-rc.3",
+  "version": "1.4.9",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,9 +9,10 @@
     "build:watch": "concurrently \"vite build --watch\" \"vite preview\"",
     "preview": "vite preview",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "checks": "concurrently \"prettier --check .\" \"steiger ./src\" \"eslint .\""
   },
   "devDependencies": {
+    "@feature-sliced/steiger-plugin": "^0.8.2",
     "@types/node": "^26.6.4",
     "@types/pg": "^8.23.1",
     "@types/react": "^19.2.17",
@@ -22,6 +23,7 @@
     "dotenv": "^18.0.5",
     "prettier": "^3.9.6",
     "sass": "^1.101.0",
+    "steiger": "^0.10.0",
     "typescript": "^6.0.3",
     "vite": "^8.0.16"
   },
