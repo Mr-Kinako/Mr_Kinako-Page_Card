@@ -1,17 +1,7 @@
 // src/shared/lib/i18n/I18nProvider.tsx
 
-import {
-  createContext,
-  useContext,
-  useState,
-  useEffect,
-  useCallback,
-  type ReactNode
-} from "react";
-import {
-  translations,
-  type Locale
-} from "@/shared/lib/i18n";
+import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from "react";
+import { translations, type Locale } from "@/shared/lib/i18n";
 
 interface I18nContextValue {
   locale: Locale;

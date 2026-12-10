@@ -95,4 +95,4 @@ export function Application() {
       </BrowserRouter>
     </div>
   );
-};
+}

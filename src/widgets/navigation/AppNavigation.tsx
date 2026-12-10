@@ -12,9 +12,9 @@ export const AppNavigation = ({
   isFoxyBoard,
   isKinland,
 }: {
-  isMedia: boolean,
-  isFoxyBoard: boolean,
-  isKinland: boolean,
+  isMedia: boolean;
+  isFoxyBoard: boolean;
+  isKinland: boolean;
 }) => {
   const { t } = useTranslation();
 
