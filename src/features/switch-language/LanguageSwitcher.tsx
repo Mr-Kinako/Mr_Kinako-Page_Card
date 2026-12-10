@@ -1,7 +1,7 @@
 import { useTranslation } from "@/shared/lib/i18n";
-import styles from "./LangSwitcher.module.scss";
+import styles from "./LanguageSwitcher.module.scss";
 
-export const LangSwitcher = () => {
+export const LanguageSwitcher = () => {
   const { locale, setLocale } = useTranslation();
 
   const toggle = () => {
