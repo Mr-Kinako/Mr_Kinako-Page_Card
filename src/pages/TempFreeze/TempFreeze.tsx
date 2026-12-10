@@ -1,7 +1,7 @@
 // src/pages/TempFreeze/TempFreeze.tsx
 
 import React, { useState, useEffect } from 'react';
-import { githubLink } from "@/shared/config/app";
+import { appData } from "@/shared/config/app";
 import styles from './TempFreeze.module.scss';
 
 export const TempFreeze: React.FC = () => {
@@ -59,7 +59,7 @@ export const TempFreeze: React.FC = () => {
         <footer className={styles.footer}>
           <span className={styles.copyright}>&copy; 2026</span>
           <a
-            href={githubLink}
+            href={appData.githubLink}
             className={styles.link}
             target="_blank"
             rel="noopener noreferrer"

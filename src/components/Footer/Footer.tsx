@@ -1,6 +1,6 @@
 import { useTranslation } from "@/i18n";
 import styles from "./Footer.module.scss";
-import { githubLink } from "@/shared/config/app";
+import { appData } from "@/shared/config/app";
 
 const years: string = `${new Date().getFullYear()}`;
 const ownerNickname: string = "Mr_Kinako";
@@ -63,7 +63,7 @@ export const Footer = () => {
 
       <p className={styles.license}>
         {t("footer.license")} •{" "}
-        <a className={styles.sourceCode} href={githubLink} target="_blank" rel={rel}>
+        <a className={styles.sourceCode} href={appData.githubLink} target="_blank" rel={rel}>
           {t("footer.sourceCode")}
         </a>
       </p>
