@@ -16,7 +16,7 @@ import {
 // import { AppNavigation } from "@/widgets/navigation/AppNavigation";
 // import { LanguageSwitcher } from "./features/switch-language/LanguageSwitcher";
 
-import { KinlandAuthProvider } from "@/pages/DiscordServers/Kinland/KinlandAuthContext";
+import { KinlandAuthProvider } from "@/pages/DiscordServers/Kinland";
 import { TempFreeze } from "@/pages/TempFreeze";
 import { isMedia, isFoxyBoard, isKinland } from "./tumblers";
 

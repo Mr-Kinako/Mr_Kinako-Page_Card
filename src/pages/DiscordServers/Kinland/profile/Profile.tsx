@@ -1,9 +1,9 @@
-// src/pages/DiscordServers/Kinland/porfile/Porfile.tsx
+// src/pages/DiscordServers/Kinland/profile/Profile.tsx
 
 import { useEffect } from "react";
 import { useParams, useNavigate } from "react-router";
 import { useKinlandAuth } from "../KinlandAuthContext";
-import { useDocumentTitle } from "@/shared/lib/app/useDocumentTitle";
+import { useDocumentTitle } from "@/shared/lib/app";
 
 export const Profile = () => {
   const { id } = useParams<{ id?: string }>();

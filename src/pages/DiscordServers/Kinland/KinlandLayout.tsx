@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { Outlet, useNavigate } from "react-router";
-import { KinlandHeader, KinlandSidebar, KinlandAuthModal } from "./components";
+import { KinlandHeader, KinlandSidebar, KinlandAuthModal } from "./ui";
 import styles from "./Kinland.module.scss";
 
 export const KinlandLayout: React.FC = () => {

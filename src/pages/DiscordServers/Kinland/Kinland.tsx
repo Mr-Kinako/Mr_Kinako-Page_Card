@@ -1,7 +1,7 @@
 // src/pages/DiscordServers/Kinland/Kinland.tsx
 
-import { useDocumentTitle } from "@/shared/lib/app/useDocumentTitle";
-import { KINLAND_ASSETS } from "./components/assets";
+import { useDocumentTitle } from "@/shared/lib/app";
+import { KINLAND_ASSETS } from "./ui/assets";
 import styles from "./Kinland.module.scss";
 
 export const Kinland = ({ isTrue }: { isTrue: boolean }) => {
