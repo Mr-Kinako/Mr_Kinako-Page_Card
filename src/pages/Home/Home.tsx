@@ -1,4 +1,6 @@
-import { AboutMe } from "@/pages/Home/AboutMe";
+// src/pages/Home/Home.tsx
+
+import { AboutMe } from "@/pages/Home/ui/about-me";
 import { useState } from "react";
 import { Footer } from "@/components/Footer";
 import { useTranslation } from "@/shared/lib/i18n";
