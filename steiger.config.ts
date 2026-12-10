@@ -8,6 +8,13 @@ export default defineConfig([
   {
     rules: {
       "fsd/insignificant-slice": "off",
+      "fsd/no-segmentless-slices": "off",
+    },
+  },
+  {
+    files: ["src/shared/assets/**", "src/shared/styles/**"],
+    rules: {
+      "fsd/public-api": "off",
     },
   },
 ]);
