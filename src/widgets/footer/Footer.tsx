@@ -2,8 +2,6 @@ import { useTranslation } from "@/shared/lib/i18n";
 import styles from "./Footer.module.scss";
 import { appData } from "@/shared/config/app";
 
-
-
 export const Footer = () => {
   const { t } = useTranslation();
   const rel: string = "noreferrer";
