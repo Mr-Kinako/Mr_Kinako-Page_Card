@@ -1,28 +1,28 @@
 // src/pages/TempFreeze/TempFreeze.tsx
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import { appData } from "@/shared/config/app";
-import styles from './TempFreeze.module.scss';
+import styles from "./TempFreeze.module.scss";
 
 export const TempFreeze: React.FC = () => {
-  const [contrastMode, setContrastMode] = useState<'low' | 'high'>(() => {
+  const [contrastMode, setContrastMode] = useState<"low" | "high">(() => {
     try {
-      return (localStorage.getItem('temp-freeze-contrast') as 'low' | 'high') || 'low';
+      return (localStorage.getItem("temp-freeze-contrast") as "low" | "high") || "low";
     } catch {
-      return 'low';
+      return "low";
     }
   });
 
   useEffect(() => {
     try {
-      localStorage.setItem('temp-freeze-contrast', contrastMode);
+      localStorage.setItem("temp-freeze-contrast", contrastMode);
     } catch {
       // Ignore storage errors (e.g. strict privacy mode)
     }
   }, [contrastMode]);
 
   const toggleContrast = () => {
-    setContrastMode((prev) => (prev === 'low' ? 'high' : 'low'));
+    setContrastMode((prev) => (prev === "low" ? "high" : "low"));
   };
 
   return (
@@ -37,21 +37,28 @@ export const TempFreeze: React.FC = () => {
             type="button"
             className={styles.contrastBtn}
             onClick={toggleContrast}
-            aria-pressed={contrastMode === 'high'}
+            aria-pressed={contrastMode === "high"}
           >
-            Contrast: {contrastMode === 'high' ? 'High' : 'Low'}
+            Contrast: {contrastMode === "high" ? "High" : "Low"}
           </button>
         </header>
 
         <section className={styles.content}>
           <h1 className={styles.title}>This is a temporary freeze page.</h1>
           <p className={styles.description}>
-            The personal website is currently on hold due to upcoming global changes.
-            Everything is being rebuilt from the ground up.
+            The personal website is currently on hold due to upcoming global changes. Everything is
+            being rebuilt from the ground up.
           </p>
 
           <footer style={{ color: "color-mix(in srgb, var(--text-secondary) 42%, #00000000)" }}>
-            <code style={{ backgroundColor: "color-mix(in srgb, var(--text-secondary) 6%, rgb(255, 170, 248) 4%, #00000000)" }}>/kinland</code> {" "}
+            <code
+              style={{
+                backgroundColor:
+                  "color-mix(in srgb, var(--text-secondary) 6%, rgb(255, 170, 248) 4%, #00000000)",
+              }}
+            >
+              /kinland
+            </code>{" "}
             <span>is currently active.</span>
           </footer>
         </section>

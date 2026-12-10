@@ -1,12 +1,6 @@
 // src/App.tsx
 
-import {
-  BrowserRouter,
-  Routes,
-  Route,
-  Navigate,
-  Outlet
-} from "react-router";
+import { BrowserRouter, Routes, Route, Navigate, Outlet } from "react-router";
 
 // import { Home } from "@/pages/Home";
 import { Media } from "./pages/Media";
@@ -24,11 +18,7 @@ import {
 
 import { KinlandAuthProvider } from "./pages/DiscordServers/Kinland/KinlandAuthContext";
 import { TempFreeze } from "./pages/TempFreeze";
-import {
-  isMedia,
-  isFoxyBoard,
-  isKinland
-} from "./tumblers";
+import { isMedia, isFoxyBoard, isKinland } from "./tumblers";
 
 import styles from "./App.module.scss";
 
@@ -65,7 +55,9 @@ export const App = () => {
               {/* <Route index element={<Home />} /> */}
               <Route index element={<TempFreeze />} />
 
-              {isFoxyBoard && <Route path="foxyboard" element={<FoxyBoard isTrue={isFoxyBoard} />} />}
+              {isFoxyBoard && (
+                <Route path="foxyboard" element={<FoxyBoard isTrue={isFoxyBoard} />} />
+              )}
               {isMedia && <Route path="media" element={<Media isTrue={isMedia} />} />}
             </Route>
           </Route>

@@ -3,11 +3,7 @@
 import { Fragment } from "react";
 import { NavLink } from "react-router";
 import { useTranslation } from "@/shared/lib/i18n";
-import {
-  isMedia,
-  isFoxyBoard,
-  isKinland
-} from "@/tumblers";
+import { isMedia, isFoxyBoard, isKinland } from "@/tumblers";
 
 import cn from "classnames";
 import styles from "./AppNavigation.module.scss";
@@ -19,7 +15,7 @@ export const AppNavigation = () => {
     to: string;
     label: string;
     isTrue: boolean;
-    end?: boolean
+    end?: boolean;
   }[] = [
     { to: "/kinland", label: t("nav.kinland"), isTrue: isKinland },
     { to: "/", label: t("nav.home"), isTrue: true, end: true },

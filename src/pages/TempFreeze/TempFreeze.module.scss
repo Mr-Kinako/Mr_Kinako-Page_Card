@@ -19,7 +19,9 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 14px;
   line-height: 1.6;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 
   &[data-contrast="high"] {
     --bg-page: #040408;
@@ -36,7 +38,9 @@
     max-width: 540px;
     background-color: var(--bg-card);
     border: 1px solid var(--border-color);
-    transition: background-color 0.2s ease, border-color 0.2s ease;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
 
     .header {
       display: flex;
@@ -113,7 +117,9 @@
         color: var(--text-secondary);
         text-decoration: none;
         border-bottom: 1px solid transparent;
-        transition: color 0.2s ease, border-bottom-color 0.2s ease;
+        transition:
+          color 0.2s ease,
+          border-bottom-color 0.2s ease;
 
         &:hover,
         &:focus-visible {

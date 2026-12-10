@@ -22,4 +22,4 @@ export const LanguageSwitcher = () => {
       <span className={locale === "en" ? styles.active : ""}>EN</span>
     </button>
   );
-}
+};
