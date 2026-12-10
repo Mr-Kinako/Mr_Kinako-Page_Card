@@ -1,11 +1,13 @@
+// src/widgets/navigation/AppNavigation.tsx
+
 import { Fragment } from "react";
 import { NavLink } from "react-router";
 import { useTranslation } from "@/shared/lib/i18n";
 import cn from "classnames";
-import s from "./NavContainer.module.scss";
+import s from "./AppNavigation.module.scss";
 import { isMedia, isFoxyBoard, isKinland } from "@/tumblers";
 
-export const NavContainer = () => {
+export const AppNavigation = () => {
   const { t } = useTranslation();
 
   const NAV_LINKS = [
