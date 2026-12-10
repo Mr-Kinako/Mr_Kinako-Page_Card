@@ -2,13 +2,13 @@ import { useTranslation } from "@/shared/lib/i18n";
 import styles from "./Footer.module.scss";
 import { appData } from "@/shared/config/app";
 
-const years: string = `${new Date().getFullYear()}`;
-const ownerNickname: string = "Mr_Kinako";
+
 
 export const Footer = () => {
   const { t } = useTranslation();
-
   const rel: string = "noreferrer";
+  const years: string = `${new Date().getFullYear()}`;
+  const ownerNickname: string = "Mr_Kinako";
 
   return (
     <footer className={styles.footer}>

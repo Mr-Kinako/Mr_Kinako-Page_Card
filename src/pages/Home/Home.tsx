@@ -2,7 +2,7 @@
 
 import { AboutMe } from "@/pages/Home/ui/about-me";
 import { useState } from "react";
-import { Footer } from "@/components/Footer";
+import { Footer } from "@/widgets/footer";
 import { useTranslation } from "@/shared/lib/i18n";
 import styles from "./Home.module.scss";
 
