@@ -19,22 +19,6 @@ export interface TranslationSchema {
   media: {
     title: string;
   };
-  commandLine: {
-    placeholder: string;
-    expand: string;
-    minimize: string;
-    fullscreenUnavailable: string;
-    close: string;
-    unknown: string;
-    systemError: string;
-  };
-  commands: {
-    help: { description: string };
-    info: { description: string };
-    clear: { description: string };
-    update: { description: string };
-    theme: { description: string };
-  };
   footer: {
     license: string;
     sourceCode: string;

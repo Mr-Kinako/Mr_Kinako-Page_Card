@@ -15,9 +15,8 @@ import {
 
 // import { NavContainer } from "./components/NavContainer";
 // import { Background } from "./components/Background";
-import { CommandLine } from "./components/CommandLine";
 // import { LangSwitcher } from "./components/LangSwitcher";
-import { isConsole, isMedia, isFoxyBoard, isKinland } from "./tumblers";
+import { isMedia, isFoxyBoard, isKinland } from "./tumblers";
 import { KinlandAuthProvider } from "./pages/DiscordServers/Kinland/KinlandAuthContext";
 import { TempFreeze } from "./pages/TempFreeze/TempFreeze";
 import styles from "./App.module.scss";
@@ -50,8 +49,6 @@ function App() {
   return (
     <div className={styles.appWrapper}>
       <BrowserRouter>
-        {isConsole && <CommandLine isTrue={isConsole} />}
-
         <Routes>
           <Route element={<MainLayout />}>
             <Route path="/">

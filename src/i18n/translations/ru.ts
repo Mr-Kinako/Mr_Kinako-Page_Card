@@ -22,22 +22,6 @@ export const ru = {
   media: {
     title: "Галерея Медиа",
   },
-  commandLine: {
-    placeholder: "Введите команду (-help)...",
-    expand: "Развернуть",
-    minimize: "Свернуть",
-    fullscreenUnavailable: "Полноэкранный режим недоступен (ожидает реализации перемещения)",
-    close: "Закрыть",
-    unknown: 'Команда "{{command}}" не найдена. Введите -help для списка доступных команд.',
-    systemError: '[System Error] Произошел внутренний сбой при выполнении команды "{{command}}".',
-  },
-  commands: {
-    help: { description: "Вывод информации о командах и описание" },
-    info: { description: "Информация о консоли kinako.sh и версия" },
-    clear: { description: "Очистка буфера вывода консоли" },
-    update: { description: "Информация о последнем обновлении" },
-    theme: { description: "Переключение и настройка цветовых тем" },
-  },
   footer: {
     license: "Лицензия MIT",
     sourceCode: "Исходный код",

@@ -22,22 +22,6 @@ export const en = {
   media: {
     title: "Media Gallery",
   },
-  commandLine: {
-    placeholder: "Type a command (-help)...",
-    expand: "Expand",
-    minimize: "Minimize",
-    fullscreenUnavailable: "Fullscreen mode unavailable (waiting for move implementation)",
-    close: "Close",
-    unknown: 'Command "{{command}}" not found. Type -help for a list of available commands.',
-    systemError: '[System Error] An internal error occurred while executing command "{{command}}".',
-  },
-  commands: {
-    help: { description: "Display information about commands and description" },
-    info: { description: "Information about kinako.sh console and version" },
-    clear: { description: "Clear console output buffer" },
-    update: { description: "Information about the latest update" },
-    theme: { description: "Switch and customize color themes" },
-  },
   footer: {
     license: "MIT License",
     sourceCode: "Source code",
