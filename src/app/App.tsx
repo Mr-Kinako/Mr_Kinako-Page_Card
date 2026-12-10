@@ -3,21 +3,21 @@
 import { BrowserRouter, Routes, Route, Navigate, Outlet } from "react-router";
 
 // import { Home } from "@/pages/Home";
-import { Media } from "./pages/Media";
-import { FoxyBoard } from "./pages/FoxyBoard";
+import { Media } from "@/pages/Media";
+import { FoxyBoard } from "@/pages/FoxyBoard";
 import {
   Kinland,
   KinlandProfile,
   // KinlandMembersList,
   DiscordCallback,
   KinlandLayout,
-} from "./pages/DiscordServers/Kinland";
+} from "@/pages/DiscordServers/Kinland";
 
-// import { NavContainer } from "./components/NavContainer";
-// import { LangSwitcher } from "./components/LangSwitcher";
+// import { AppNavigation } from "@/widgets/navigation/AppNavigation";
+// import { LanguageSwitcher } from "./features/switch-language/LanguageSwitcher";
 
-import { KinlandAuthProvider } from "./pages/DiscordServers/Kinland/KinlandAuthContext";
-import { TempFreeze } from "./pages/TempFreeze";
+import { KinlandAuthProvider } from "@/pages/DiscordServers/Kinland/KinlandAuthContext";
+import { TempFreeze } from "@/pages/TempFreeze";
 import { isMedia, isFoxyBoard, isKinland } from "./tumblers";
 
 import styles from "./App.module.scss";
@@ -25,7 +25,11 @@ import styles from "./App.module.scss";
 const MainLayout = () => {
   return (
     <>
-      {/* <NavContainer /> */}
+      {/* <AppNavigation
+        isMedia={isMedia}
+        isFoxyBoard={isFoxyBoard}
+        isKinland={isKinland}
+      /> */}
       {/* <LangSwitcher /> */}
 
       <main className={styles.appContent}>
@@ -45,7 +49,7 @@ const KinlandMainLayout = () => {
   );
 };
 
-export const App = () => {
+export function Application() {
   return (
     <div className={styles.appWrapper}>
       <BrowserRouter>

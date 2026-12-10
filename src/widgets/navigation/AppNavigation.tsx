@@ -3,12 +3,19 @@
 import { Fragment } from "react";
 import { NavLink } from "react-router";
 import { useTranslation } from "@/shared/lib/i18n";
-import { isMedia, isFoxyBoard, isKinland } from "@/tumblers";
 
 import cn from "classnames";
 import styles from "./AppNavigation.module.scss";
 
-export const AppNavigation = () => {
+export const AppNavigation = ({
+  isMedia,
+  isFoxyBoard,
+  isKinland,
+}: {
+  isMedia: boolean,
+  isFoxyBoard: boolean,
+  isKinland: boolean,
+}) => {
   const { t } = useTranslation();
 
   const NAV_LINKS: {

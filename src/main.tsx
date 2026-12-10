@@ -8,7 +8,7 @@ import { getStoredTheme } from "./shared/lib/theme/applyTheme.ts";
 import "@/styles/_variables.scss";
 import "@/styles/_theme.scss";
 import "./main.scss";
-import { App } from "./App.tsx";
+import { Application } from "./app/App.tsx";
 
 getStoredTheme();
 
@@ -20,7 +20,7 @@ if (!rootElement) {
 createRoot(rootElement).render(
   <StrictMode>
     <I18nProvider>
-      <App />
+      <Application />
     </I18nProvider>
   </StrictMode>,
 );
