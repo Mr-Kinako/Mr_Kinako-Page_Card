@@ -3,7 +3,6 @@ import type { TranslationSchema } from "../types";
 export const en = {
   nav: {
     kinland: "Kinland",
-    goals: "Goals",
     home: "Home",
     foxyboard: "Foxy Board",
     media: "Media",
@@ -22,53 +21,6 @@ export const en = {
   },
   media: {
     title: "Media Gallery",
-  },
-  goals: {
-    title: "My recorded goals",
-    description:
-      "Here is a general summary of data, in the form of the quantity of something specific.",
-    loading: "Loading goals...",
-    goalsCount: "goals",
-    emptyTask: "A task exists, but its main fields are missing.",
-    emptyProject: "Tasks for this project have not yet been formed.",
-    loadMore: "Show more projects [{{count}}]",
-    priorityModalTitle: "Work Priority System",
-    priorityModal: {
-      range: "Priority is in a strict range from 1.000 (high) to 40.000 (low).",
-      backlogScore: "Backlog Score: Accounts for abandoned and pending tasks.",
-      criticalAnomalies:
-        "Critical Anomalies: Abandoned tasks with high/medium priority strongly lower the number.",
-      abstractionParams: "Abstraction parameters: longtime, deadline, moral and myself price.",
-      storage: "Storage: IndexedDB — data persists even if browser cache is cleared.",
-      autoUpdate: "Auto-update: recalculated every 3 hours + manual reset via console.",
-      decay: "Decay: priority slowly increases when no tasks are completed.",
-      versioning: "Versioning: algorithm auto-updates when the formula changes.",
-      i18n: "Localization: full RU/EN support for projects, tasks and stats.",
-      updateNote:
-        "Updates automatically every 3 hours, on goal changes, or algorithm version bump.",
-    },
-    stats: {
-      "all-projects": "Total number of projects",
-      "abandoned-projects": "Temporarily abandoned projects",
-      "work-priority": "Work priority (increases in case of downtime)",
-      "all-goals": "Total goals (excluding completed)",
-      "in-process-goals": "Goals in progress",
-      "awaiting-goals": "Awaiting goals",
-      "completed-goals": "Completed goals",
-      "abandoned-goals": "Abandoned goals",
-    },
-    status: {
-      completed: "Completed",
-      inProcess: "In Progress",
-      awaiting: "Awaiting",
-      frozen: "Frozen",
-      abandoned: "Abandoned",
-    },
-    priority: {
-      high: "High",
-      medium: "Medium",
-      low: "Low",
-    },
   },
   commandLine: {
     placeholder: "Type a command (-help)...",
