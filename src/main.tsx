@@ -2,13 +2,14 @@
 
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { I18nProvider } from "./shared/lib/i18n/I18nProvider.tsx";
-import { getStoredTheme } from "./shared/lib/theme/applyTheme.ts";
+import { I18nProvider } from "./shared/lib/i18n";
+import { getStoredTheme } from "./shared/lib/theme";
 
-import "@/styles/_variables.scss";
-import "@/styles/_theme.scss";
-import "./main.scss";
-import { Application } from "./app/App.tsx";
+import { Application } from "@/app/App.tsx";
+
+import "@/shared/styles/_variables.scss";
+import "@/shared/styles/_theme.scss";
+import "@/app/styles/global.scss";
 
 getStoredTheme();
 
