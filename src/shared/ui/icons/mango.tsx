@@ -3,7 +3,7 @@
 export const MangoIcon = ({
   customStyle,
 }: {
-  customStyle?: string,
+  customStyle: string,
 }) => {
   return (
     <svg

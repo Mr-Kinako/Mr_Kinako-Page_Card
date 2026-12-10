@@ -1,5 +1,5 @@
 // src/pages/FoxyBoard/FoxyBoard.tsx
-import { Footer } from "@/widgets/footer/Footer";
+import { Footer } from "@/widgets/footer";
 import styles from "./FoxyBoard.module.scss";
 
 const pageTitle = "FoxyBoard";
