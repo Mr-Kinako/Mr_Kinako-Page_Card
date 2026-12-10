@@ -1,4 +1,5 @@
-// src/utils/storage.ts
+// src/shared/lib/storage.ts
+
 export const storage = {
   getItem(key: string): string | null {
     try {

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { storage } from "@/utils/storage";
+import { storage } from "@/shared/lib/storage";
 
 const HISTORY_KEY = "cmd_history";
 const MAX_HISTORY = 50;

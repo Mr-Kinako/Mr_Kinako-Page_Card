@@ -1,7 +1,7 @@
 // src/pages/TempFreeze/TempFreeze.tsx
 
 import React, { useState, useEffect } from 'react';
-import { githubLink } from "@/shared/app/app-data";
+import { githubLink } from "@/shared/config/app";
 import styles from './TempFreeze.module.scss';
 
 export const TempFreeze: React.FC = () => {
