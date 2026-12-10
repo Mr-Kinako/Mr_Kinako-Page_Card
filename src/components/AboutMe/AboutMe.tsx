@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useTranslation } from "@/i18n";
+import { useTranslation } from "@/shared/lib/i18n";
 import cn from "classnames";
 import s from "./AboutMe.module.scss";
 

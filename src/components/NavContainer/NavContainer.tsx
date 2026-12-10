@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import { NavLink } from "react-router";
-import { useTranslation } from "@/i18n";
+import { useTranslation } from "@/shared/lib/i18n";
 import cn from "classnames";
 import s from "./NavContainer.module.scss";
 import { isMedia, isFoxyBoard, isKinland } from "@/tumblers";

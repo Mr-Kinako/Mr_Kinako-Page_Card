@@ -1,4 +1,4 @@
-import { useTranslation } from "@/i18n/useTranslation";
+import { useTranslation } from "@/shared/lib/i18n/useTranslation";
 import styles from "./LangSwitcher.module.scss";
 
 export function LangSwitcher() {

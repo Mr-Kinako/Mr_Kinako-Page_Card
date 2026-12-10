@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Footer } from "@/components/Footer";
 import { Overlay } from "@/components/Overlay";
-import { useTranslation } from "@/i18n";
+import { useTranslation } from "@/shared/lib/i18n";
 import styles from "./Media.module.scss";
 
 const imageModules = import.meta.glob<{ default: string }>("@/assets/media/*.{jpg,jpeg,png,webp}", {

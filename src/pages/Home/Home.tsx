@@ -1,7 +1,7 @@
 import { AboutMe } from "@/components/AboutMe";
 import { useState } from "react";
 import { Footer } from "@/components/Footer";
-import { useTranslation } from "@/i18n";
+import { useTranslation } from "@/shared/lib/i18n";
 import styles from "./Home.module.scss";
 
 export const Home = () => {
