@@ -1,6 +1,6 @@
 // src/pages/FoxyBoard/FoxyBoard.module.scss
 
-@use "@/styles/_shared.scss" as *;
+@use "@/shared/styles/_shared.scss" as *;
 
 .foxyBoard {
   @include page-styles;

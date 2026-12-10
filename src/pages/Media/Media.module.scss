@@ -1,6 +1,6 @@
 // src/pages/Media/Media.module.scss
 
-@use "@/styles/_shared.scss";
+@use "@/shared/styles/_shared.scss";
 
 .mediaContainer {
   @include shared.page-styles;

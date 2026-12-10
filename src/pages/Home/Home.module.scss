@@ -1,6 +1,6 @@
 // src/pages/Home/Home.module.scss
 
-@use "@/styles/_shared.scss";
+@use "@/shared/styles/_shared.scss";
 
 .home {
   @include shared.page-styles;

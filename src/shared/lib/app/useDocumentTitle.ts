@@ -1,8 +1,9 @@
 // src/shared/lib/app/useDocumentTitle.ts
 
 import { useEffect, useRef } from "react";
+import { appData } from "@/shared/config/app";
 
-const BASE_TITLE = "Mr_Kinako";
+const BASE_TITLE = appData.appName;
 
 export const useDocumentTitle = (title: string) => {
   const initialTitleRef = useRef(document.title);

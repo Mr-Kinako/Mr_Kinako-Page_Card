@@ -2,7 +2,7 @@
 
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { I18nProvider } from "./shared/lib/i18n";
+import { I18nProvider } from "./app/providers";
 import { getStoredTheme } from "./shared/lib/theme";
 
 import { Application } from "@/app/App.tsx";

@@ -17,4 +17,10 @@ export default defineConfig([
       "fsd/public-api": "off",
     },
   },
+  {
+    files: ["src/app/providers/**"],
+    rules: {
+      "fsd/segments-by-purpose": "off",
+    },
+  },
 ]);
