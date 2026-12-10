@@ -15,7 +15,7 @@ export function useTheme() {
 
   useEffect(() => {
     const handleStorage = (event: StorageEvent) => {
-      if (event.key !== THEME_STORAGE_KEY) return;
+      if (event.key !== (THEME_STORAGE_KEY || "app-theme")) return;
 
       if (event.newValue === null) {
         setThemeState(DEFAULT_THEME);
