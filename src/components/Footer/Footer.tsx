@@ -1,6 +1,6 @@
 import { useTranslation } from "@/i18n";
 import styles from "./Footer.module.scss";
-import { githubLink } from "@/shared/constants";
+import { githubLink } from "@/shared/app/app-data";
 
 const years: string = `${new Date().getFullYear()}`;
 const ownerNickname: string = "Mr_Kinako";
