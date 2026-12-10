@@ -14,7 +14,6 @@ import {
 } from "./pages/DiscordServers/Kinland";
 
 // import { NavContainer } from "./components/NavContainer";
-// import { Background } from "./components/Background";
 // import { LangSwitcher } from "./components/LangSwitcher";
 import { isMedia, isFoxyBoard, isKinland } from "./tumblers";
 import { KinlandAuthProvider } from "./pages/DiscordServers/Kinland/KinlandAuthContext";
@@ -24,7 +23,6 @@ import styles from "./App.module.scss";
 const MainLayout = () => {
   return (
     <>
-      {/* <Background /> */}
       {/* <NavContainer /> */}
       {/* <LangSwitcher /> */}
 
