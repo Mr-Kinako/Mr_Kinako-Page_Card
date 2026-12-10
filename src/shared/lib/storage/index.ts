@@ -1,3 +1,3 @@
-// src/shared/lib/index.ts
+// src/shared/lib/storage/index.ts
 
 export { storage } from "./storage";

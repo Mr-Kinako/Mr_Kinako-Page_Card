@@ -1,6 +1,6 @@
 // src/pages/DiscordServers/Kinland/Kinland.tsx
 
-import { useDocumentTitle } from "@/shared/lib/useDocumentTitle";
+import { useDocumentTitle } from "@/shared/lib/app/useDocumentTitle";
 import { KINLAND_ASSETS } from "./components/assets";
 import styles from "./Kinland.module.scss";
 

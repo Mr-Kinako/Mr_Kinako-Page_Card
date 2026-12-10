@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { useParams, useNavigate } from "react-router";
 import { useKinlandAuth } from "../KinlandAuthContext";
-import { useDocumentTitle } from "@/shared/lib/useDocumentTitle";
+import { useDocumentTitle } from "@/shared/lib/app/useDocumentTitle";
 
 export const Profile = () => {
   const { id } = useParams<{ id?: string }>();

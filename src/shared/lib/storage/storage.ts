@@ -1,7 +1,7 @@
-// src/shared/lib/storage.ts
+// src/shared/lib/storage/storage.ts
 
 export const storage = {
-  getItem(key: string): string | null {
+  get(key: string): string | null {
     try {
       if (typeof window === "undefined") return null;
       return localStorage.getItem(key);
@@ -10,7 +10,8 @@ export const storage = {
       return null;
     }
   },
-  setItem(key: string, value: string): void {
+
+  set(key: string, value: string): void {
     try {
       if (typeof window === "undefined") return;
       localStorage.setItem(key, value);

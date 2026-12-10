@@ -1,12 +1,13 @@
 import { useState, useCallback, useEffect } from "react";
-import { ThemeService, type Theme } from "./ThemeService";
+import { applyTheme } from "./applyTheme";
+import { STORAGE_KEY, Theme } from "@/shared/config/theme";
 
 export function useTheme() {
-  const [theme, setThemeState] = useState<Theme>(() => ThemeService.getCurrent());
+  const [theme, setThemeState] = useState<Theme>(() => applyTheme.getCurrent());
 
   useEffect(() => {
     const handler = (e: StorageEvent) => {
-      if (e.key === "app-theme" && e.newValue) {
+      if (e.key === (STORAGE_KEY || "app-theme") && e.newValue) {
         setThemeState(e.newValue as Theme);
       }
     };
@@ -15,9 +16,9 @@ export function useTheme() {
   }, []);
 
   const setTheme = useCallback((t: Theme) => {
-    ThemeService.set(t);
+    applyTheme.set(t);
     setThemeState(t);
   }, []);
 
-  return { theme, setTheme, themes: ThemeService.getAll() };
+  return { theme, setTheme, themes: applyTheme.getAll() };
 }
