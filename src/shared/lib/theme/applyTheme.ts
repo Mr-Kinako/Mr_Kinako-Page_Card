@@ -1,48 +1,24 @@
 // src/shared/lib/theme/applyTheme.ts
 
 import {
-  THEMES,
-  THEME_LABELS,
-  STORAGE_KEY,
+  THEME_STORAGE_KEY,
   DEFAULT_THEME,
-  Theme
+  Theme,
+  isTheme
 } from "@/shared/config/theme";
-import { storage } from "../storage";
+import { storage } from "@/shared/lib/storage";
 
-export const applyTheme = {
-  getAll(): readonly Theme[] {
-    return THEMES;
-  },
+export function getStoredTheme(): Theme {
+  const saved = storage.get(THEME_STORAGE_KEY);
+  return isTheme(saved) ? saved : DEFAULT_THEME;
+}
 
-  getLabel(theme: Theme): string {
-    return THEME_LABELS[theme];
-  },
+export function applyTheme(theme: Theme): void {
+  if (!isTheme(theme)) return;
 
-  getCurrent(): Theme {
-    const saved = storage.get(STORAGE_KEY) as Theme | null;
-    if (saved && THEMES.includes(saved)) return saved;
-    return DEFAULT_THEME;
-  },
+  storage.set(THEME_STORAGE_KEY, theme);
 
-  set(theme: Theme): void {
-    if (!THEMES.includes(theme)) return;
-
-    const html = document.documentElement;
-
-    if (theme === "auto") {
-      html.removeAttribute("data-theme");
-    } else {
-      html.setAttribute("data-theme", theme);
-    }
-
-    storage.set(STORAGE_KEY, theme);
-  },
-
-  init(): void {
-    this.set(this.getCurrent());
-  },
-
-  isValid(theme: string): theme is Theme {
-    return THEMES.includes(theme as Theme);
-  },
-};
+  if (typeof document !== "undefined") {
+    document.documentElement.dataset.theme = theme;
+  }
+}

@@ -19,4 +19,13 @@ export const storage = {
       console.warn(`localStorage is not writable:`, e);
     }
   },
+
+  remove(key: string): void {
+    try {
+      if (typeof window === "undefined") return;
+      localStorage.removeItem(key);
+    } catch (e) {
+      console.warn(`localStorage is not removable:`, e);
+    }
+  },
 };
