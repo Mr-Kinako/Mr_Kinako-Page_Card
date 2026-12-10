@@ -1,3 +1,5 @@
+// src/shared/ui/UI-Kit/Overlay/Overlay.tsx
+
 import { ReactNode, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import cn from "classnames";
@@ -7,13 +9,9 @@ export interface OverlayProps {
   isOpen: boolean;
   onClose: () => void;
   children: ReactNode;
-  /** Показывать ли стандартный крестик закрытия */
   showCloseButton?: boolean;
-  /** Дополнительный класс для самой подложки */
   className?: string;
-  /** Дополнительный класс для контентного контейнера */
   contentClassName?: string;
-  /** Дополнительный zIndex при необходимости */
   zIndex?: number;
 }
 
