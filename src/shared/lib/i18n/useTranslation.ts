@@ -1,3 +1,5 @@
+// src/shared/lib/i18n/useTranslation.tsx
+
 import { useI18n } from "./I18nProvider";
 
 type NestedKeyOf<T, K extends keyof T = keyof T> = K extends string

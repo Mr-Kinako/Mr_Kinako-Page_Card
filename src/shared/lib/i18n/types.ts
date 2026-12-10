@@ -1,3 +1,5 @@
+// src/shared/lib/i18n/types.tsx
+
 export interface TranslationSchema {
   nav: {
     kinland: string;

@@ -1,3 +1,5 @@
+// src/pages/Home/ui/about-me/AboutMe.tsx
+
 import { useEffect, useState } from "react";
 import { useTranslation } from "@/shared/lib/i18n";
 import cn from "classnames";

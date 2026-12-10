@@ -3,37 +3,47 @@
 import { Fragment } from "react";
 import { NavLink } from "react-router";
 import { useTranslation } from "@/shared/lib/i18n";
+import {
+  isMedia,
+  isFoxyBoard,
+  isKinland
+} from "@/tumblers";
+
 import cn from "classnames";
-import s from "./AppNavigation.module.scss";
-import { isMedia, isFoxyBoard, isKinland } from "@/tumblers";
+import styles from "./AppNavigation.module.scss";
 
 export const AppNavigation = () => {
   const { t } = useTranslation();
 
-  const NAV_LINKS = [
-    { to: "/kinland", text: t("nav.kinland"), isTrue: isKinland },
-    { to: "/", text: t("nav.home"), isTrue: true, end: true },
-    { to: "/foxyboard", text: t("nav.foxyboard"), isTrue: isFoxyBoard },
-    { to: "/media", text: t("nav.media"), isTrue: isMedia },
+  const NAV_LINKS: {
+    to: string;
+    label: string;
+    isTrue: boolean;
+    end?: boolean
+  }[] = [
+    { to: "/kinland", label: t("nav.kinland"), isTrue: isKinland },
+    { to: "/", label: t("nav.home"), isTrue: true, end: true },
+    { to: "/foxyboard", label: t("nav.foxyboard"), isTrue: isFoxyBoard },
+    { to: "/media", label: t("nav.media"), isTrue: isMedia },
   ].filter((link) => link.isTrue);
 
   return (
-    <nav className={cn(s.navigationContainer)}>
-      <div className={s.navBubble}>
-        {NAV_LINKS.map(({ to, text, end }, index) => (
+    <nav className={cn(styles.navigationContainer)}>
+      <div className={styles.navBubble}>
+        {NAV_LINKS.map(({ to, label, end }, index) => (
           <Fragment key={to}>
-            {index > 0 && <span className={s.separator} />}
+            {index > 0 && <span className={styles.separator} />}
 
             <NavLink
               to={to}
               end={end}
               className={({ isActive }) =>
-                cn(s.link, {
-                  [s.active]: isActive,
+                cn(styles.link, {
+                  [styles.active]: isActive,
                 })
               }
             >
-              {text}
+              {label}
             </NavLink>
           </Fragment>
         ))}

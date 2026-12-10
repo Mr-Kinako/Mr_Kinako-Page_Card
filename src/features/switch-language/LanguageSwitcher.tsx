@@ -1,3 +1,5 @@
+// src/features/switch-language/LanguageSwitcher.tsx
+
 import { useTranslation } from "@/shared/lib/i18n";
 import styles from "./LanguageSwitcher.module.scss";
 

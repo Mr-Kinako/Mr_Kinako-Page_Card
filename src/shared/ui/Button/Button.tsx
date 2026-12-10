@@ -1,3 +1,5 @@
+// src/shared/ui/Button/Button.tsx
+
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import cn from "classnames";
 import s from "./Button.module.scss";

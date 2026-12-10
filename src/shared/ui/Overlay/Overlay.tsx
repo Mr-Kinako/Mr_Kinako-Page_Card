@@ -1,8 +1,9 @@
-// src/shared/ui/UI-Kit/Overlay/Overlay.tsx
+// src/shared/ui/Overlay/Overlay.tsx
 
 import { ReactNode, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import cn from "classnames";
+
 import s from "./Overlay.module.scss";
 
 export interface OverlayProps {

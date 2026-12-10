@@ -1,3 +1,5 @@
+// src/shared/lib/i18n/translations/en.ts
+
 import type { TranslationSchema } from "../types";
 
 export const en = {

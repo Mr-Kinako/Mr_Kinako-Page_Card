@@ -1,3 +1,5 @@
+// src/shared/config/theme.ts
+
 export const THEMES = [
   "dark",
   "deep-teal",

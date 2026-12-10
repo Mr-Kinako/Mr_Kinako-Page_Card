@@ -1,3 +1,4 @@
+// src/shared/ui/CardContainer/CardContainer.tsx
 import type { ReactNode } from "react";
 import s from "./CardContainer.module.scss";
 

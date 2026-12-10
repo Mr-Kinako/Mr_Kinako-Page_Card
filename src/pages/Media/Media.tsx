@@ -1,3 +1,5 @@
+// src/pages/Media/Media.module.scss
+
 import { useState } from "react";
 import { Footer } from "@/widgets/footer";
 import { Overlay } from "@/shared/ui/Overlay";

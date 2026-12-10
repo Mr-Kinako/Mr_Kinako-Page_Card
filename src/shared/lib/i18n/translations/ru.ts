@@ -1,3 +1,5 @@
+// src/shared/lib/i18n/translations/ru.ts
+
 import type { TranslationSchema } from "../types";
 
 export const ru = {

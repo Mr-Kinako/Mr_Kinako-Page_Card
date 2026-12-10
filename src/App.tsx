@@ -1,6 +1,12 @@
 // src/App.tsx
 
-import { BrowserRouter, Routes, Route, Navigate, Outlet } from "react-router";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+  Outlet
+} from "react-router";
 
 // import { Home } from "@/pages/Home";
 import { Media } from "./pages/Media";
@@ -15,9 +21,15 @@ import {
 
 // import { NavContainer } from "./components/NavContainer";
 // import { LangSwitcher } from "./components/LangSwitcher";
-import { isMedia, isFoxyBoard, isKinland } from "./tumblers";
+
 import { KinlandAuthProvider } from "./pages/DiscordServers/Kinland/KinlandAuthContext";
-import { TempFreeze } from "./pages/TempFreeze/TempFreeze";
+import { TempFreeze } from "./pages/TempFreeze";
+import {
+  isMedia,
+  isFoxyBoard,
+  isKinland
+} from "./tumblers";
+
 import styles from "./App.module.scss";
 
 const MainLayout = () => {
@@ -43,7 +55,7 @@ const KinlandMainLayout = () => {
   );
 };
 
-function App() {
+export const App = () => {
   return (
     <div className={styles.appWrapper}>
       <BrowserRouter>
@@ -87,6 +99,4 @@ function App() {
       </BrowserRouter>
     </div>
   );
-}
-
-export default App;
+};

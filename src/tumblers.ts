@@ -1,6 +1,5 @@
 // src/tumblers.ts
 
 export const isMedia = false;
-export const isFoxyBoard = true;
-export const isDiscordServers = true;
+export const isFoxyBoard = false;
 export const isKinland = true;

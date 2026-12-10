@@ -1,4 +1,4 @@
-// src/hooks/useDocumentTitle.ts
+// src/shared/lib/app/useDocumentTitle.ts
 
 import { useEffect, useRef } from "react";
 

@@ -1,3 +1,5 @@
+// src/shared/lib/i18n/I18nProvider.tsx
+
 import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from "react";
 import { translations, type Locale } from "./index";
 
