@@ -1,4 +1,4 @@
-import { AboutMe } from "@/components/AboutMe";
+import { AboutMe } from "@/pages/Home/AboutMe";
 import { useState } from "react";
 import { Footer } from "@/components/Footer";
 import { useTranslation } from "@/shared/lib/i18n";
