@@ -21,6 +21,7 @@ import { CommandLine } from "./components/CommandLine";
 import { isGoals, isConsole, isMedia, isFoxyBoard, isKinland } from "./tumblers";
 import { KinlandAuthProvider } from "./pages/DiscordServers/Kinland/KinlandAuthContext";
 import { TempFreeze } from "./pages/TempFreeze/TempFreeze";
+import { MCConfigsPage } from "./pages/mc-configs-page";
 import styles from "./App.module.scss";
 
 const MainLayout = () => {
@@ -63,6 +64,8 @@ function App() {
               {isMedia && <Route path="media" element={<Media isTrue={isMedia} />} />}
               {isGoals && <Route path="goals" element={<Goals isTrue={isGoals} />} />}
             </Route>
+
+            <Route path="/mc-configs" element={<MCConfigsPage />} />
           </Route>
 
           <Route path="*" element={<Navigate to="/" />} />

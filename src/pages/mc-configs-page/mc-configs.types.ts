@@ -1,0 +1,34 @@
+// src/pages/mc-configs-page/mc-configs.types.ts
+
+import { ChangeStatusKey } from "./lib/changeStatus";
+
+export type ChangeAgeTier = "fresh" | "actual" | "aged" | "base";
+
+export type ConfigPrimitiveValue = string | number | boolean;
+export type ConfigEntryValue = ConfigPrimitiveValue | ConfigPrimitiveValue[];
+
+export interface ConfigEntry {
+  key: string;
+  value: ConfigEntryValue;
+  defaultValue?: ConfigEntryValue;
+  range?: string;
+  description?: string;
+  status?: ChangeStatusKey;
+}
+
+export interface ConfigBlockData {
+  id: string;
+  title: string;
+  subtitle?: string;
+  entries?: ConfigEntry[];
+  children?: ConfigBlockData[];
+  defaultOpen?: boolean;
+}
+
+export interface McConfigFileData {
+  id: string;
+  fileName: string;
+  modName?: string;
+  summary?: string;
+  blocks: ConfigBlockData[];
+}

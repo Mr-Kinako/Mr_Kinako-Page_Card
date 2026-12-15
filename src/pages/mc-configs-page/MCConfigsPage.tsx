@@ -1,0 +1,169 @@
+// src/pages/mc-configs-page/MCConfigsPage.tsx
+
+import { useEffect, useMemo, useState } from "react";
+import { MC_CONFIG_FILES } from "./data";
+import {
+  buildInitialBlockOpenMap,
+  collectAllBlockIds,
+} from "./lib/configTree";
+import type { McConfigFileData } from "./mc-configs.types";
+import { ConfigBlockCard } from "./ui/ConfigBlockCard";
+import styles from "./MCConfigsPage.module.scss";
+
+export const MCConfigsPage = () => {
+  const [highContrast, setHighContrast] = useState(false);
+  const [selectedFileId, setSelectedFileId] = useState<string>(
+    MC_CONFIG_FILES[0]?.id ?? ""
+  );
+
+  const activeFile: McConfigFileData | undefined = useMemo(
+    () =>
+      MC_CONFIG_FILES.find((file) => file.id === selectedFileId) ??
+      MC_CONFIG_FILES[0],
+    [selectedFileId]
+  );
+
+  const blocks = activeFile?.blocks ?? [];
+
+  const allBlockIds = useMemo(() => collectAllBlockIds(blocks), [blocks]);
+
+  const [openMap, setOpenMap] = useState<Record<string, boolean>>(() =>
+    buildInitialBlockOpenMap(blocks)
+  );
+
+  useEffect(() => {
+    setOpenMap(buildInitialBlockOpenMap(blocks));
+  }, [blocks]);
+
+  const allExpanded = useMemo(
+    () => allBlockIds.length > 0 && allBlockIds.every((id) => openMap[id]),
+    [allBlockIds, openMap]
+  );
+
+  const handleToggleBlock = (blockId: string) => {
+    setOpenMap((prev) => ({
+      ...prev,
+      [blockId]: !prev[blockId],
+    }));
+  };
+
+  const handleToggleAll = () => {
+    const nextState = !allExpanded;
+    setOpenMap(Object.fromEntries(allBlockIds.map((id) => [id, nextState])));
+  };
+
+  if (!activeFile) {
+    return (
+      <main className={styles["mc-configs-page"]}>
+        <div className={styles.container}>
+          <div className={styles.content}>
+            <p className={styles.description}>Список конфигов пуст.</p>
+          </div>
+        </div>
+      </main>
+    );
+  }
+
+  return (
+    <main
+      className={styles["mc-configs-page"]}
+      data-contrast={highContrast ? "high" : "normal"}
+    >
+      <div className={styles.container}>
+        <header className={styles.header}>
+          <div className={styles.statusBadge}>
+            <span className={styles.statusDot} aria-hidden="true" />
+            <span>{activeFile.fileName}</span>
+          </div>
+
+          <div className={styles.actions}>
+            <button
+              type="button"
+              className={styles.actionBtn}
+              onClick={handleToggleAll}
+            >
+              {allExpanded ? "Свернуть всё" : "Развернуть всё"}
+            </button>
+
+            <button
+              type="button"
+              className={styles.actionBtn}
+              aria-pressed={highContrast}
+              onClick={() => setHighContrast((prev) => !prev)}
+            >
+              {highContrast ? "Контраст: высокий" : "Контраст: обычный"}
+            </button>
+          </div>
+        </header>
+
+        <div className={styles.fileBar} role="tablist" aria-label="Файлы конфигов">
+          {MC_CONFIG_FILES.map((file) => {
+            const isSelected = file.id === activeFile.id;
+            return (
+              <button
+                key={file.id}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                className={`${styles.fileTab} ${
+                  isSelected ? styles.fileTabActive : ""
+                }`}
+                onClick={() => setSelectedFileId(file.id)}
+              >
+                {file.fileName}
+              </button>
+            );
+          })}
+        </div>
+
+        <section className={styles.content} aria-label="Параметры конфига">
+          <div className={styles.pageIntro}>
+            <h1 className={styles.title}>
+              {activeFile.modName
+                ? `${activeFile.modName} — ${activeFile.fileName}`
+                : activeFile.fileName}
+            </h1>
+            {activeFile.summary && (
+              <p className={styles.description}>{activeFile.summary}</p>
+            )}
+
+            <div className={styles.legend} aria-label="Легенда статусов параметров">
+              <span className={styles.legendTitle}>Давность изменений:</span>
+              <span className={styles.legendItem} data-status="fresh">
+                <i aria-hidden="true" /> новое
+              </span>
+              <span className={styles.legendItem} data-status="actual">
+                <i aria-hidden="true" /> актуальные
+              </span>
+              <span className={styles.legendItem} data-status="aged">
+                <i aria-hidden="true" /> старое
+              </span>
+              <span className={styles.legendItem} data-status="base">
+                <i aria-hidden="true" /> база
+              </span>
+            </div>
+          </div>
+
+          <div className={styles.blocksList}>
+            {blocks.map((block) => (
+              <ConfigBlockCard
+                key={block.id}
+                block={block}
+                depth={0}
+                openMap={openMap}
+                onToggle={handleToggleBlock}
+              />
+            ))}
+          </div>
+        </section>
+
+        <footer className={styles.footer}>
+          <span>
+            <strong>Файлов:</strong> {MC_CONFIG_FILES.length} · <strong>Блоков (всего):</strong> {allBlockIds.length}
+          </span>
+          <span><strong>Kinland &copy; {new Date().getFullYear()}</strong></span>
+        </footer>
+      </div>
+    </main>
+  );
+};

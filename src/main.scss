@@ -8,14 +8,16 @@
   margin: 0;
 }
 
+html, body {
+  width: 100vw;
+  height: 100dvh;
+}
+
 html {
   background: var(--bg-primary);
 }
 
 body {
-  width: 100vw;
-  height: 100dvh;
-  background-color: var(--bg-primary);
   color: var(--text-primary);
   font-family: "JetBrains Mono", monospace;
   font-size: var(--font-md);
@@ -23,5 +25,4 @@ body {
   transition:
     background-color 0.4s ease,
     color 0.4s ease;
-  overflow: hidden;
 }
