@@ -55,6 +55,7 @@ export const dndesiresServerConfig: McConfigFileData = {
               range: "> 5",
               description:
                 "Максимальная дистанция отталкивания сущностей вентилятором в блоках.",
+              status: "base",
             },
             {
               key: "fanPullDistance",
@@ -63,6 +64,7 @@ export const dndesiresServerConfig: McConfigFileData = {
               range: "> 5",
               description:
                 "Максимальная дистанция притягивания сущностей вентилятором в блоках.",
+              status: "base",
             },
             {
               key: "fanBlockCheckRate",
@@ -71,6 +73,7 @@ export const dndesiresServerConfig: McConfigFileData = {
               range: "> 10",
               description:
                 "Интервал в игровых тиках между проверками препятствий воздушному потоку вентилятора.",
+              status: "base",
             },
             {
               key: "fanRotationArgmax",
@@ -79,6 +82,7 @@ export const dndesiresServerConfig: McConfigFileData = {
               range: "> 64",
               description:
                 "[in Revolutions per Minute] Скорость вращения, при которой достигаются максимальные характеристики вентилятора.",
+              status: "base",
             },
             {
               key: "fanProcessingTime",
@@ -87,6 +91,7 @@ export const dndesiresServerConfig: McConfigFileData = {
               range: "> 0",
               description:
                 "Число игровых тиков для срабатывания рецепта обработки потоком вентилятора.",
+              status: "base",
             },
           ],
         },
