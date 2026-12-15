@@ -17,10 +17,11 @@ export const createSifterServerConfig: McConfigFileData = {
       entries: [
         {
           key: "minimumSpeed",
-          value: 1.0,
+          value: 64.0,
           defaultValue: 1.0,
           range: "1.0 ~ 3.4028234663852886E38",
           description: "Минимально требуемая скорость вращения.",
+          status: "fresh"
         },
         {
           key: "outputCapacity",
@@ -28,6 +29,7 @@ export const createSifterServerConfig: McConfigFileData = {
           defaultValue: 16,
           range: "> 1",
           description: "Вместимость выходных предметов.",
+          status: "base"
         },
       ],
     },
@@ -39,10 +41,11 @@ export const createSifterServerConfig: McConfigFileData = {
       entries: [
         {
           key: "outputCapacity",
-          value: 8,
+          value: 3,
           defaultValue: 8,
           range: "> 1",
           description: "Количество предметов, обрабатываемых за цикл.",
+          status: "fresh"
         },
       ],
     },
@@ -57,12 +60,14 @@ export const createSifterServerConfig: McConfigFileData = {
           value: false,
           defaultValue: false,
           description: "Тратить прочность сетки при просеивании через сито.",
+          status: "base"
         },
         {
           key: "useMeshDurabilityWithHand",
           value: true,
           defaultValue: true,
           description: "Тратить прочность сетки при ручном просеивании.",
+          status: "base"
         },
       ],
       children: [
@@ -70,17 +75,29 @@ export const createSifterServerConfig: McConfigFileData = {
           id: "stress-values-v1",
           title: "[stressValues.v1]",
           subtitle: "# Stress values",
-          defaultOpen: false,
+          defaultOpen: true,
           children: [
             {
               id: "stress-values-v1-impact",
               title: "[stressValues.v1.impact]",
               subtitle:
                 "# [in Stress Units] Individual stress impact (doubles per speed step)",
-              defaultOpen: false,
+              defaultOpen: true,
               entries: [
-                { key: "sifter", value: 4.0 },
-                { key: "brass_sifter", value: 16.0 },
+                {
+                  key: "sifter",
+                  value: 64.0,
+                  defaultValue: 4.0,
+                  range: "> 1",
+                  status: "fresh"
+                },
+                {
+                  key: "brass_sifter",
+                  value: 128.0,
+                  defaultValue: 16.0,
+                  range: "> 1",
+                  status: "fresh"
+                },
               ],
             },
           ],
