@@ -13,7 +13,7 @@ export const iafCommonConfig: McConfigFileData = {
       id: "dragon",
       title: "dragon",
       subtitle: "Драконы: статы, полёт, выносливость, грифинг и логова",
-      defaultOpen: false,
+      defaultOpen: true,
       entries: [
         {
           key: "maxHealth",
@@ -402,7 +402,12 @@ export const iafCommonConfig: McConfigFileData = {
       subtitle: "Пикси: размер, лимит в деревне и кража предметов",
       defaultOpen: false,
       entries: [
-        { key: "size", value: 5, description: "Размер/масштаб пикси.", status: "base" },
+        {
+          key: "size",
+          value: 5,
+          description: "Размер/масштаб пикси.",
+          status: "base"
+        },
         {
           key: "maxPixiesPerVillage",
           value: 8,
@@ -467,7 +472,12 @@ export const iafCommonConfig: McConfigFileData = {
       subtitle: "Сирены: пение, спавн на пляжах и исчезновение утром",
       defaultOpen: false,
       entries: [
-        { key: "maxHealth", value: 50.0, description: "Максимальное здоровье сирены.", status: "base" },
+        {
+          key: "maxHealth",
+          value: 50.0,
+          description: "Максимальное здоровье сирены.",
+          status: "base"
+        },
         {
           key: "maxSingTime",
           value: 12000,
@@ -524,7 +534,12 @@ export const iafCommonConfig: McConfigFileData = {
       subtitle: "Горгоны: базовые характеристики",
       defaultOpen: false,
       entries: [
-        { key: "maxHealth", value: 100.0, description: "Максимальное здоровье горгоны.", status: "base" },
+        {
+          key: "maxHealth",
+          value: 100.0,
+          description: "Максимальное здоровье горгоны.",
+          status: "base"
+        },
       ],
     },
     {
@@ -571,8 +586,18 @@ export const iafCommonConfig: McConfigFileData = {
       subtitle: "Кокатрисы: спавн, яйца и взаимодействие с курами",
       defaultOpen: false,
       entries: [
-        { key: "spawn", value: true, description: "Разрешить спавн василисков/кокатрисов." },
-        { key: "spawnWeight", value: 4, description: "Вес спавна кокатрисов." },
+        {
+          key: "spawn",
+          value: true,
+          description: "Разрешить спавн василисков/кокатрисов.",
+          status: "base"
+        },
+        {
+          key: "spawnWeight",
+          value: 4,
+          description: "Вес спавна кокатрисов.",
+          status: "base"
+        },
         {
           key: "chickenSearchLength",
           value: 32,
@@ -827,15 +852,30 @@ export const iafCommonConfig: McConfigFileData = {
       subtitle: "Морские змеи: спавн, урон, грифинг и древний модификатор",
       defaultOpen: false,
       entries: [
-        { key: "spawnChance", value: 0.004, description: "Шанс спавна морского змея.", status: "base" },
+        {
+          key: "spawnChance",
+          value: 0.004,
+          description: "Шанс спавна морского змея.",
+          status: "base"
+        },
         {
           key: "griefing",
           value: false,
           description: "Разрешить ли морскому змею разрушать блоки.",
           status: "actual"
         },
-        { key: "baseHealth", value: 20.0, description: "Базовое здоровье морского змея.", status: "base" },
-        { key: "attackDamage", value: 4.0, description: "Базовый урон морского змея.", status: "base" },
+        {
+          key: "baseHealth",
+          value: 20.0,
+          description: "Базовое здоровье морского змея.",
+          status: "base"
+        },
+        {
+          key: "attackDamage",
+          value: 4.0,
+          description: "Базовый урон морского змея.",
+          status: "base"
+        },
         {
           key: "normalModifier",
           value: 1.0,
@@ -856,9 +896,24 @@ export const iafCommonConfig: McConfigFileData = {
       subtitle: "Личи: спавн и вес появления",
       defaultOpen: false,
       entries: [
-        { key: "spawn", value: true, description: "Разрешить спавн личей.", status: "base" },
-        { key: "spawnWeight", value: 4, description: "Вес спавна личей.", status: "base" },
-        { key: "spawnChance", value: 0.1, description: "Шанс спавна личей.", status: "base" },
+        {
+          key: "spawn",
+          value: true,
+          description: "Разрешить спавн личей.",
+          status: "base"
+        },
+        {
+          key: "spawnWeight",
+          value: 4,
+          description: "Вес спавна личей.",
+          status: "base"
+        },
+        {
+          key: "spawnChance",
+          value: 0.1,
+          description: "Шанс спавна личей.",
+          status: "base"
+        },
       ],
     },
     {
@@ -867,7 +922,12 @@ export const iafCommonConfig: McConfigFileData = {
       subtitle: "Гидры: здоровье и боевые параметры",
       defaultOpen: false,
       entries: [
-        { key: "maxHealth", value: 250.0, description: "Максимальное здоровье гидры.", status: "base" },
+        {
+          key: "maxHealth",
+          value: 250.0,
+          description: "Максимальное здоровье гидры.",
+          status: "base"
+        },
       ],
     },
     {
@@ -876,8 +936,18 @@ export const iafCommonConfig: McConfigFileData = {
       subtitle: "Гиппокампы: спавн, плавание и потоки пузырей",
       defaultOpen: false,
       entries: [
-        { key: "spawnChance", value: 0.025, description: "Шанс спавна гиппокампов.", status: "base" },
-        { key: "swimSpeedMod", value: 1.0, description: "Множитель скорости плавания.", status: "base" },
+        {
+          key: "spawnChance",
+          value: 0.025,
+          description: "Шанс спавна гиппокампов.",
+          status: "base"
+        },
+        {
+          key: "swimSpeedMod",
+          value: 1.0,
+          description: "Множитель скорости плавания.",
+          status: "base"
+        },
         {
           key: "bubbleColumnImmunity",
           value: false,
@@ -892,8 +962,18 @@ export const iafCommonConfig: McConfigFileData = {
       subtitle: "Призраки: спавн после смертей, сундуки и характеристики",
       defaultOpen: false,
       entries: [
-        { key: "maxHealth", value: 30.0, description: "Максимальное здоровье призрака.", status: "base" },
-        { key: "attackDamage", value: 3.0, description: "Урон атак призрака.", status: "base" },
+        {
+          key: "maxHealth",
+          value: 30.0,
+          description: "Максимальное здоровье призрака.",
+          status: "base"
+        },
+        {
+          key: "attackDamage",
+          value: 3.0,
+          description: "Урон атак призрака.",
+          status: "base"
+        },
         {
           key: "fromPlayerDeaths",
           value: true,
@@ -1034,7 +1114,7 @@ export const iafCommonConfig: McConfigFileData = {
       id: "armors",
       title: "armors",
       subtitle: "Броня: драконья сталь, чешуя, тролль, страж приливов и слоты",
-      defaultOpen: false,
+      defaultOpen: true,
       entries: [
         {
           key: "dragonSteelBaseDamage",
@@ -1210,7 +1290,7 @@ export const iafCommonConfig: McConfigFileData = {
       id: "worldgen",
       title: "worldgen",
       subtitle: "Генерация мира: логова драконов, храмы, деревни и дистанции",
-      defaultOpen: false,
+      defaultOpen: true,
       entries: [
         {
           key: "dangerousDistanceLimit",

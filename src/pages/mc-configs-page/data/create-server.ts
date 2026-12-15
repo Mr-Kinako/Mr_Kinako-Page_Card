@@ -22,6 +22,7 @@ export const createServerConfig: McConfigFileData = {
           range: "> 5",
           description:
             "[in Ticks] Время ожидания сервера перед отправкой пакетов синхронизации тикрейта (помогает точнее отображать анимации при TPS ниже 20).",
+          status: "base",
         },
       ],
     },
@@ -37,6 +38,7 @@ export const createServerConfig: McConfigFileData = {
           defaultValue: false,
           description:
             "Разрешить механическому прессу обрабатывать целые стаки за раз.",
+          status: "base",
         },
         {
           key: "bulkCutting",
@@ -44,6 +46,7 @@ export const createServerConfig: McConfigFileData = {
           defaultValue: false,
           description:
             "Разрешить механической пиле обрабатывать целые стаки за раз.",
+          status: "base",
         },
         {
           key: "allowBrewingInMixer",
@@ -51,6 +54,7 @@ export const createServerConfig: McConfigFileData = {
           defaultValue: true,
           description:
             "Разрешить варку поддерживаемых зелий связкой механического миксера и бассейна.",
+          status: "base",
         },
         {
           key: "allowShapelessInMixer",
@@ -58,6 +62,7 @@ export const createServerConfig: McConfigFileData = {
           defaultValue: true,
           description:
             "Разрешить обработку любых бесформенных рецептов крафта через миксер и бассейн.",
+          status: "base",
         },
         {
           key: "allowShapedSquareInPress",
@@ -65,6 +70,7 @@ export const createServerConfig: McConfigFileData = {
           defaultValue: true,
           description:
             "Разрешить обработку любых однокомпонентных рецептов 2x2 или 3x3 через пресс и бассейн.",
+          status: "base",
         },
         {
           key: "allowRegularCraftingInCrafter",
@@ -72,6 +78,7 @@ export const createServerConfig: McConfigFileData = {
           defaultValue: true,
           description:
             "Разрешить любые стандартные рецепты крафта через механические сборщики.",
+          status: "base",
         },
         {
           key: "maxFireworkIngredientsInCrafter",
@@ -80,6 +87,7 @@ export const createServerConfig: McConfigFileData = {
           range: "> 1",
           description:
             "Максимальное количество ингредиентов при крафте фейерверков в механических сборщиках.",
+          status: "base",
         },
         {
           key: "allowStonecuttingOnSaw",
@@ -87,6 +95,7 @@ export const createServerConfig: McConfigFileData = {
           defaultValue: true,
           description:
             "Разрешить любые рецепты камнереза на механической пиле.",
+          status: "base",
         },
         {
           key: "allowCastingBySpout",
@@ -94,6 +103,7 @@ export const createServerConfig: McConfigFileData = {
           defaultValue: true,
           description:
             "Разрешить носикам взаимодействовать с литейными столами и бассейнами из Tinkers' Construct.",
+          status: "base",
         },
         {
           key: "displayLogStrippingRecipes",
@@ -101,6 +111,7 @@ export const createServerConfig: McConfigFileData = {
           defaultValue: true,
           description:
             "Показывать ванильные взаимодействия обтёсывания брёвен в JEI.",
+          status: "base",
         },
         {
           key: "lightSourceCountForRefinedRadiance",
@@ -109,6 +120,7 @@ export const createServerConfig: McConfigFileData = {
           range: "> 1",
           description:
             "Количество уничтоженных источников света до превращения хроматического сплава в утончённое сияние.",
+          status: "base",
         },
         {
           key: "enableRefinedRadianceRecipe",
@@ -116,6 +128,7 @@ export const createServerConfig: McConfigFileData = {
           defaultValue: true,
           description:
             "Разрешить стандартные рецепты утончённого сияния в мире.",
+          status: "base",
         },
         {
           key: "enableShadowSteelRecipe",
@@ -123,6 +136,7 @@ export const createServerConfig: McConfigFileData = {
           defaultValue: true,
           description:
             "Разрешить стандартный рецепт теневой стали в мире.",
+          status: "base",
         },
       ],
     },
@@ -137,6 +151,7 @@ export const createServerConfig: McConfigFileData = {
           value: false,
           defaultValue: false,
           description: "Полностью отключить механику стресса.",
+          status: "base",
         },
         {
           key: "maxBeltLength",
@@ -144,6 +159,7 @@ export const createServerConfig: McConfigFileData = {
           defaultValue: 20,
           range: "> 5",
           description: "Максимальная длина механической ленты в блоках.",
+          status: "base",
         },
         {
           key: "maxChainConveyorLength",
@@ -151,6 +167,7 @@ export const createServerConfig: McConfigFileData = {
           defaultValue: 32,
           range: "> 5",
           description: "Максимальная длина соединений цепного конвейера в блоках.",
+          status: "base",
         },
         {
           key: "maxChainConveyorConnections",
@@ -159,6 +176,7 @@ export const createServerConfig: McConfigFileData = {
           range: "> 1",
           description:
             "Максимальное число соединений для каждого цепного конвейера.",
+          status: "base",
         },
         {
           key: "crushingDamage",
@@ -166,6 +184,7 @@ export const createServerConfig: McConfigFileData = {
           defaultValue: 4,
           range: "> 0",
           description: "Урон от активных дробильных колёс.",
+          status: "base",
         },
         {
           key: "maxRotationSpeed",
@@ -174,12 +193,14 @@ export const createServerConfig: McConfigFileData = {
           range: "> 64",
           description:
             "[in Revolutions per Minute] Максимально разрешённая скорость вращения для любого кинетического блока.",
+          status: "base",
         },
         {
           key: "ignoreDeployerAttacks",
           value: '"CREEPERS"',
           description:
             "Какие мобы игнорируют атаки развёртывателей (Allowed Values: ALL, CREEPERS, NONE).",
+          status: "base",
         },
         {
           key: "kineticValidationFrequency",
@@ -188,6 +209,7 @@ export const createServerConfig: McConfigFileData = {
           range: "> 5",
           description:
             "Интервал в игровых тиках между проверками актуальности источника у кинетических блоков.",
+          status: "base",
         },
         {
           key: "crankHungerMultiplier",
@@ -196,6 +218,7 @@ export const createServerConfig: McConfigFileData = {
           range: "0.0 ~ 1.0",
           description:
             "Множитель истощения от скорости при вращении рукоятки.",
+          status: "base",
         },
         {
           key: "minimumWindmillSails",
@@ -204,6 +227,7 @@ export const createServerConfig: McConfigFileData = {
           range: "> 0",
           description:
             "Число блоков парусов, необходимое для успешной сборки ветряной мельницы.",
+          status: "base",
         },
         {
           key: "windmillSailsPerRPM",
@@ -212,6 +236,7 @@ export const createServerConfig: McConfigFileData = {
           range: "> 1",
           description:
             "Число блоков парусов для увеличения скорости ветряной мельницы на 1 RPM.",
+          status: "base",
         },
         {
           key: "maxEjectorDistance",
@@ -220,6 +245,7 @@ export const createServerConfig: McConfigFileData = {
           range: "> 0",
           description:
             "Максимальная дальность броска утяжелённого катапультировщика в блоках.",
+          status: "base",
         },
         {
           key: "ejectorScanInterval",
@@ -228,6 +254,7 @@ export const createServerConfig: McConfigFileData = {
           range: "> 10",
           description:
             "Время в тиках до сканирования блоков на столкновение у запущенного катапультировщиком предмета.",
+          status: "base",
         },
       ],
       children: [
@@ -244,6 +271,7 @@ export const createServerConfig: McConfigFileData = {
               range: "> 5",
               description:
                 "Максимальная дистанция отталкивания сущностей вентилятором в блоках.",
+              status: "base",
             },
             {
               key: "fanPullDistance",
@@ -252,6 +280,7 @@ export const createServerConfig: McConfigFileData = {
               range: "> 5",
               description:
                 "Максимальная дистанция притягивания сущностей вентилятором в блоках.",
+              status: "base",
             },
             {
               key: "fanBlockCheckRate",
@@ -260,6 +289,7 @@ export const createServerConfig: McConfigFileData = {
               range: "> 10",
               description:
                 "Интервал в игровых тиках между проверками препятствий воздушному потоку вентилятора.",
+              status: "base",
             },
             {
               key: "fanRotationArgmax",
@@ -268,6 +298,7 @@ export const createServerConfig: McConfigFileData = {
               range: "> 64",
               description:
                 "[in Revolutions per Minute] Скорость вращения, при которой достигаются максимальные характеристики вентилятора.",
+              status: "base",
             },
             {
               key: "fanProcessingTime",
@@ -276,6 +307,7 @@ export const createServerConfig: McConfigFileData = {
               range: "> 0",
               description:
                 "Число игровых тиков для срабатывания рецепта обработки потоком вентилятора.",
+              status: "base",
             },
           ],
         },
@@ -292,6 +324,7 @@ export const createServerConfig: McConfigFileData = {
               range: "> 1",
               description:
                 "Максимальное число блоков в конструкции, перемещаемой поршнями, подшипниками и др.",
+              status: "base",
             },
             {
               key: "maxChassisRange",
@@ -299,6 +332,7 @@ export const createServerConfig: McConfigFileData = {
               defaultValue: 16,
               range: "> 1",
               description: "Максимальный радиус захвата шасси.",
+              status: "base",
             },
             {
               key: "maxPistonPoles",
@@ -307,6 +341,7 @@ export const createServerConfig: McConfigFileData = {
               range: "> 1",
               description:
                 "Максимальное число направляющих стержней позади механического поршня.",
+              status: "base",
             },
             {
               key: "maxRopeLength",
@@ -314,6 +349,7 @@ export const createServerConfig: McConfigFileData = {
               defaultValue: 384,
               range: "> 1",
               description: "Максимальная длина троса у тросового блока.",
+              status: "base",
             },
             {
               key: "maxCartCouplingLength",
@@ -322,6 +358,7 @@ export const createServerConfig: McConfigFileData = {
               range: "> 1",
               description:
                 "Максимально разрешённая дистанция между двумя сцепленными вагонетками.",
+              status: "base",
             },
             {
               key: "rollerFillDepth",
@@ -330,6 +367,7 @@ export const createServerConfig: McConfigFileData = {
               range: "> 1",
               description:
                 "Максимальная глубина заполнения блоков механическим катком.",
+              status: "base",
             },
             {
               key: "survivalContraptionPickup",
@@ -337,30 +375,35 @@ export const createServerConfig: McConfigFileData = {
               defaultValue: true,
               description:
                 "Можно ли поднимать конструкции на вагонетках в режиме выживания.",
+              status: "base",
             },
             {
               key: "movableSpawners",
               value: '"NO_PICKUP"',
               description:
                 "Перемещение спавнеров конструкциями (Allowed Values: MOVABLE, NO_PICKUP, UNMOVABLE).",
+              status: "base",
             },
             {
               key: "amethystMovement",
               value: '"NO_PICKUP"',
               description:
                 "Перемещение цветущего аметиста конструкциями (Allowed Values: MOVABLE, NO_PICKUP, UNMOVABLE).",
+              status: "base",
             },
             {
               key: "movableObsidian",
               value: '"UNMOVABLE"',
               description:
                 "Перемещение обсидиана конструкциями (Allowed Values: MOVABLE, NO_PICKUP, UNMOVABLE).",
+              status: "base",
             },
             {
               key: "movableReinforcedDeepslate",
               value: '"UNMOVABLE"',
               description:
                 "Перемещение укреплённого глубинного сланца конструкциями (Allowed Values: MOVABLE, NO_PICKUP, UNMOVABLE).",
+              status: "base",
             },
             {
               key: "moveItemsToStorage",
@@ -368,6 +411,7 @@ export const createServerConfig: McConfigFileData = {
               defaultValue: true,
               description:
                 "Складывать ли добытые или собранные конструкцией предметы в её хранилища.",
+              status: "base",
             },
             {
               key: "harvestPartiallyGrown",
@@ -375,6 +419,7 @@ export const createServerConfig: McConfigFileData = {
               defaultValue: false,
               description:
                 "Ломать ли жатвенным механизмом несозревшие культуры.",
+              status: "base",
             },
             {
               key: "harvesterReplants",
@@ -382,6 +427,7 @@ export const createServerConfig: McConfigFileData = {
               defaultValue: true,
               description:
                 "Пересаживать ли жатвенным механизмом культуры после сбора.",
+              status: "base",
             },
             {
               key: "minecartContraptionInContainers",
@@ -389,6 +435,7 @@ export const createServerConfig: McConfigFileData = {
               defaultValue: false,
               description:
                 "Можно ли класть конструкции на вагонетках в предметы-контейнеры.",
+              status: "base",
             },
             {
               key: "stabiliseStableContraptions",
@@ -396,6 +443,7 @@ export const createServerConfig: McConfigFileData = {
               defaultValue: false,
               description:
                 "[Technical] Создавать ли отдельную сущность для стабилизированных подшипников даже у неподвижных конструкций.",
+              status: "base",
             },
             {
               key: "syncPlayerPickupHitboxWithContraptionHitbox",
@@ -403,6 +451,7 @@ export const createServerConfig: McConfigFileData = {
               defaultValue: false,
               description:
                 "[Technical] Расширять ли хитбокс подбора игрока до размера хитбокса конструкции.",
+              status: "base",
             },
             {
               key: "noDropWhenContraptionReplaceBlocks",
@@ -410,6 +459,7 @@ export const createServerConfig: McConfigFileData = {
               defaultValue: false,
               description:
                 "Не ронять дроп, когда конструкция при установке замещает блоки в мире.",
+              status: "base",
             },
           ],
         },
@@ -427,6 +477,7 @@ export const createServerConfig: McConfigFileData = {
               range: "0.0 ~ 4096.0",
               description:
                 "[in Revolutions per Minute] Минимальная скорость вращения для уровня 'medium'.",
+              status: "base",
             },
             {
               key: "fastSpeed",
@@ -435,6 +486,7 @@ export const createServerConfig: McConfigFileData = {
               range: "0.0 ~ 65535.0",
               description:
                 "[in Revolutions per Minute] Минимальная скорость вращения для уровня 'fast'.",
+              status: "base",
             },
             {
               key: "mediumStressImpact",
@@ -443,6 +495,7 @@ export const createServerConfig: McConfigFileData = {
               range: "0.0 ~ 4096.0",
               description:
                 "[in Stress Units] Минимальная нагрузка стресса для уровня 'medium'.",
+              status: "base",
             },
             {
               key: "highStressImpact",
@@ -451,6 +504,7 @@ export const createServerConfig: McConfigFileData = {
               range: "0.0 ~ 65535.0",
               description:
                 "[in Stress Units] Минимальная нагрузка стресса для уровня 'high'.",
+              status: "base",
             },
             {
               key: "mediumCapacity",
@@ -459,6 +513,7 @@ export const createServerConfig: McConfigFileData = {
               range: "0.0 ~ 4096.0",
               description:
                 "[in Stress Units] Минимальный добавляемый запас мощности источниками для уровня 'medium'.",
+              status: "base",
             },
             {
               key: "highCapacity",
@@ -467,6 +522,7 @@ export const createServerConfig: McConfigFileData = {
               range: "0.0 ~ 65535.0",
               description:
                 "[in Stress Units] Минимальный добавляемый запас мощности источниками для уровня 'high'.",
+              status: "base",
             },
           ],
           children: [
@@ -474,7 +530,7 @@ export const createServerConfig: McConfigFileData = {
               id: "kinetics-stress-v2",
               title: "[kinetics.stressValues.v2]",
               subtitle: "# Fine tune the kinetic stats of individual components",
-              defaultOpen: false,
+              defaultOpen: true,
               children: [
                 {
                   id: "kinetics-stress-v2-impact",
@@ -483,53 +539,233 @@ export const createServerConfig: McConfigFileData = {
                     "# [in Stress Units] Individual stress impact (doubles per speed step)",
                   defaultOpen: false,
                   entries: [
-                    { key: "brass_encased_shaft", value: 0.0 },
-                    { key: "turntable", value: 4.0 },
-                    { key: "clutch", value: 0.0 },
-                    { key: "mechanical_mixer", value: 4.0 },
-                    { key: "gearbox", value: 0.0 },
-                    { key: "mechanical_bearing", value: 4.0 },
-                    { key: "copper_backtank", value: 4.0 },
-                    { key: "hose_pulley", value: 4.0 },
-                    { key: "display_board", value: 0.0 },
-                    { key: "crushing_wheel", value: 8.0 },
-                    { key: "adjustable_chain_gearshift", value: 0.0 },
-                    { key: "millstone", value: 4.0 },
-                    { key: "rotation_speed_controller", value: 0.0 },
-                    { key: "sticky_mechanical_piston", value: 4.0 },
-                    { key: "mechanical_crafter", value: 2.0 },
-                    { key: "deployer", value: 4.0 },
-                    { key: "elevator_pulley", value: 4.0 },
-                    { key: "stressometer", value: 0.0 },
-                    { key: "cogwheel", value: 0.0 },
-                    { key: "encased_chain_drive", value: 0.0 },
-                    { key: "belt", value: 0.0 },
-                    { key: "brass_encased_large_cogwheel", value: 0.0 },
-                    { key: "weighted_ejector", value: 2.0 },
-                    { key: "chain_conveyor", value: 1.0 },
-                    { key: "mechanical_saw", value: 4.0 },
-                    { key: "flywheel", value: 0.0 },
-                    { key: "mechanical_piston", value: 4.0 },
-                    { key: "speedometer", value: 0.0 },
-                    { key: "brass_encased_cogwheel", value: 0.0 },
-                    { key: "clockwork_bearing", value: 4.0 },
-                    { key: "mechanical_press", value: 8.0 },
-                    { key: "mechanical_drill", value: 4.0 },
-                    { key: "andesite_encased_shaft", value: 0.0 },
-                    { key: "netherite_backtank", value: 4.0 },
-                    { key: "mechanical_arm", value: 2.0 },
-                    { key: "sequenced_gearshift", value: 0.0 },
-                    { key: "andesite_encased_large_cogwheel", value: 0.0 },
-                    { key: "shaft", value: 0.0 },
-                    { key: "cuckoo_clock", value: 1.0 },
-                    { key: "gearshift", value: 0.0 },
-                    { key: "rope_pulley", value: 4.0 },
-                    { key: "andesite_encased_cogwheel", value: 0.0 },
-                    { key: "large_cogwheel", value: 0.0 },
-                    { key: "encased_fan", value: 2.0 },
-                    { key: "mysterious_cuckoo_clock", value: 1.0 },
-                    { key: "gantry_shaft", value: 0.0 },
-                    { key: "mechanical_pump", value: 4.0 },
+                    {
+                      key: "brass_encased_shaft",
+                      value: 0.0,
+                      status: "base"
+                    },
+                    {
+                      key: "turntable",
+                      value: 4.0,
+                      status: "base"
+                    },
+                    {
+                      key: "clutch",
+                      value: 0.0,
+                      status: "base"
+                    },
+                    {
+                      key: "mechanical_mixer",
+                      value: 4.0,
+                      status: "base"
+                    },
+                    {
+                      key: "gearbox",
+                      value: 0.0,
+                      status: "base"
+                    },
+                    {
+                      key: "mechanical_bearing",
+                      value: 4.0,
+                      status: "base"
+                    },
+                    {
+                      key: "copper_backtank",
+                      value: 4.0,
+                      status: "base"
+                    },
+                    {
+                      key: "hose_pulley",
+                      value: 4.0,
+                      status: "base"
+                    },
+                    {
+                      key: "display_board",
+                      value: 0.0,
+                      status: "base"
+                    },
+                    {
+                      key: "crushing_wheel",
+                      value: 8.0,
+                      status: "base"
+                    },
+                    {
+                      key: "adjustable_chain_gearshift",
+                      value: 0.0,
+                      status: "base"
+                    },
+                    {
+                      key: "millstone",
+                      value: 4.0,
+                      status: "base"
+                    },
+                    {
+                      key: "rotation_speed_controller",
+                      value: 0.0,
+                      status: "base"
+                    },
+                    {
+                      key: "sticky_mechanical_piston",
+                      value: 4.0,
+                      status: "base"
+                    },
+                    {
+                      key: "mechanical_crafter",
+                      value: 2.0,
+                      status: "base"
+                    },
+                    {
+                      key: "deployer",
+                      value: 4.0,
+                      status: "base"
+                    },
+                    {
+                      key: "elevator_pulley",
+                      value: 4.0,
+                      status: "base"
+                    },
+                    {
+                      key: "stressometer",
+                      value: 0.0,
+                      status: "base"
+                    },
+                    {
+                      key: "cogwheel",
+                      value: 0.0,
+                      status: "base"
+                    },
+                    {
+                      key: "encased_chain_drive",
+                      value: 0.0,
+                      status: "base"
+                    },
+                    {
+                      key: "belt",
+                      value: 0.0,
+                      status: "base"
+                    },
+                    {
+                      key: "brass_encased_large_cogwheel",
+                      value: 0.0,
+                      status: "base"
+                    },
+                    {
+                      key: "weighted_ejector",
+                      value: 2.0,
+                      status: "base"
+                    },
+                    {
+                      key: "chain_conveyor",
+                      value: 1.0,
+                      status: "base"
+                    },
+                    {
+                      key: "mechanical_saw",
+                      value: 4.0,
+                      status: "base"
+                    },
+                    {
+                      key: "flywheel",
+                      value: 0.0,
+                      status: "base"
+                    },
+                    {
+                      key: "mechanical_piston",
+                      value: 4.0,
+                      status: "base"
+                    },
+                    {
+                      key: "speedometer",
+                      value: 0.0,
+                      status: "base"
+                    },
+                    {
+                      key: "brass_encased_cogwheel",
+                      value: 0.0,
+                      status: "base"
+                    },
+                    {
+                      key: "clockwork_bearing",
+                      value: 4.0,
+                      status: "base"
+                    },
+                    {
+                      key: "mechanical_press",
+                      value: 8.0,
+                      status: "base"
+                    },
+                    {
+                      key: "mechanical_drill",
+                      value: 4.0,
+                      status: "base"
+                    },
+                    {
+                      key: "andesite_encased_shaft",
+                      value: 0.0,
+                      status: "base"
+                    },
+                    {
+                      key: "netherite_backtank",
+                      value: 4.0,
+                      status: "base"
+                    },
+                    {
+                      key: "mechanical_arm",
+                      value: 2.0,
+                      status: "base"
+                    },
+                    {
+                      key: "sequenced_gearshift",
+                      value: 0.0,
+                      status: "base"
+                    },
+                    {
+                      key: "andesite_encased_large_cogwheel",
+                      value: 0.0,
+                      status: "base"
+                    },
+                    {
+                      key: "shaft",
+                      value: 0.0,
+                      status: "base"
+                    },
+                    {
+                      key: "cuckoo_clock",
+                      value: 1.0,
+                      status: "base"
+                    },
+                    {
+                      key: "gearshift",
+                      value: 0.0,
+                      status: "base"
+                    },
+                    {
+                      key: "rope_pulley",
+                      value: 4.0,
+                      status: "base"
+                    },
+                    {
+                      key: "andesite_encased_cogwheel",
+                      value: 0.0,
+                      status: "base"
+                    },
+                    {
+                      key: "large_cogwheel",
+                      value: 0.0,
+                      status: "base"
+                    },
+                    {
+                      key: "encased_fan",
+                      value: 2.0,
+                      status: "base"
+                    },
+                    {
+                      key: "mysterious_cuckoo_clock",
+                      value: 1.0,
+                      status: "base"
+                    },
+                    { key: "gantry_shaft", value: 0.0, status: "base" },
+                    { key: "mechanical_pump", value: 4.0, status: "base" },
                   ],
                 },
                 {
@@ -538,13 +774,37 @@ export const createServerConfig: McConfigFileData = {
                   subtitle: "# [in Stress Units] Source stress capacity",
                   defaultOpen: false,
                   entries: [
-                    { key: "steam_engine", value: 1024.0 },
-                    { key: "water_wheel", value: 32.0 },
-                    { key: "copper_valve_handle", value: 8.0 },
-                    { key: "hand_crank", value: 8.0 },
-                    { key: "creative_motor", value: 16384.0 },
-                    { key: "large_water_wheel", value: 128.0 },
-                    { key: "windmill_bearing", value: 512.0 },
+                    {
+                      key: "steam_engine",
+                      value: 1024.0,
+                      status: "base"
+                    },
+                    {
+                      key: "water_wheel",
+                      value: 32.0,
+                      status: "base"
+                    },
+                    {
+                      key: "copper_valve_handle",
+                      value: 8.0,
+                      status: "base"
+                    },
+                    {
+                      key: "hand_crank",
+                      value: 8.0,
+                      status: "base"
+                    },
+                    {
+                      key: "creative_motor",
+                      value: 16384.0,
+                      status: "base"
+                    },
+                    {
+                      key: "large_water_wheel",
+                      value: 128.0,
+                      status: "base"
+                    },
+                    { key: "windmill_bearing", value: 512.0, status: "base" },
                   ],
                 },
               ],
@@ -565,6 +825,7 @@ export const createServerConfig: McConfigFileData = {
           defaultValue: 8,
           range: "> 1",
           description: "[in Buckets] Объём жидкости в резервуаре на один блок.",
+          status: "base"
         },
         {
           key: "fluidTankMaxHeight",
@@ -572,6 +833,7 @@ export const createServerConfig: McConfigFileData = {
           defaultValue: 32,
           range: "> 1",
           description: "[in Blocks] Максимальная высота резервуара жидкости.",
+          status: "base"
         },
         {
           key: "mechanicalPumpRange",
@@ -580,6 +842,7 @@ export const createServerConfig: McConfigFileData = {
           range: "> 1",
           description:
             "[in Blocks] Максимальная дистанция подачи или откачки жидкости механическим насосом с каждой стороны.",
+          status: "base"
         },
         {
           key: "hosePulleyRange",
@@ -588,6 +851,7 @@ export const createServerConfig: McConfigFileData = {
           range: "> 1",
           description:
             "[in Blocks] Максимальная дистанция забора блоков жидкости шланговым блоком.",
+          status: "base"
         },
         {
           key: "hosePulleyBlockThreshold",
@@ -596,6 +860,7 @@ export const createServerConfig: McConfigFileData = {
           range: "> -1",
           description:
             "[in Blocks] [-1 to disable this behaviour] Минимум блоков жидкости, который должен найти шланговый блок, чтобы считать источник бесконечным.",
+          status: "base"
         },
         {
           key: "fillInfinite",
@@ -603,12 +868,14 @@ export const createServerConfig: McConfigFileData = {
           defaultValue: false,
           description:
             "Продолжать ли заполнять источники выше порога бесконечности с помощью шланговых блоков.",
+          status: "base"
         },
         {
           key: "bottomlessFluidMode",
           value: '"ALLOW_BY_TAG"',
           description:
             "Какие жидкости можно выкачивать бесконечно (Allowed Values: ALLOW_ALL, DENY_ALL, ALLOW_BY_TAG, DENY_BY_TAG).",
+          status: "base"
         },
         {
           key: "fluidFillPlaceFluidSourceBlocks",
@@ -616,6 +883,7 @@ export const createServerConfig: McConfigFileData = {
           defaultValue: true,
           description:
             "Разрешать ли шланговым блокам размещать блоки источников жидкости.",
+          status: "base"
         },
         {
           key: "pipesPlaceFluidSourceBlocks",
@@ -623,6 +891,7 @@ export const createServerConfig: McConfigFileData = {
           defaultValue: true,
           description:
             "Разрешать ли открытым трубам размещать блоки источников жидкости.",
+          status: "base"
         },
       ],
     },
@@ -639,6 +908,7 @@ export const createServerConfig: McConfigFileData = {
           range: "> 1",
           description:
             "Число тиков ожидания воронки между переносами предметов без повторной активации редстоуном.",
+          status: "base"
         },
         {
           key: "psiTimeout",
@@ -647,6 +917,7 @@ export const createServerConfig: McConfigFileData = {
           range: "> 1",
           description:
             "Число тиков ожидания портативного интерфейса хранилища перед тем как отпустить конструкцию.",
+          status: "base"
         },
         {
           key: "mechanicalArmRange",
@@ -655,6 +926,7 @@ export const createServerConfig: McConfigFileData = {
           range: "> 1",
           description:
             "Максимальная дистанция действия механической руки в блоках.",
+          status: "base"
         },
         {
           key: "packagePortRange",
@@ -663,6 +935,7 @@ export const createServerConfig: McConfigFileData = {
           range: "> 1",
           description:
             "Максимальная дистанция установки почтового порта от цели в блоках.",
+          status: "base"
         },
         {
           key: "linkRange",
@@ -671,6 +944,7 @@ export const createServerConfig: McConfigFileData = {
           range: "> 1",
           description:
             "Максимально возможная дальность связей редстоун-линков в блоках.",
+          status: "base"
         },
         {
           key: "displayLinkRange",
@@ -679,6 +953,7 @@ export const createServerConfig: McConfigFileData = {
           range: "> 1",
           description:
             "Максимально возможная дистанция между инфо-линком и целевым блоком в блоках.",
+          status: "base"
         },
         {
           key: "vaultCapacity",
@@ -687,6 +962,7 @@ export const createServerConfig: McConfigFileData = {
           range: "1 ~ 2048",
           description:
             "Общее число стаков, которое вмещает хранилище на один блок размера.",
+          status: "base"
         },
         {
           key: "chainConveyorCapacity",
@@ -695,6 +971,7 @@ export const createServerConfig: McConfigFileData = {
           range: "> 1",
           description:
             "Число посылок, которое цепной конвейер может нести одновременно.",
+          status: "base"
         },
         {
           key: "brassTunnelTimer",
@@ -703,6 +980,7 @@ export const createServerConfig: McConfigFileData = {
           range: "1 ~ 10",
           description:
             "Число тиков ожидания латунного туннеля между распределениями.",
+          status: "base"
         },
         {
           key: "factoryGaugeTimer",
@@ -711,6 +989,7 @@ export const createServerConfig: McConfigFileData = {
           range: "> 5",
           description:
             "Число тиков ожидания заводского датчика между запросами.",
+          status: "base",
         },
         {
           key: "seatHostileMobs",
@@ -718,6 +997,7 @@ export const createServerConfig: McConfigFileData = {
           defaultValue: true,
           description:
             "Садятся ли враждебные мобы на сиденье при проходе рядом.",
+          status: "base"
         },
       ],
     },
@@ -725,7 +1005,7 @@ export const createServerConfig: McConfigFileData = {
       id: "schematics",
       title: "[schematics]",
       subtitle: "# Everything related to Schematic tools",
-      defaultOpen: false,
+      defaultOpen: true,
       entries: [
         {
           key: "creativePrintIncludesAir",
@@ -733,6 +1013,7 @@ export const createServerConfig: McConfigFileData = {
           defaultValue: false,
           description:
             "Должна ли печать схемы напрямую в творческом режиме заменять блоки мира на воздух.",
+          status: "base"
         },
         {
           key: "maxSchematics",
@@ -741,6 +1022,7 @@ export const createServerConfig: McConfigFileData = {
           range: "> 1",
           description:
             "Число загружаемых игроком схем до перезаписи предыдущих.",
+          status: "base"
         },
         {
           key: "maxTotalSchematicSize",
@@ -749,6 +1031,7 @@ export const createServerConfig: McConfigFileData = {
           range: "> 16",
           description:
             "[in KiloBytes] Максимально разрешённый размер загружаемых схем.",
+          status: "actual",
         },
         {
           key: "maxSchematicPacketSize",
@@ -757,6 +1040,7 @@ export const createServerConfig: McConfigFileData = {
           range: "256 ~ 32767",
           description:
             "[in Bytes] Максимальный размер пакета, на которые разбиваются загружаемые схемы.",
+          status: "base"
         },
         {
           key: "schematicIdleTimeout",
@@ -765,6 +1049,7 @@ export const createServerConfig: McConfigFileData = {
           range: "> 100",
           description:
             "Число игровых тиков без новых пакетов до отмены активной загрузки схемы.",
+          status: "base"
         },
       ],
       children: [
@@ -781,6 +1066,7 @@ export const createServerConfig: McConfigFileData = {
               range: "> 1",
               description:
                 "Число игровых тиков между выстрелами пушки (больше = медленнее).",
+              status: "base"
             },
             {
               key: "schematicannonShotsPerGunpowder",
@@ -789,6 +1075,7 @@ export const createServerConfig: McConfigFileData = {
               range: "> 1",
               description:
                 "Число блоков, которое схемная пушка может напечатать за один порох.",
+              status: "base"
             },
           ],
         },
@@ -807,6 +1094,7 @@ export const createServerConfig: McConfigFileData = {
           range: "> 10",
           description:
             "Максимальная дистанция до активного зеркала для срабатывания жезла симметрии.",
+          status: "base"
         },
         {
           key: "placementAssistRange",
@@ -815,6 +1103,7 @@ export const createServerConfig: McConfigFileData = {
           range: "> 3",
           description:
             "Максимальная дистанция от точки взаимодействия до блока при помощи в установке.",
+          status: "base"
         },
         {
           key: "toolboxRange",
@@ -823,6 +1112,7 @@ export const createServerConfig: McConfigFileData = {
           range: "> 1",
           description:
             "Максимальная дистанция взаимодействия ящика инструментов с инвентарями игроков.",
+          status: "base"
         },
         {
           key: "airInBacktank",
@@ -831,6 +1121,7 @@ export const createServerConfig: McConfigFileData = {
           range: "> 1",
           description:
             "Максимальный запас воздуха в баке (в секундах подводного дыхания).",
+          status: "base"
         },
         {
           key: "enchantedBacktankCapacity",
@@ -839,6 +1130,7 @@ export const createServerConfig: McConfigFileData = {
           range: "> 1",
           description:
             "Объём воздуха, добавляемый каждым уровнем чар «Ёмкость» на баке.",
+          status: "base"
         },
         {
           key: "maxExtendoGripActions",
@@ -847,6 +1139,7 @@ export const createServerConfig: McConfigFileData = {
           range: "> 0",
           description:
             "Число бесплатных действий удлинителя руки от одного полного медного бака (0 — неразрушимо).",
+          status: "base"
         },
         {
           key: "maxPotatoCannonShots",
@@ -855,6 +1148,7 @@ export const createServerConfig: McConfigFileData = {
           range: "> 0",
           description:
             "Число бесплатных выстрелов картофелемёта от одного полного медного бака (0 — неразрушимо).",
+          status: "base"
         },
       ],
     },
@@ -870,6 +1164,7 @@ export const createServerConfig: McConfigFileData = {
           defaultValue: true,
           description:
             "Могут ли движущиеся поезда наносить урон при столкновении мобам и игрокам.",
+          status: "base"
         },
         {
           key: "maxTrackPlacementLength",
@@ -878,6 +1173,7 @@ export const createServerConfig: McConfigFileData = {
           range: "> 16",
           description:
             "Максимальная длина рельсового пути, укладываемого за одну партию или поворот.",
+          status: "base"
         },
         {
           key: "maxAssemblyLength",
@@ -886,6 +1182,7 @@ export const createServerConfig: McConfigFileData = {
           range: "5 ~ 512",
           description:
             "Максимальная длина сборочного пути на станции поезда.",
+          status: "base"
         },
         {
           key: "maxBogeyCount",
@@ -894,6 +1191,7 @@ export const createServerConfig: McConfigFileData = {
           range: "1 ~ 200",
           description:
             "Максимальное число колёсных пар (богги), собранных в одном поезде.",
+          status: "base"
         },
         {
           key: "manualTrainSpeedModifier",
@@ -902,6 +1200,7 @@ export const createServerConfig: McConfigFileData = {
           range: "0.0 ~ 3.4028234663852886E38",
           description:
             "Относительная скорость поезда при ручном управлении по сравнению с расписанием.",
+          status: "base"
         },
       ],
       children: [
@@ -918,6 +1217,7 @@ export const createServerConfig: McConfigFileData = {
               range: "0.0 ~ 3.4028234663852886E38",
               description:
                 "[in Blocks/Second] Максимальная скорость любого собранного поезда.",
+              status: "base"
             },
             {
               key: "trainTurningTopSpeed",
@@ -926,6 +1226,7 @@ export const createServerConfig: McConfigFileData = {
               range: "0.0 ~ 3.4028234663852886E38",
               description:
                 "[in Blocks/Second] Максимальная скорость поезда на повороте.",
+              status: "base"
             },
             {
               key: "trainAcceleration",
@@ -934,6 +1235,7 @@ export const createServerConfig: McConfigFileData = {
               range: "0.0 ~ 3.4028234663852886E38",
               description:
                 "[in Blocks/Second²] Ускорение любого собранного поезда.",
+              status: "base"
             },
           ],
         },
@@ -950,6 +1252,7 @@ export const createServerConfig: McConfigFileData = {
               range: "0.0 ~ 3.4028234663852886E38",
               description:
                 "[in Blocks/Second] Максимальная скорость поездов с тягой.",
+              status: "base"
             },
             {
               key: "poweredTrainTurningTopSpeed",
@@ -958,6 +1261,7 @@ export const createServerConfig: McConfigFileData = {
               range: "0.0 ~ 3.4028234663852886E38",
               description:
                 "[in Blocks/Second] Максимальная скорость поездов с тягой на повороте.",
+              status: "base"
             },
             {
               key: "poweredTrainAcceleration",
@@ -966,6 +1270,7 @@ export const createServerConfig: McConfigFileData = {
               range: "0.0 ~ 3.4028234663852886E38",
               description:
                 "[in Blocks/Second²] Ускорение поездов с тягой.",
+              status: "base"
             },
           ],
         },

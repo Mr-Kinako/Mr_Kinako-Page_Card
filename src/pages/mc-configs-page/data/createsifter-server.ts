@@ -13,7 +13,7 @@ export const createSifterServerConfig: McConfigFileData = {
       id: "sifter",
       title: "[Sifter]",
       subtitle: "# Sifter",
-      defaultOpen: false,
+      defaultOpen: true,
       entries: [
         {
           key: "minimumSpeed",
@@ -37,7 +37,7 @@ export const createSifterServerConfig: McConfigFileData = {
       id: "brass-sifter",
       title: '["Brass Sifter"]',
       subtitle: "# Brass Sifter",
-      defaultOpen: false,
+      defaultOpen: true,
       entries: [
         {
           key: "outputCapacity",
@@ -53,7 +53,7 @@ export const createSifterServerConfig: McConfigFileData = {
       id: "meshes",
       title: "[Meshes]",
       subtitle: "# Meshes",
-      defaultOpen: false,
+      defaultOpen: true,
       entries: [
         {
           key: "useMeshDurabilityWithSifter",

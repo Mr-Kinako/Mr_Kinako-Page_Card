@@ -13,7 +13,7 @@ export const dndesiresServerConfig: McConfigFileData = {
       id: "server",
       title: "[server]",
       subtitle: "# Configs for the World",
-      defaultOpen: false,
+      defaultOpen: true,
       entries: [
         {
           key: "chanceForOreStone",
@@ -46,7 +46,7 @@ export const dndesiresServerConfig: McConfigFileData = {
           id: "kinetics-industrial-fan",
           title: "[kinetics.industrialFan]",
           subtitle: "# Industrial Fan",
-          defaultOpen: false,
+          defaultOpen: true,
           entries: [
             {
               key: "fanPushDistance",
@@ -99,7 +99,7 @@ export const dndesiresServerConfig: McConfigFileData = {
           id: "kinetics-stress-values",
           title: "[kinetics.stressValues]",
           subtitle: "# Fine tune the kinetic stats of individual components",
-          defaultOpen: false,
+          defaultOpen: true,
           children: [
             {
               id: "kinetics-stress-impact",
