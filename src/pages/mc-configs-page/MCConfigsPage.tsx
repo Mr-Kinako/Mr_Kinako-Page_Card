@@ -7,6 +7,7 @@ import {
   collectAllBlockIds,
   filterConfigBlocksByAge,
   countEntriesByStatus,
+  filterConfigBlocksByModified,
 } from "./lib/configTree";
 import type { ChangeAgeTypes, McConfigFileData } from "./mc-configs.types";
 import { ConfigBlockCard } from "./ui/ConfigBlockCard";
@@ -18,6 +19,7 @@ export const MCConfigsPage = () => {
   const [selectedFileId, setSelectedFileId] = useState<string>(
     MC_CONFIG_FILES[0]?.id ?? ""
   );
+  const [onlyModified, setOnlyModified] = useState(false);
 
   const activeFile: McConfigFileData | undefined = useMemo(
     () =>
@@ -36,10 +38,10 @@ export const MCConfigsPage = () => {
 
   const statusCounts = useMemo(() => countEntriesByStatus(blocks), [blocks]);
 
-  const filteredBlocks = useMemo(
-    () => filterConfigBlocksByAge(blocks, ageFilter),
-    [blocks, ageFilter]
-  );
+  const visibleBlocks = useMemo(() => {
+    const byAge = filterConfigBlocksByAge(blocks, ageFilter);
+    return filterConfigBlocksByModified(byAge, onlyModified);
+  }, [blocks, ageFilter, onlyModified]);
 
   const allExpanded = useMemo(
     () => allBlockIds.length > 0 && allBlockIds.every((id) => openMap[id]),
@@ -154,26 +156,40 @@ export const MCConfigsPage = () => {
             </div>
           </div>
 
-          <AgeFilterBar
-            value={ageFilter}
-            onChange={setAgeFilter}
-            counts={statusCounts}
-          />
+          <div className={styles.controlsRow}>
+            <AgeFilterBar
+              value={ageFilter}
+              onChange={setAgeFilter}
+              counts={statusCounts}
+            />
 
-          {filteredBlocks.length === 0 ? (
+            <button
+              type="button"
+              aria-pressed={onlyModified}
+              className={`${styles.modifiedToggleBtn} ${onlyModified ? styles.modifiedToggleBtnActive : ""}`}
+              onClick={() => setOnlyModified((prev) => !prev)}
+            >
+              Только изменённые от базы
+            </button>
+          </div>
+
+          {visibleBlocks.length === 0 ? (
             <div className={styles.emptyFilterState}>
               <p>Нет параметров с выбранным статусом.</p>
               <button
                 type="button"
                 className={styles.resetFilterBtn}
-                onClick={() => setAgeFilter("all")}
+                onClick={() => {
+                  setAgeFilter("all");
+                  setOnlyModified(false);
+                }}
               >
-                Сбросить фильтр
+                Сбросить фильтры
               </button>
             </div>
           ) : (
             <div className={styles.blocksList}>
-              {filteredBlocks.map((block) => (
+              {visibleBlocks.map((block) => (
                 <ConfigBlockCard
                   key={block.id}
                   block={block}

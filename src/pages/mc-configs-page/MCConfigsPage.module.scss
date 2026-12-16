@@ -208,6 +208,42 @@
         }
       }
 
+      .controlsRow {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem 0.75rem;
+        padding: 0.65rem 1.25rem;
+        background-color: var(--bg-subtle);
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .modifiedToggleBtn {
+        background: transparent;
+        color: var(--text-secondary);
+        border: 1px solid var(--border-color);
+        padding: 0.25rem 0.65rem;
+        font-family: inherit;
+        font-size: 12px;
+        cursor: pointer;
+        user-select: none;
+        transition: all 0.2s ease;
+
+        &:hover,
+        &:focus-visible {
+          color: var(--text-primary);
+          background-color: var(--btn-hover-bg);
+          outline: none;
+        }
+
+        &.modifiedToggleBtnActive {
+          color: var(--status-fresh-text);
+          background-color: var(--btn-hover-bg);
+          border-color: var(--status-fresh-border);
+        }
+      }
+
       .pageIntro {
         margin-bottom: 1.5rem;
 

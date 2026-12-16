@@ -1,6 +1,51 @@
 // src/pages/mc-configs-page/lib/configTree.ts
 
-import type { ChangeAgeTypes, ConfigBlockData } from "../mc-configs.types";
+import type { ChangeAgeTypes, ConfigBlockData, ConfigEntry } from "../mc-configs.types";
+
+const normalizeComparableValue = (value: ConfigEntry["value"]): string =>
+  Array.isArray(value) ? JSON.stringify(value) : JSON.stringify(value ?? null);
+
+export function isEntryModifiedFromDefault(entry: ConfigEntry): boolean {
+  if (entry.defaultValue !== undefined) {
+    if (entry.status === "base") return false;
+    return (
+      normalizeComparableValue(entry.value) !==
+      normalizeComparableValue(entry.defaultValue)
+    );
+  }
+
+  return entry.status === "fresh" || entry.status === "actual" || entry.status === "aged";
+}
+
+export function filterConfigBlocksByModified(
+  blocks: ConfigBlockData[],
+  onlyModified: boolean,
+): ConfigBlockData[] {
+  if (!onlyModified) {
+    return blocks;
+  }
+
+  const result: ConfigBlockData[] = [];
+
+  for (const block of blocks) {
+    const filteredEntries = (block.entries ?? []).filter(
+      isEntryModifiedFromDefault
+    );
+    const filteredChildren = block.children?.length
+      ? filterConfigBlocksByModified(block.children, true)
+      : [];
+
+    if (filteredEntries.length > 0 || filteredChildren.length > 0) {
+      result.push({
+        ...block,
+        entries: filteredEntries,
+        children: filteredChildren,
+      });
+    }
+  }
+
+  return result;
+}
 
 export function collectAllBlockIds(blocks: ConfigBlockData[]): string[] {
   const ids: string[] = [];
