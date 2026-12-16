@@ -5,9 +5,12 @@ import { MC_CONFIG_FILES } from "./data";
 import {
   buildInitialBlockOpenMap,
   collectAllBlockIds,
+  filterConfigBlocksByAge,
+  countEntriesByStatus,
 } from "./lib/configTree";
-import type { McConfigFileData } from "./mc-configs.types";
+import type { ChangeAgeTypes, McConfigFileData } from "./mc-configs.types";
 import { ConfigBlockCard } from "./ui/ConfigBlockCard";
+import { AgeFilterBar } from "./ui/AgeFilterBar";
 import styles from "./MCConfigsPage.module.scss";
 
 export const MCConfigsPage = () => {
@@ -22,18 +25,21 @@ export const MCConfigsPage = () => {
       MC_CONFIG_FILES[0],
     [selectedFileId]
   );
-
   const blocks = activeFile?.blocks ?? [];
 
-  const allBlockIds = useMemo(() => collectAllBlockIds(blocks), [blocks]);
-
+  const [ageFilter, setAgeFilter] = useState<ChangeAgeTypes>("all");
   const [openMap, setOpenMap] = useState<Record<string, boolean>>(() =>
     buildInitialBlockOpenMap(blocks)
   );
 
-  useEffect(() => {
-    setOpenMap(buildInitialBlockOpenMap(blocks));
-  }, [blocks]);
+  const allBlockIds = useMemo(() => collectAllBlockIds(blocks), [blocks]);
+
+  const statusCounts = useMemo(() => countEntriesByStatus(blocks), [blocks]);
+
+  const filteredBlocks = useMemo(
+    () => filterConfigBlocksByAge(blocks, ageFilter),
+    [blocks, ageFilter]
+  );
 
   const allExpanded = useMemo(
     () => allBlockIds.length > 0 && allBlockIds.every((id) => openMap[id]),
@@ -51,6 +57,10 @@ export const MCConfigsPage = () => {
     const nextState = !allExpanded;
     setOpenMap(Object.fromEntries(allBlockIds.map((id) => [id, nextState])));
   };
+
+  useEffect(() => {
+    setOpenMap(buildInitialBlockOpenMap(blocks));
+  }, [blocks]);
 
   if (!activeFile) {
     return (
@@ -144,17 +154,36 @@ export const MCConfigsPage = () => {
             </div>
           </div>
 
-          <div className={styles.blocksList}>
-            {blocks.map((block) => (
-              <ConfigBlockCard
-                key={block.id}
-                block={block}
-                depth={0}
-                openMap={openMap}
-                onToggle={handleToggleBlock}
-              />
-            ))}
-          </div>
+          <AgeFilterBar
+            value={ageFilter}
+            onChange={setAgeFilter}
+            counts={statusCounts}
+          />
+
+          {filteredBlocks.length === 0 ? (
+            <div className={styles.emptyFilterState}>
+              <p>Нет параметров с выбранным статусом.</p>
+              <button
+                type="button"
+                className={styles.resetFilterBtn}
+                onClick={() => setAgeFilter("all")}
+              >
+                Сбросить фильтр
+              </button>
+            </div>
+          ) : (
+            <div className={styles.blocksList}>
+              {filteredBlocks.map((block) => (
+                <ConfigBlockCard
+                  key={block.id}
+                  block={block}
+                  depth={0}
+                  openMap={openMap}
+                  onToggle={handleToggleBlock}
+                />
+              ))}
+            </div>
+          )}
         </section>
 
         <footer className={styles.footer}>

@@ -1,9 +1,12 @@
 // src/pages/mc-configs-page/ui/ConfigSectionCard.tsx
 
-import { useId, type CSSProperties } from "react";
+import { useId, useState, type CSSProperties } from "react";
 import { resolveChangeStatus } from "../lib/changeStatus";
 import { countBlockEntriesRecursive } from "../lib/configTree";
 import type { ConfigBlockData, ConfigEntry } from "../mc-configs.types";
+import { ParamMenuButton } from "./ParamMenuButtons";
+import { ParamActionMenu } from "./ParamActionMenu";
+
 import styles from "../MCConfigsPage.module.scss";
 
 interface ConfigBlockCardProps {
@@ -13,8 +16,85 @@ interface ConfigBlockCardProps {
   onToggle: (blockId: string) => void;
 }
 
+interface ConfigEntryRowProps {
+  entry: ConfigEntry;
+  formattedValue: string;
+  formattedDefault?: string;
+  isModified: boolean;
+  status: ReturnType<typeof resolveChangeStatus>;
+}
+
 const formatConfigValue = (val: ConfigEntry["value"]): string =>
   Array.isArray(val) ? `[${val.join(", ")}]` : String(val);
+
+const ConfigEntryRow = ({
+  entry,
+  formattedValue,
+  formattedDefault,
+  isModified,
+  status,
+}: ConfigEntryRowProps) => {
+  const [menuPos, setMenuPos] = useState<{ x: number; y: number } | null>(null);
+
+  return (
+    <li
+      className={styles.paramItem}
+      data-status={status?.key}
+      onContextMenu={(event) => {
+        event.preventDefault();
+        setMenuPos({ x: event.clientX, y: event.clientY });
+      }}
+    >
+      <div className={styles.paramTopRow}>
+        <div className={styles.paramAssign}>
+          <code className={styles.paramKey}>{entry.key}</code>
+          <span className={styles.paramEquals}>=</span>
+          <code
+            className={`${styles.paramValue} ${
+              isModified ? styles.paramModified : ""
+            }`}
+          >
+            {formattedValue}
+          </code>
+        </div>
+
+        <div className={styles.paramActions}>
+          {status && (
+            <span
+              className={styles.statusBadge}
+              data-status={status.key}
+              title={`Статус изменения: ${status.label}`}
+            >
+              {status.label}
+            </span>
+          )}
+          <ParamMenuButton onOpen={setMenuPos} />
+        </div>
+      </div>
+
+      {(entry.description || formattedDefault !== undefined || entry.range) && (
+        <div className={styles.paramMeta}>
+          {entry.description && (
+            <p className={styles.paramDesc}>{entry.description}</p>
+          )}
+          <div className={styles.paramConstraints}>
+            {formattedDefault !== undefined && (
+              <span>Default: {formattedDefault}</span>
+            )}
+            {entry.range && <span>Range: {entry.range}</span>}
+          </div>
+        </div>
+      )}
+
+      <ParamActionMenu
+        entry={entry}
+        formattedValue={formattedValue}
+        position={menuPos}
+        onClose={() => setMenuPos(null)}
+      />
+    </li>
+  )
+}
 
 export const ConfigBlockCard = ({
   block,
@@ -93,51 +173,14 @@ export const ConfigBlockCard = ({
                     : null;
 
                 return (
-                  <li
+                  <ConfigEntryRow
                     key={entry.key}
-                    className={styles.paramItem}
-                    data-status={status?.key}
-                  >
-                    <div className={styles.paramTopRow}>
-                      <div className={styles.paramAssign}>
-                        <code className={styles.paramKey}>{entry.key}</code>
-                        <span className={styles.paramEquals}>=</span>
-                        <code
-                          className={`${styles.paramValue} ${
-                            isModified ? styles.paramModified : ""
-                          }`}
-                        >
-                          {formattedValue}
-                        </code>
-                      </div>
-
-                      {status && (
-                        <span
-                          className={styles.statusBadge}
-                          data-status={status.key}
-                          title={`Статус изменения: ${status.label}`}
-                        >
-                          {status.label}
-                        </span>
-                      )}
-                    </div>
-
-                    {(entry.description ||
-                      formattedDefault !== undefined ||
-                      entry.range) && (
-                      <div className={styles.paramMeta}>
-                        {entry.description && (
-                          <p className={styles.paramDesc}>{entry.description}</p>
-                        )}
-                        <div className={styles.paramConstraints}>
-                          {formattedDefault !== undefined && (
-                            <span>Default: {formattedDefault}</span>
-                          )}
-                          {entry.range && <span>Range: {entry.range}</span>}
-                        </div>
-                      </div>
-                    )}
-                  </li>
+                    entry={entry}
+                    formattedValue={formattedValue}
+                    formattedDefault={formattedDefault}
+                    isModified={isModified}
+                    status={status}
+                  />
                 );
               })}
             </ul>

@@ -1,6 +1,6 @@
 // src/pages/mc-configs-page/lib/configTree.ts
 
-import type { ConfigBlockData } from "../mc-configs.types";
+import type { ChangeAgeTypes, ConfigBlockData } from "../mc-configs.types";
 
 export function collectAllBlockIds(blocks: ConfigBlockData[]): string[] {
   const ids: string[] = [];
@@ -43,4 +43,70 @@ export function countBlockEntriesRecursive(block: ConfigBlockData): number {
     0
   );
   return ownCount + childrenCount;
+}
+
+export function filterConfigBlocksByAge(
+  blocks: ConfigBlockData[],
+  filter: ChangeAgeTypes,
+): ConfigBlockData[] {
+  if (filter === "all") {
+    return blocks;
+  }
+
+  const filterNode = (node: ConfigBlockData): ConfigBlockData | null => {
+    const filteredEntries = node.entries?.filter(
+      (entry) => entry.status === filter
+    );
+    const filteredChildren = node.children
+      ?.map(filterNode)
+      .filter((child): child is ConfigBlockData => child !== null);
+
+    if (!filteredEntries?.length && !filteredChildren?.length) {
+      return null;
+    }
+
+    return {
+      ...node,
+      entries: filteredEntries,
+      children: filteredChildren,
+    };
+  };
+
+  return blocks
+    .map(filterNode)
+    .filter((block): block is ConfigBlockData => block !== null);
+}
+
+export function countEntriesByStatus(
+  blocks: ConfigBlockData[]
+): Record<ChangeAgeTypes, number> {
+  const result: Record<ChangeAgeTypes, number> = {
+    all: 0,
+    fresh: 0,
+    actual: 0,
+    aged: 0,
+    base: 0,
+  };
+
+  const walk = (nodes: ConfigBlockData[]) => {
+    for (const node of nodes) {
+      for (const entry of node.entries ?? []) {
+        result.all += 1;
+        if (
+          entry.status === "fresh" ||
+          entry.status === "actual" ||
+          entry.status === "aged" ||
+          entry.status === "base"
+        ) {
+          result[entry.status] += 1;
+        }
+      }
+      if (node.children?.length) {
+        walk(node.children);
+      }
+    }
+  };
+
+  walk(blocks);
+  return result;
 }

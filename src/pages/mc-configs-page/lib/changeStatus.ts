@@ -1,12 +1,12 @@
 // src/pages/mc-configs-page/lib/changeStatus.ts
 
-import type { ChangeAgeTier } from "../mc-configs.types";
+import type { ChangeAgeTypes } from "../mc-configs.types";
 
 export type ChangeStatusKey = "fresh" | "actual" | "aged" | "base";
 
 export interface ChangeStatusMeta {
   key: ChangeStatusKey;
-  tier: ChangeAgeTier;
+  tier: ChangeAgeTypes;
   label: string;
 }
 

@@ -175,6 +175,39 @@
       min-width: 0;
       padding: 1.75rem 1.25rem;
 
+      .emptyFilterState {
+        padding: 1.25rem 0.95rem;
+        border: 1px solid var(--border-color);
+        background-color: var(--bg-subtle);
+        font-size: 12px;
+        color: var(--text-secondary);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+
+        .resetFilterBtn {
+          background: transparent;
+          color: var(--text-secondary);
+          border: 1px solid var(--border-color);
+          padding: 0.3rem 0.65rem;
+          font-family: inherit;
+          font-size: 12px;
+          cursor: pointer;
+          user-select: none;
+          transition: all 0.2s ease;
+
+          &:hover,
+          &:focus-visible {
+            background-color: var(--btn-hover-bg);
+            color: var(--text-primary);
+            border-color: var(--status-fresh-border);
+            outline: none;
+          }
+        }
+      }
+
       .pageIntro {
         margin-bottom: 1.5rem;
 
@@ -233,6 +266,39 @@
             &[data-status="base"] {
               color: var(--status-base-text);
             }
+          }
+        }
+      }
+
+      .filterBar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        padding: 0.65rem 1.25rem;
+        background-color: var(--bg-subtle);
+        border-bottom: 1px solid var(--border-color);
+
+        .filterBtn {
+          background: transparent;
+          color: var(--text-secondary);
+          border: 1px solid transparent;
+          padding: 0.25rem 0.6rem;
+          font-family: inherit;
+          font-size: 12px;
+          cursor: pointer;
+          transition: all 0.2s ease;
+
+          &:hover,
+          &:focus-visible {
+            color: var(--text-primary);
+            background-color: var(--btn-hover-bg);
+            outline: none;
+          }
+
+          &.filterBtnActive {
+            color: var(--status-fresh-text);
+            background-color: var(--btn-hover-bg);
+            border-color: var(--status-fresh-border);
           }
         }
       }
@@ -406,6 +472,83 @@
             &[data-status="base"] {
               border-left-color: var(--status-base-border);
               background-color: var(--status-base-bg);
+            }
+
+            .blockCount {
+              opacity: 0.75;
+              font-size: 11px;
+            }
+
+            .paramActions {
+              display: inline-flex;
+              align-items: center;
+              gap: 0.45rem;
+              flex-shrink: 0;
+            }
+
+            .paramMenuBtn {
+              background: transparent;
+              color: var(--text-secondary);
+              border: 1px solid var(--border-color);
+              padding: 0.1rem 0.42rem;
+              font-family: inherit;
+              font-size: 11px;
+              line-height: 1.25;
+              letter-spacing: 0.05em;
+              cursor: pointer;
+              transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+
+              &:hover,
+              &:focus-visible {
+                color: var(--text-primary);
+                background-color: var(--btn-hover-bg);
+                border-color: var(--status-fresh-border);
+                outline: none;
+              }
+            }
+
+            .menuBackdrop {
+              position: fixed;
+              inset: 0;
+              z-index: 40;
+              background: transparent;
+            }
+
+            .actionMenu {
+              position: fixed;
+              z-index: 50;
+              min-width: 220px;
+              max-width: min(340px, calc(100vw - 16px));
+              display: flex;
+              flex-direction: column;
+              gap: 0.15rem;
+              padding: 0.25rem;
+              background-color: var(--bg-card);
+              border: 1px solid var(--border-color);
+              box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+            }
+
+            .actionMenuItem {
+              width: 100%;
+              background: transparent;
+              color: var(--text-primary);
+              border: 1px solid transparent;
+              padding: 0.4rem 0.6rem;
+              font-family: inherit;
+              font-size: 12px;
+              line-height: 1.35;
+              text-align: left;
+              overflow-wrap: anywhere;
+              cursor: pointer;
+              transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+
+              &:hover,
+              &:focus-visible {
+                background-color: var(--btn-hover-bg);
+                color: var(--status-fresh-text);
+                border-color: var(--status-fresh-border);
+                outline: none;
+              }
             }
 
             .paramTopRow {

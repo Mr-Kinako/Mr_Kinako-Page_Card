@@ -2,7 +2,7 @@
 
 import { ChangeStatusKey } from "./lib/changeStatus";
 
-export type ChangeAgeTier = "fresh" | "actual" | "aged" | "base";
+export type ChangeAgeTypes = "all" | "fresh" | "actual" | "aged" | "base";
 
 export type ConfigPrimitiveValue = string | number | boolean;
 export type ConfigEntryValue = ConfigPrimitiveValue | ConfigPrimitiveValue[];
@@ -31,4 +31,10 @@ export interface McConfigFileData {
   modName?: string;
   summary?: string;
   blocks: ConfigBlockData[];
+}
+
+export interface AgeFilterBarProps {
+  value: ChangeAgeTypes;
+  onChange: (next: ChangeAgeTypes) => void;
+  counts: Record<ChangeAgeTypes, number>;
 }
