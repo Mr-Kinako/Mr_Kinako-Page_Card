@@ -18,6 +18,7 @@ export const iafCommonConfig: McConfigFileData = {
         {
           key: "maxHealth",
           value: 400.0,
+          defaultValue: 500.0,
           description: "Максимальное здоровье драконов.",
           status: "actual",
         },
@@ -30,6 +31,7 @@ export const iafCommonConfig: McConfigFileData = {
         {
           key: "maxPathingNodes",
           value: 3000,
+          defaultValue: 5000,
           description:
             "Лимит узлов поиска пути (pathfinding) для ИИ дракона; влияет на навигацию и нагрузку.",
           status: "actual",
@@ -73,20 +75,23 @@ export const iafCommonConfig: McConfigFileData = {
         {
           key: "griefing",
           value: false,
+          defaultValue: true,
           description:
             "Разрешить ли диким драконам разрушать блоки при атаках и полёте.",
           status: "actual",
         },
         {
           key: "softBlockGriefing",
-          value: false,
+          value: true,
+          defaultValue: true,
           description:
             "Разрешить ли «мягкое» разрушение слабых блоков драконами.",
-          status: "actual",
+          status: "base",
         },
         {
           key: "tamedGriefing",
           value: false,
+          defaultValue: true,
           description: "Разрешить ли прирученным драконам разрушать блоки.",
           status: "actual",
         },
@@ -106,6 +111,7 @@ export const iafCommonConfig: McConfigFileData = {
         {
           key: "attackDamage",
           value: 14,
+          defaultValue: 17,
           description: "Базовый физический урон атак дракона.",
           status: "actual",
         },
@@ -212,6 +218,7 @@ export const iafCommonConfig: McConfigFileData = {
         {
           key: "chunkLoadSummonCrystal",
           value: false,
+          defaultValue: true,
           description:
             "Загружает ли чанк кристалл призыва дракона (при наличии механики).",
           status: "actual",
@@ -232,6 +239,7 @@ export const iafCommonConfig: McConfigFileData = {
         {
           key: "maxBreathTimeMul",
           value: 1.5,
+          defaultValue: 2.0,
           description: "Множитель максимальной длительности дыхания дракона.",
           status: "actual",
         },
@@ -461,6 +469,7 @@ export const iafCommonConfig: McConfigFileData = {
         {
           key: "griefing",
           value: false,
+          defaultValue: true,
           description: "Разрешить ли циклопу разрушать блоки.",
           status: "actual",
         },
@@ -861,6 +870,7 @@ export const iafCommonConfig: McConfigFileData = {
         {
           key: "griefing",
           value: false,
+          defaultValue: true,
           description: "Разрешить ли морскому змею разрушать блоки.",
           status: "actual"
         },
@@ -1295,96 +1305,112 @@ export const iafCommonConfig: McConfigFileData = {
         {
           key: "dangerousDistanceLimit",
           value: 650.0,
+          defaultValue: 1000.0,
           description: "Дистанция/порог генерации опасных структур от точки отсчёта.",
           status: "actual"
         },
         {
           key: "generateFireDragonCaveChance",
           value: 0.36,
+          defaultValue: 0.5,
           description: "Шанс генерации пещеры огненного дракона.",
           status: "actual"
         },
         {
           key: "generateFireDragonRoostChance",
           value: 0.31,
+          defaultValue: 0.5,
           description: "Шанс генерации логова/насеста огненного дракона.",
           status: "actual"
         },
         {
           key: "preventIceDragonStructuresInEnd",
           value: true,
+          defaultValue: true,
           description: "Предотвратить генерацию структур ледяного дракона в Краю.",
           status: "base"
         },
         {
           key: "generateIceDragonCaveChance",
           value: 0.31,
+          defaultValue: 0.5,
           description: "Шанс генерации пещеры ледяного дракона.",
           status: "actual"
         },
         {
           key: "generateIceDragonRoostChance",
           value: 0.27,
+          defaultValue: 0.5,
           description: "Шанс генерации логова/насеста ледяного дракона.",
           status: "actual"
         },
         {
           key: "generateLightningDragonCaveChance",
           value: 0.3,
+          defaultValue: 0.5,
           description: "Шанс генерации пещеры грозового дракона.",
           status: "actual"
         },
         {
           key: "generateLightningDragonRoostChance",
           value: 0.32,
+          defaultValue: 0.5,
           description: "Шанс генерации логова/насеста грозового дракона.",
           status: "actual"
         },
         {
           key: "generateCyclopsCaveChance",
           value: 0.33,
+          defaultValue: 0.5,
           description: "Шанс генерации пещеры циклопа.",
           status: "actual"
         },
         {
           key: "generateGorgonTempleChance",
           value: 0.5,
+          defaultValue: 0.5,
           description: "Шанс генерации храма горгоны.",
           status: "base"
         },
         {
           key: "generateGraveYardChance",
           value: 0.5,
+          defaultValue: 0.5,
           description: "Шанс генерации кладбища.",
           status: "base"
         },
         {
           key: "generateHydraCaveChance",
           value: 0.29,
+          defaultValue: 0.5,
           description: "Шанс генерации пещеры гидры.",
           status: "actual"
         },
         {
           key: "generateMausoleumChance",
           value: 0.5,
+          defaultValue: 0.5,
           description: "Шанс генерации мавзолея.",
           status: "base"
         },
         {
           key: "generatePixieVillageChance",
           value: 0.2,
+          defaultValue: 0.2,
           description: "Шанс генерации деревни пикси.",
-          status: "actual"
+          status: "base"
         },
         {
           key: "generateSirenIslandChance",
           value: 0.37,
+          defaultValue: 0.5,
           description: "Шанс генерации острова сирен.",
           status: "actual"
         },
         {
           key: "dragonCaveYOffset",
           value: 0,
+          defaultValue: 0,
           description: "Смещение по высоте (Y) для пещер драконов.",
           status: "base"
         },
@@ -1399,12 +1425,14 @@ export const iafCommonConfig: McConfigFileData = {
         {
           key: "enableDragonSeeker",
           value: true,
+          defaultValue: true,
           description: "Включает искатели драконов (Dragon Seekers) для поиска драконов поблизости.",
           status: "base"
         },
         {
           key: "dreadQueenMaxHealth",
           value: 750.0,
+          defaultValue: 750,
           description: "Максимальное здоровье Королевы ужаса (Dread Queen).",
           status: "base"
         },
