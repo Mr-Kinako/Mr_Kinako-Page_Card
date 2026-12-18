@@ -5,7 +5,7 @@ import type { McConfigFileData } from "../mc-configs.types";
 export const createSifterServerConfig: McConfigFileData = {
   id: "createsifter-server",
   fileName: "createsifter-server.toml",
-  modName: "Create Sifter",
+  title: "Create Sifter",
   summary:
     "Актуальный конфиг Create Sifter: сито, латунное сито, сетки и стресс-нагрузка.",
   blocks: [

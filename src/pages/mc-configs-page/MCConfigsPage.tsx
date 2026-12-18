@@ -131,8 +131,8 @@ export const MCConfigsPage = () => {
         <section className={styles.content} aria-label="Параметры конфига">
           <div className={styles.pageIntro}>
             <h1 className={styles.title}>
-              {activeFile.modName
-                ? `${activeFile.modName} — ${activeFile.fileName}`
+              {activeFile.title
+                ? `${activeFile.title} — ${activeFile.fileName}`
                 : activeFile.fileName}
             </h1>
             {activeFile.summary && (

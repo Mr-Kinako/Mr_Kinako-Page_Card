@@ -5,7 +5,7 @@ import type { McConfigFileData } from "../mc-configs.types";
 export const createServerConfig: McConfigFileData = {
   id: "create-server",
   fileName: "create-server.toml",
-  modName: "Create",
+  title: "Create",
   summary:
     "Серверный конфиг Create: инфраструктура, рецепты, кинетика, стресс-нагрузки, жидкости, логистика, схемы, экипировка и поезда.",
   blocks: [

@@ -5,7 +5,7 @@ import type { McConfigFileData } from "../mc-configs.types";
 export const iafCommonConfig: McConfigFileData = {
   id: "iaf-common",
   fileName: "iaf-common.json",
-  modName: "Ice and Fire",
+  title: "Ice and Fire",
   summary:
     "Общий конфиг Ice and Fire: драконы, существа, инструменты, броня, генерация мира и прочее. (описание писалось самостоятельно, так как json не поддерживает комментарии. Некоторые данные могут быть не точными)",
   blocks: [

@@ -28,7 +28,7 @@ export interface ConfigBlockData {
 export interface McConfigFileData {
   id: string;
   fileName: string;
-  modName?: string;
+  title?: string;
   summary?: string;
   blocks: ConfigBlockData[];
 }

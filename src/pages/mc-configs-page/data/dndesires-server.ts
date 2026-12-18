@@ -5,7 +5,7 @@ import type { McConfigFileData } from "../mc-configs.types";
 export const dndesiresServerConfig: McConfigFileData = {
   id: "dndesires-server",
   fileName: "dndesires-server.toml",
-  modName: "Create: Desires 2 Dream",
+  title: "Create: Desires 2 Dream",
   summary:
     "Серверный конфиг Create: Desires 2 Dream: генерация мира и кинетические механизмы.",
   blocks: [
