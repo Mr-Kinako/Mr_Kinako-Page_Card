@@ -69,8 +69,8 @@ export const youerYmlConfig: McConfigFileData = {
     {
       id: "youer-backups",
       title: "Бекапы мира (из youer.yml)",
-      subtitle: "Учтено, что бекапы настраиваются отдельно от дефолтов файла.",
-      defaultOpen: false,
+      subtitle: "Бекапы от Youer ядра.",
+      defaultOpen: true,
       entries: [
         {
           key: "backup_world.enable",
@@ -82,9 +82,9 @@ export const youerYmlConfig: McConfigFileData = {
         {
           key: "backup_world.interval",
           value: 7200,
-          defaultValue: 7200,
+          defaultValue: 3600,
           description: "Интервал бекапов (в секундах).",
-          status: "base",
+          status: "fresh",
         },
         {
           key: "backup_world.max_backups",
@@ -96,9 +96,9 @@ export const youerYmlConfig: McConfigFileData = {
         {
           key: "backup_world.use_zstd",
           value: true,
-          defaultValue: true,
+          defaultValue: false,
           description: "Сжимать архивы бекапов через zstd.",
-          status: "base",
+          status: "fresh",
         },
       ],
     },
