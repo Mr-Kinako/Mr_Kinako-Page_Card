@@ -1,0 +1,162 @@
+// src/pages/mc-configs-page/data/purpur.yml.ts
+
+import type { McConfigFileData } from "../mc-configs.types";
+
+export const purpurYmlConfig: McConfigFileData = {
+  id: "purpur-yml",
+  fileName: "purpur.yml",
+  title: "Purpur Config",
+  summary:
+    "Настройки Purpur: механики блоков, мобов, зачарований, взрывов и поведения игрока.",
+  blocks: [
+    {
+      id: "purpur-gameplay",
+      title: "Геймплей и механики",
+      subtitle: "Вода в Энде, зачарования, броня, взрывы и кровать/якорь.",
+      defaultOpen: false,
+      entries: [
+        {
+          key: "allow-water-placement-in-the-end",
+          value: true,
+          defaultValue: true,
+          description: "Разрешает ставить воду в измерении Энд.",
+          status: "base",
+        },
+        {
+          key: "clamp-attributes",
+          value: true,
+          defaultValue: true,
+          description: "Ограничивает атрибуты сущностей в допустимых пределах.",
+          status: "base",
+        },
+        {
+          key: "limit-armor",
+          value: true,
+          defaultValue: true,
+          description: "Ограничивает значения брони в пределах ванильных рамок.",
+          status: "base",
+        },
+        {
+          key: "enchantment.anvil.allow-inapplicable-enchants",
+          value: false,
+          defaultValue: false,
+          description: "Разрешать накладывать несовместимые по типу предмета чары на наковальне.",
+          status: "base",
+        },
+        {
+          key: "enchantment.anvil.allow-incompatible-enchants",
+          value: false,
+          defaultValue: false,
+          description: "Разрешать сочетание взаимоисключающих чар на наковальне.",
+          status: "base",
+        },
+        {
+          key: "enchantment.anvil.allow-higher-enchants-levels",
+          value: false,
+          defaultValue: false,
+          description: "Разрешать уровни чар выше ванильного максимума.",
+          status: "base",
+        },
+        {
+          key: "enchantment.clamp-levels",
+          value: true,
+          defaultValue: true,
+          description: "Ограничивать уровни чар допустимыми значениями.",
+          status: "base",
+        },
+        {
+          key: "world-settings.default.blocks.anvil.cumulative-cost",
+          value: true,
+          defaultValue: true,
+          description: "Учитывать накопительную стоимость ремонта/зачарования на наковальне.",
+          status: "base",
+        },
+        {
+          key: "world-settings.default.blocks.bed.explode",
+          value: true,
+          defaultValue: true,
+          description: "Взрываются ли кровати в Незере и Энде.",
+          status: "base",
+        },
+        {
+          key: "world-settings.default.blocks.respawn_anchor.explode",
+          value: true,
+          defaultValue: true,
+          description: "Взрывается ли якорь возрождения вне Незера.",
+          status: "base",
+        },
+        {
+          key: "world-settings.default.blocks.end-crystal.baseless.explode",
+          value: true,
+          defaultValue: true,
+          description: "Взрываются ли кристаллы Края без основания.",
+          status: "base",
+        },
+      ],
+    },
+    {
+      id: "purpur-world-and-mobs",
+      title: "Мир и мобы",
+      subtitle: "Ключевые переопределения поведения мобов и ферм.",
+      defaultOpen: false,
+      entries: [
+        {
+          key: "world-settings.default.gameplay-mechanics.player.can-skip-night",
+          value: true,
+          defaultValue: true,
+          description: "Разрешает пропускать ночь сном.",
+          status: "base",
+        },
+        {
+          key: "world-settings.default.gameplay-mechanics.player.sleep-ignore-nearby-mobs",
+          value: false,
+          defaultValue: false,
+          description: "Позволять спать, даже если рядом есть мобы.",
+          status: "base",
+        },
+        {
+          key: "world-settings.default.gameplay-mechanics.player.totem-of-undying-works-in-inventory",
+          value: false,
+          defaultValue: false,
+          description: "Работает ли тотем бессмертия из инвентаря (не только из рук).",
+          status: "base",
+        },
+        {
+          key: "world-settings.default.gameplay-mechanics.use-better-mending",
+          value: false,
+          defaultValue: false,
+          description: "Включает улучшенную логику Починки (Mending).",
+          status: "base",
+        },
+        {
+          key: "world-settings.default.mobs.creeper.allow-griefing",
+          value: true,
+          defaultValue: true,
+          description: "Разрешает криперам разрушать блоки при взрыве.",
+          status: "base",
+        },
+        {
+          key: "world-settings.default.mobs.enderman.allow-griefing",
+          value: true,
+          defaultValue: true,
+          description: "Разрешает эндерменам поднимать блоки.",
+          status: "base",
+        },
+        {
+          key: "world-settings.default.mobs.villager.lobotomize.enabled",
+          value: false,
+          defaultValue: false,
+          description: "Оптимизация «лоботомии» жителей в тесных камерах.",
+          status: "base",
+        },
+        {
+          key: "world-settings.default.mobs.phantom.burn-in-daylight",
+          value: true,
+          defaultValue: true,
+          description: "Горят ли фантомы на солнце.",
+          status: "base",
+        },
+      ],
+    },
+  ],
+};

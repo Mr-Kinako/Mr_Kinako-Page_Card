@@ -13,7 +13,7 @@ export const bukkitYmlConfig: McConfigFileData = {
       id: "gameplay-and-messages",
       title: "Мир и сообщения",
       subtitle: "Доступ в измерения и текст при отключении сервера.",
-      defaultOpen: true,
+      defaultOpen: false,
       entries: [
         {
           key: "settings.allow-end",
