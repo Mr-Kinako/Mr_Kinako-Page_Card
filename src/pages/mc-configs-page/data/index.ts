@@ -8,6 +8,7 @@ import { paperGlobalYmlConfig } from "./paper-global.yml";
 import { paperWorldDefaultsYmlConfig } from "./paper-world-defaults.yml";
 import { pufferfishYmlConfig } from "./pufferfish.yml";
 import { purpurYmlConfig } from "./purpur.yml";
+import { youerYmlConfig } from "./youer.yml";
 import { iafCommonConfig } from "./iaf-common";
 import { dndesiresServerConfig } from "./dndesires-server";
 import { createServerConfig } from "./create-server";
@@ -21,6 +22,7 @@ export const MC_CONFIG_FILES: McConfigFileData[] = [
   paperWorldDefaultsYmlConfig,
   pufferfishYmlConfig,
   purpurYmlConfig,
+  youerYmlConfig,
   iafCommonConfig,
   dndesiresServerConfig,
   createServerConfig,
