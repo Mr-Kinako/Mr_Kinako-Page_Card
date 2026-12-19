@@ -1,6 +1,6 @@
-// src/pages/mc-configs-page/data/dndesires-server.ts
+// src/pages/mc-configs-page/data/mods/dndesires-server.ts
 
-import type { McConfigFileData } from "../mc-configs.types";
+import type { McConfigFileData } from "../../mc-configs.types";
 
 export const dndesiresServerConfig: McConfigFileData = {
   id: "dndesires-server",

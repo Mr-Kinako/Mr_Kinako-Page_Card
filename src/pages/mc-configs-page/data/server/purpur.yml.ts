@@ -1,6 +1,6 @@
-// src/pages/mc-configs-page/data/purpur.yml.ts
+// src/pages/mc-configs-page/data/server/purpur.yml.ts
 
-import type { McConfigFileData } from "../mc-configs.types";
+import type { McConfigFileData } from "../../mc-configs.types";
 
 export const purpurYmlConfig: McConfigFileData = {
   id: "purpur-yml",

@@ -1,6 +1,6 @@
-// src/pages/mc-configs-page/data/bukkit.yml.ts
+// src/pages/mc-configs-page/data/server/bukkit.yml.ts
 
-import type { McConfigFileData } from "../mc-configs.types";
+import type { McConfigFileData } from "../../mc-configs.types";
 
 export const bukkitYmlConfig: McConfigFileData = {
   id: "bukkit-yml",

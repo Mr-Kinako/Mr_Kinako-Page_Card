@@ -1,32 +1,44 @@
 // src/pages/mc-configs-page/MCConfigsPage.tsx
 
 import { useEffect, useMemo, useState } from "react";
-import { MC_CONFIG_FILES } from "./data";
+import { MC_CONFIG_FILES, MC_CONFIG_GROUPS } from "./data";
 import {
   buildInitialBlockOpenMap,
   collectAllBlockIds,
-  filterConfigBlocksByAge,
   countEntriesByStatus,
+  filterConfigBlocksByAge,
   filterConfigBlocksByModified,
 } from "./lib/configTree";
-import type { ChangeAgeTypes, McConfigFileData } from "./mc-configs.types";
-import { ConfigBlockCard } from "./ui/ConfigBlockCard";
+import type {
+  ChangeAgeTypes,
+  ConfigCategory,
+  McConfigFileData,
+} from "./mc-configs.types";
 import { AgeFilterBar } from "./ui/AgeFilterBar";
+import { ConfigBlockCard } from "./ui/ConfigBlockCard";
 import styles from "./MCConfigsPage.module.scss";
 
 export const MCConfigsPage = () => {
   const [highContrast, setHighContrast] = useState(false);
-  const [selectedFileId, setSelectedFileId] = useState<string>(
-    MC_CONFIG_FILES[0]?.id ?? ""
-  );
+  const [category, setCategory] = useState<ConfigCategory>("server");
   const [onlyModified, setOnlyModified] = useState(false);
+
+  const categoryFiles = useMemo(() => {
+    const group = MC_CONFIG_GROUPS.find((item) => item.category === category);
+    return group?.files ?? MC_CONFIG_FILES;
+  }, [category]);
+
+  const [selectedFileId, setSelectedFileId] = useState<string>(
+    () => categoryFiles[0]?.id ?? ""
+  );
 
   const activeFile: McConfigFileData | undefined = useMemo(
     () =>
-      MC_CONFIG_FILES.find((file) => file.id === selectedFileId) ??
-      MC_CONFIG_FILES[0],
-    [selectedFileId]
+      categoryFiles.find((file) => file.id === selectedFileId) ??
+      categoryFiles[0],
+    [categoryFiles, selectedFileId]
   );
+
   const blocks = activeFile?.blocks ?? [];
 
   const [ageFilter, setAgeFilter] = useState<ChangeAgeTypes>("all");
@@ -35,7 +47,6 @@ export const MCConfigsPage = () => {
   );
 
   const allBlockIds = useMemo(() => collectAllBlockIds(blocks), [blocks]);
-
   const statusCounts = useMemo(() => countEntriesByStatus(blocks), [blocks]);
 
   const visibleBlocks = useMemo(() => {
@@ -47,6 +58,15 @@ export const MCConfigsPage = () => {
     () => allBlockIds.length > 0 && allBlockIds.every((id) => openMap[id]),
     [allBlockIds, openMap]
   );
+
+  const handleCategoryChange = (nextCategory: ConfigCategory) => {
+    if (nextCategory === category) return;
+    setCategory(nextCategory);
+    const nextFiles =
+      MC_CONFIG_GROUPS.find((item) => item.category === nextCategory)?.files ??
+      [];
+    setSelectedFileId(nextFiles[0]?.id ?? "");
+  };
 
   const handleToggleBlock = (blockId: string) => {
     setOpenMap((prev) => ({
@@ -108,8 +128,27 @@ export const MCConfigsPage = () => {
           </div>
         </header>
 
+        <nav className={styles.categoryBar} aria-label="Тип конфигов">
+          {MC_CONFIG_GROUPS.map((group) => {
+            const isActive = group.category === category;
+            return (
+              <button
+                key={group.category}
+                type="button"
+                aria-pressed={isActive}
+                className={`${styles.categoryBtn} ${
+                  isActive ? styles.categoryBtnActive : ""
+                }`}
+                onClick={() => handleCategoryChange(group.category)}
+              >
+                {group.label} ({group.files.length})
+              </button>
+            );
+          })}
+        </nav>
+
         <div className={styles.fileBar} role="tablist" aria-label="Файлы конфигов">
-          {MC_CONFIG_FILES.map((file) => {
+          {categoryFiles.map((file) => {
             const isSelected = file.id === activeFile.id;
             return (
               <button
@@ -166,7 +205,9 @@ export const MCConfigsPage = () => {
             <button
               type="button"
               aria-pressed={onlyModified}
-              className={`${styles.modifiedToggleBtn} ${onlyModified ? styles.modifiedToggleBtnActive : ""}`}
+              className={`${styles.modifiedToggleBtn} ${
+                onlyModified ? styles.modifiedToggleBtnActive : ""
+              }`}
               onClick={() => setOnlyModified((prev) => !prev)}
             >
               Только изменённые от базы
@@ -204,9 +245,12 @@ export const MCConfigsPage = () => {
 
         <footer className={styles.footer}>
           <span>
-            <strong>Файлов:</strong> {MC_CONFIG_FILES.length} · <strong>Блоков (всего):</strong> {allBlockIds.length}
+            <strong>Файлов:</strong> {MC_CONFIG_FILES.length} ·{" "}
+            <strong>Блоков (всего):</strong> {allBlockIds.length}
           </span>
-          <span><strong>Kinland &copy; {new Date().getFullYear()}</strong></span>
+          <span>
+            <strong>Kinland &copy; {new Date().getFullYear()}</strong>
+          </span>
         </footer>
       </div>
     </main>

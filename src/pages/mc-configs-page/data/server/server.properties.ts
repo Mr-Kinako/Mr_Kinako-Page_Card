@@ -1,6 +1,6 @@
-// src/pages/mc-configs-page/data/server.properties.ts
+// src/pages/mc-configs-page/data/server/server.properties.ts
 
-import type { McConfigFileData } from "../mc-configs.types";
+import type { McConfigFileData } from "../../mc-configs.types";
 
 export const serverPropertiesConfig: McConfigFileData = {
   id: "server-properties",

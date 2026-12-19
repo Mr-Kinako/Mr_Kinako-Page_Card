@@ -138,6 +138,43 @@
       }
     }
 
+    .categoryBar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding: 0.65rem 1.25rem;
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+
+      .categoryBtn {
+        background: transparent;
+        color: var(--text-secondary);
+        border: 1px solid var(--border-color);
+        padding: 0.3rem 0.75rem;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        user-select: none;
+        transition: all 0.2s ease;
+
+        &:hover,
+        &:focus-visible {
+          color: var(--text-primary);
+          background-color: var(--btn-hover-bg);
+          border-color: var(--text-secondary);
+          outline: none;
+        }
+
+        &.categoryBtnActive {
+          color: var(--status-fresh-text);
+          background-color: var(--status-fresh-bg);
+          border-color: var(--status-fresh-border);
+        }
+      }
+    }
+
     .fileBar {
       display: flex;
       flex-wrap: wrap;
@@ -697,6 +734,7 @@
 
     .container {
       .header,
+      .categoryBar,
       .fileBar,
       .content,
       .footer {

@@ -1,6 +1,6 @@
-// src/pages/mc-configs-page/data/youer.yml.ts
+// src/pages/mc-configs-page/data/server/youer.yml.ts
 
-import type { McConfigFileData } from "../mc-configs.types";
+import type { McConfigFileData } from "../../mc-configs.types";
 
 export const youerYmlConfig: McConfigFileData = {
   id: "youer-yml",

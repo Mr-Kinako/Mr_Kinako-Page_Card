@@ -1,30 +1,26 @@
 // src/pages/mc-configs-page/data/index.ts
 
-import type { McConfigFileData } from "../mc-configs.types";
-import { serverPropertiesConfig } from "./server.properties";
-import { bukkitYmlConfig } from "./bukkit.yml";
-import { spigotYmlConfig } from "./spigot.yml";
-import { paperGlobalYmlConfig } from "./paper-global.yml";
-import { paperWorldDefaultsYmlConfig } from "./paper-world-defaults.yml";
-import { pufferfishYmlConfig } from "./pufferfish.yml";
-import { purpurYmlConfig } from "./purpur.yml";
-import { youerYmlConfig } from "./youer.yml";
-import { iafCommonConfig } from "./iaf-common";
-import { dndesiresServerConfig } from "./dndesires-server";
-import { createServerConfig } from "./create-server";
-import { createSifterServerConfig } from "./createsifter-server";
+import type { McConfigFileData, McConfigGroup } from "../mc-configs.types";
+import { MOD_CONFIG_FILES } from "./mods";
+import { SERVER_CONFIG_FILES } from "./server";
+
+export { SERVER_CONFIG_FILES } from "./server";
+export { MOD_CONFIG_FILES } from "./mods";
+
+export const MC_CONFIG_GROUPS: McConfigGroup[] = [
+  {
+    category: "server",
+    label: "Серверные",
+    files: SERVER_CONFIG_FILES,
+  },
+  {
+    category: "mods",
+    label: "Модовые",
+    files: MOD_CONFIG_FILES,
+  },
+];
 
 export const MC_CONFIG_FILES: McConfigFileData[] = [
-  serverPropertiesConfig,
-  bukkitYmlConfig,
-  spigotYmlConfig,
-  paperGlobalYmlConfig,
-  paperWorldDefaultsYmlConfig,
-  pufferfishYmlConfig,
-  purpurYmlConfig,
-  youerYmlConfig,
-  iafCommonConfig,
-  dndesiresServerConfig,
-  createServerConfig,
-  createSifterServerConfig,
+  ...SERVER_CONFIG_FILES,
+  ...MOD_CONFIG_FILES,
 ];

@@ -1,6 +1,6 @@
-// src/pages/mc-configs-page/data/create-server.ts
+// src/pages/mc-configs-page/data/mods/create-server.ts
 
-import type { McConfigFileData } from "../mc-configs.types";
+import type { McConfigFileData } from "../../mc-configs.types";
 
 export const createServerConfig: McConfigFileData = {
   id: "create-server",

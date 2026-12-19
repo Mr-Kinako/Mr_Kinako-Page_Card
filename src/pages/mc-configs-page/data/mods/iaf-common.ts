@@ -1,6 +1,6 @@
-// src/pages/mc-configs-page/data/iaf-common.ts
+// src/pages/mc-configs-page/data/mods/iaf-common.ts
 
-import type { McConfigFileData } from "../mc-configs.types";
+import type { McConfigFileData } from "../../mc-configs.types";
 
 export const iafCommonConfig: McConfigFileData = {
   id: "iaf-common",

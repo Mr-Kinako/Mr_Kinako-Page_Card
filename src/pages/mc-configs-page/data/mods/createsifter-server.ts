@@ -1,6 +1,6 @@
-// src/pages/mc-configs-page/data/createsifter-server.ts
+// src/pages/mc-configs-page/data/mods/createsifter-server.ts
 
-import type { McConfigFileData } from "../mc-configs.types";
+import type { McConfigFileData } from "../../mc-configs.types";
 
 export const createSifterServerConfig: McConfigFileData = {
   id: "createsifter-server",

@@ -1,6 +1,6 @@
-// src/pages/mc-configs-page/data/spigot.yml.ts
+// src/pages/mc-configs-page/data/server/spigot.yml.ts
 
-import type { McConfigFileData } from "../mc-configs.types";
+import type { McConfigFileData } from "../../mc-configs.types";
 
 export const spigotYmlConfig: McConfigFileData = {
   id: "spigot-yml",

@@ -1,6 +1,6 @@
-// src/pages/mc-configs-page/data/paper-world-defaults.yml.ts
+// src/pages/mc-configs-page/data/server/paper-world-defaults.yml.ts
 
-import type { McConfigFileData } from "../mc-configs.types";
+import type { McConfigFileData } from "../../mc-configs.types";
 
 export const paperWorldDefaultsYmlConfig: McConfigFileData = {
   id: "paper-world-defaults-yml",

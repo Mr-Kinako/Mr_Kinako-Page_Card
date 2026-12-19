@@ -1,6 +1,6 @@
-// src/pages/mc-configs-page/data/pufferfish.yml.ts
+// src/pages/mc-configs-page/data/server/pufferfish.yml.ts
 
-import type { McConfigFileData } from "../mc-configs.types";
+import type { McConfigFileData } from "../../mc-configs.types";
 
 export const pufferfishYmlConfig: McConfigFileData = {
   id: "pufferfish-yml",

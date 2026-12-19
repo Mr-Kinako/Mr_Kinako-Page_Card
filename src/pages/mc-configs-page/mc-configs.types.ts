@@ -2,10 +2,17 @@
 
 import { ChangeStatusKey } from "./lib/changeStatus";
 
+export type ConfigCategory = "server" | "mods";
 export type ChangeAgeTypes = "all" | "fresh" | "actual" | "aged" | "base";
 
 export type ConfigPrimitiveValue = string | number | boolean;
 export type ConfigEntryValue = ConfigPrimitiveValue | ConfigPrimitiveValue[];
+
+export interface McConfigGroup {
+  category: ConfigCategory;
+  label: string;
+  files: McConfigFileData[];
+}
 
 export interface ConfigEntry {
   key: string;
