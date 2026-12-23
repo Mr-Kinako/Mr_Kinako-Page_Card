@@ -1,6 +1,6 @@
 // src/pages/mc-configs-page/MCConfigsPage.tsx
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { MC_CONFIG_FILES, MC_CONFIG_GROUPS } from "./data";
 import {
   buildInitialBlockOpenMap,
@@ -35,10 +35,17 @@ export const MCConfigsPage = () => {
 
   const blocks = useMemo(() => activeFile?.blocks ?? [], [activeFile]);
 
+  const activeFileKey = activeFile?.id ?? "";
+  const [prevFileKey, setPrevFileKey] = useState(activeFileKey);
+  const [openMap, setOpenMap] = useState<Record<string, boolean>>(() => buildInitialBlockOpenMap(blocks));
+
+  if (activeFileKey !== prevFileKey) {
+    setPrevFileKey(activeFileKey);
+    setOpenMap(buildInitialBlockOpenMap(blocks));
+  }
+
   const [ageFilter, setAgeFilter] = useState<ChangeAgeTypes>("all");
-  const [openMap, setOpenMap] = useState<Record<string, boolean>>(() =>
-    buildInitialBlockOpenMap(blocks),
-  );
+
 
   const allBlockIds = useMemo(() => collectAllBlockIds(blocks), [blocks]);
   const statusCounts = useMemo(() => countEntriesByStatus(blocks), [blocks]);
@@ -72,10 +79,6 @@ export const MCConfigsPage = () => {
     const nextState = !allExpanded;
     setOpenMap(Object.fromEntries(allBlockIds.map((id) => [id, nextState])));
   };
-
-  useEffect(() => {
-    setOpenMap(buildInitialBlockOpenMap(blocks));
-  }, [blocks]);
 
   if (!activeFile) {
     return (

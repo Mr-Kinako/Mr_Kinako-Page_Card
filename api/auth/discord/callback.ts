@@ -32,7 +32,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   const { code, state } = req.body ?? {};
 
-  if (typeof code !== "string" || !code || typeof state != "string" || !state) {
+  if (typeof code !== "string" || !code || typeof state !== "string" || !state) {
     return res.status(400).json({ error: "code and state are required" });
   }
 

@@ -17,14 +17,14 @@ export const serverPropertiesConfig: McConfigFileData = {
       entries: [
         {
           key: "server-name",
-          value: "Kinland-II\\: Era of Settlements",
+          value: "Kinland-II: Era of Settlements",
           defaultValue: "Unknown Server",
           description: "Отображаемое имя сервера в служебных метаданных.",
           status: "fresh",
         },
         {
           key: "motd",
-          value: "Season - Kinland-II\: Эпоха Поселений",
+          value: "Season - Kinland-II: Эпоха Поселений",
           defaultValue: "A Minecraft Server",
           description: "Сообщение дня, видимое в списке серверов клиента.",
           status: "fresh",
