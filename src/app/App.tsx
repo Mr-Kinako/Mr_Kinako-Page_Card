@@ -3,21 +3,21 @@
 import { BrowserRouter, Routes, Route, Navigate, Outlet } from "react-router";
 
 // import { Home } from "@/pages/Home";
-import { Media } from "@/pages/Media";
-import { FoxyBoard } from "@/pages/FoxyBoard";
+import { Media } from "@/pages/media";
+import { FoxyBoard } from "@/pages/foxy-board";
 import {
   Kinland,
   KinlandProfile,
   // KinlandMembersList,
   DiscordCallback,
   KinlandLayout,
-} from "@/pages/DiscordServers/Kinland";
+} from "@/pages/kinland";
 
 // import { AppNavigation } from "@/widgets/navigation/AppNavigation";
 // import { LanguageSwitcher } from "./features/switch-language/LanguageSwitcher";
 
-import { KinlandAuthProvider } from "@/pages/DiscordServers/Kinland";
-import { TempFreeze } from "@/pages/TempFreeze";
+import { KinlandAuthProvider } from "@/pages/kinland";
+import { TempFreeze } from "@/pages/temp-freeze";
 import { isMedia, isFoxyBoard, isKinland } from "./tumblers";
 import { MCConfigsPage } from "@/pages/mc-configs-page";
 

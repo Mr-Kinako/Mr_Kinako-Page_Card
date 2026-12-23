@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Footer } from "@/widgets/footer";
-import { Overlay } from "@/shared/ui/Overlay";
+import { Overlay } from "@/shared/ui/overlay";
 import { useTranslation } from "@/shared/lib/i18n";
 import styles from "./Media.module.scss";
 
