@@ -1,6 +1,6 @@
 // src/pages/Home/ui/about-me/AboutMe.tsx
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "@/shared/lib/i18n";
 import cn from "classnames";
 import s from "./AboutMe.module.scss";
@@ -11,6 +11,7 @@ interface AboutMeProps {
 
 export const AboutMe = ({ isOpen }: AboutMeProps) => {
   const [shouldRender, setShouldRender] = useState<boolean>(isOpen);
+  const [prevIsOpen, setPrevIsOpen] = useState<boolean>(isOpen);
   const [isSpoiler, setIsSpoiler] = useState<boolean>(true);
   const { t } = useTranslation();
 
@@ -21,9 +22,12 @@ export const AboutMe = ({ isOpen }: AboutMeProps) => {
     spoiler: t("aboutMe.spoiler"),
   };
 
-  useEffect(() => {
-    if (isOpen) setShouldRender(true);
-  }, [isOpen]);
+  if (isOpen && !prevIsOpen) {
+    setPrevIsOpen(isOpen);
+    if (isOpen) {
+      setShouldRender(true);
+    }
+  }
 
   const handleAnimationEnd = () => {
     if (!isOpen) setShouldRender(false);
