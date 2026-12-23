@@ -4,12 +4,16 @@
 # Dependencies / generated files
 node_modules
 dist
+build
 coverage
 package-lock.json
+pnpm-lock.yaml
+yarn.lock
 
 # Environment / local files
 .env
 .env.*
+!.env.example
 
 # VCS
 .git
