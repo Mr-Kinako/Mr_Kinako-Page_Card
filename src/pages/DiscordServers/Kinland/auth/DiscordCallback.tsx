@@ -3,11 +3,18 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 import { kinlandApi } from "../api";
-import { useKinlandAuth } from "../KinlandAuthContext";
+import { useKinlandAuth } from "../useKinlandAuth";
+
+const MISSING_OAUTH_PARAMS_ERROR = "Некорректный ответ от Discord. Попробуйте войти снова.";
 
 export const DiscordCallback = () => {
   const [params, setParams] = useSearchParams();
-  const [error, setError] = useState<string | null>(null);
+  const code = params.get("code");
+  const state = params.get("state");
+
+  const [error, setError] = useState<string | null>(() =>
+    !code || !state ? MISSING_OAUTH_PARAMS_ERROR : null,
+  );
 
   const { setUser } = useKinlandAuth();
 
@@ -15,16 +22,7 @@ export const DiscordCallback = () => {
   const isExchanging = useRef(false);
 
   useEffect(() => {
-    if (isExchanging.current) return;
-
-    const code = params.get("code");
-    const state = params.get("state");
-
-    if (!code || !state) {
-      console.error("[OAuth Error]: Missing code or state in URL parameters");
-      setError("Некорректный ответ от Discord. Попробуйте войти снова.");
-      return;
-    }
+    if (!code || !state ||isExchanging.current) return;
 
     isExchanging.current = true;
 
@@ -32,7 +30,6 @@ export const DiscordCallback = () => {
       .exchangeCode(code, state)
       .then((res) => {
         setUser(res.user);
-
         navigate(`/kinland/profile/${res.user.id}`, { replace: true });
       })
       .catch((err) => {
@@ -40,13 +37,14 @@ export const DiscordCallback = () => {
         setParams({}, { replace: true });
         setError("Не удалось завершить вход через Discord.");
       });
-  }, [navigate, params, setParams, setUser]);
+  }, [code, state, navigate, setParams, setUser]);
 
   if (error) {
     return (
       <>
         <div style={{ padding: "40px", textAlign: "center" }}>
           <p style={{ color: "var(--kin-danger, #ff4d4f)", marginBottom: "16px" }}>{error}</p>
+
           <button
             onClick={() => navigate("/kinland", { replace: true })}
             style={{ cursor: "pointer", padding: "8px 16px" }}

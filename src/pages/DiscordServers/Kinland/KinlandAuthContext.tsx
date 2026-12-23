@@ -1,24 +1,10 @@
 // src/pages/DiscordServers/Kinland/KinlandAuthContext.tsx
 
-import React, { createContext, useContext, useState, useCallback, useEffect } from "react";
+import React, { useState, useCallback, useEffect } from "react";
 import { useNavigate } from "react-router";
 import { kinlandApi } from "./api/kinlandApi";
 import type { DiscordUser } from "./api/types";
-
-interface KinlandAuthContextType {
-  user: DiscordUser | null;
-  isLoadingUser: boolean;
-  isAuthenticated: boolean;
-  isAuthOverlayOpen: boolean;
-  openAuthModal: () => void;
-  closeAuthModal: () => void;
-  executeWithAuth: (action: () => void) => void;
-  setUser: React.Dispatch<React.SetStateAction<DiscordUser | null>>;
-  refreshUser: () => Promise<DiscordUser | null>;
-  logout: () => Promise<void>;
-}
-
-const KinlandAuthContext = createContext<KinlandAuthContextType | undefined>(undefined);
+import { KinlandAuthContext } from "./useKinlandAuth";
 
 export const KinlandAuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<DiscordUser | null>(null);
@@ -43,8 +29,26 @@ export const KinlandAuthProvider: React.FC<{ children: React.ReactNode }> = ({ c
   }, []);
 
   useEffect(() => {
-    refreshUser();
-  }, [refreshUser]);
+    let cancelled = false;
+
+    kinlandApi
+      .getMe()
+      .then((userData) => {
+        if (cancelled) return;
+        setUser(userData);
+      })
+      .catch(() => {
+        if (!cancelled) return;
+        setUser(null);
+      })
+      .finally(() => {
+        if (!cancelled) setIsLoadingUser(false);
+      });
+
+      return () => {
+        cancelled = true;
+      };
+  }, []);
 
   const openAuthModal = useCallback(() => {
     if (!isAuthenticated) {
@@ -96,12 +100,4 @@ export const KinlandAuthProvider: React.FC<{ children: React.ReactNode }> = ({ c
       {children}
     </KinlandAuthContext.Provider>
   );
-};
-
-export const useKinlandAuth = () => {
-  const context = useContext(KinlandAuthContext);
-  if (!context) {
-    throw new Error("useKinlandAuth должен использоваться внутри KinlandAuthProvider");
-  }
-  return context;
 };
