@@ -17,6 +17,8 @@ export interface OverlayProps {
   zIndex?: number;
 }
 
+const CLOSE_ANIMATION_MS = 300;
+
 export const Overlay = ({
   isOpen,
   onClose,
@@ -26,24 +28,32 @@ export const Overlay = ({
   contentClassName,
   zIndex,
 }: OverlayProps) => {
-  const [isRendered, setIsRendered] = useState(false);
+  const [prevIsOpen, setPrevIsOpen] = useState(isOpen);
+  const [isRendered, setIsRendered] = useState(isOpen);
   const [isClosing, setIsClosing] = useState(false);
 
-  // Управление монтированием с задержкой под анимацию выходящего состояния (fadeOut)
-  useEffect(() => {
+  if (isOpen !== prevIsOpen) {
+    setPrevIsOpen(isOpen);
+
     if (isOpen) {
       setIsRendered(true);
       setIsClosing(false);
+
     } else if (isRendered) {
       setIsClosing(true);
-      const timer = setTimeout(() => {
-        setIsRendered(false);
-        setIsClosing(false);
-      }, 300); // Совпадает с 0.3s анимацией в CSS
-
-      return () => clearTimeout(timer);
     }
-  }, [isOpen]);
+  };
+
+  useEffect(() => {
+    if (!isClosing) return;
+
+    const timer = window.setTimeout(() => {
+      setIsRendered(false);
+      setIsClosing(false);
+    }, CLOSE_ANIMATION_MS);
+
+    return () => window.clearTimeout(timer);
+  }, [isClosing]);
 
   // Закрытие по клавише Escape
   useEffect(() => {
@@ -51,9 +61,7 @@ export const Overlay = ({
       if (e.key === "Escape") onClose();
     };
 
-    if (isOpen) {
-      window.addEventListener("keydown", handleKeyDown);
-    }
+    window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, onClose]);
 
@@ -67,7 +75,7 @@ export const Overlay = ({
     >
       <div className={cn(s.content, contentClassName)} onClick={(e) => e.stopPropagation()}>
         {showCloseButton && (
-          <button type="button" className={s.closeBtn} onClick={onClose}>
+          <button type="button" className={s.closeBtn} onClick={onClose} aria-label="Close">
             ×
           </button>
         )}
