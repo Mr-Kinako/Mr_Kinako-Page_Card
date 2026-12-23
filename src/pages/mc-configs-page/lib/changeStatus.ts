@@ -30,8 +30,8 @@ const STATUS_MAP: Record<ChangeStatusKey, ChangeStatusMeta> = {
     key: "base",
     tier: "base",
     label: "базовое",
-  }
-}
+  },
+};
 
 export function resolveChangeStatus(
   status: ChangeStatusKey | string | undefined,

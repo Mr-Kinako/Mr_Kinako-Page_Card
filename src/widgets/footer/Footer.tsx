@@ -25,7 +25,12 @@ export const Footer = () => {
 
       <p className={styles.license}>
         {t("footer.license")} •{" "}
-        <a className={styles.sourceCode} href={appData.githubLink} target="_blank" rel="noreferrer">
+        <a
+          className={styles.sourceCode}
+          href={appData.githubLink}
+          target="_blank"
+          rel="noreferrer"
+        >
           {t("footer.sourceCode")}
         </a>
       </p>

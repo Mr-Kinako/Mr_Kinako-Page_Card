@@ -9,11 +9,7 @@ import {
   filterConfigBlocksByAge,
   filterConfigBlocksByModified,
 } from "./lib/configTree";
-import type {
-  ChangeAgeTypes,
-  ConfigCategory,
-  McConfigFileData,
-} from "./mc-configs.types";
+import type { ChangeAgeTypes, ConfigCategory, McConfigFileData } from "./mc-configs.types";
 import { AgeFilterBar } from "./ui/AgeFilterBar";
 import { ConfigBlockCard } from "./ui/ConfigBlockCard";
 import styles from "./MCConfigsPage.module.scss";
@@ -29,21 +25,19 @@ export const MCConfigsPage = () => {
   }, [category]);
 
   const [selectedFileId, setSelectedFileId] = useState<string>(
-    () => categoryFiles[0]?.id ?? ""
+    () => categoryFiles[0]?.id ?? "",
   );
 
   const activeFile: McConfigFileData | undefined = useMemo(
-    () =>
-      categoryFiles.find((file) => file.id === selectedFileId) ??
-      categoryFiles[0],
-    [categoryFiles, selectedFileId]
+    () => categoryFiles.find((file) => file.id === selectedFileId) ?? categoryFiles[0],
+    [categoryFiles, selectedFileId],
   );
 
   const blocks = activeFile?.blocks ?? [];
 
   const [ageFilter, setAgeFilter] = useState<ChangeAgeTypes>("all");
   const [openMap, setOpenMap] = useState<Record<string, boolean>>(() =>
-    buildInitialBlockOpenMap(blocks)
+    buildInitialBlockOpenMap(blocks),
   );
 
   const allBlockIds = useMemo(() => collectAllBlockIds(blocks), [blocks]);
@@ -56,15 +50,14 @@ export const MCConfigsPage = () => {
 
   const allExpanded = useMemo(
     () => allBlockIds.length > 0 && allBlockIds.every((id) => openMap[id]),
-    [allBlockIds, openMap]
+    [allBlockIds, openMap],
   );
 
   const handleCategoryChange = (nextCategory: ConfigCategory) => {
     if (nextCategory === category) return;
     setCategory(nextCategory);
     const nextFiles =
-      MC_CONFIG_GROUPS.find((item) => item.category === nextCategory)?.files ??
-      [];
+      MC_CONFIG_GROUPS.find((item) => item.category === nextCategory)?.files ?? [];
     setSelectedFileId(nextFiles[0]?.id ?? "");
   };
 
@@ -109,11 +102,7 @@ export const MCConfigsPage = () => {
           </div>
 
           <div className={styles.actions}>
-            <button
-              type="button"
-              className={styles.actionBtn}
-              onClick={handleToggleAll}
-            >
+            <button type="button" className={styles.actionBtn} onClick={handleToggleAll}>
               {allExpanded ? "Свернуть всё" : "Развернуть всё"}
             </button>
 
@@ -136,9 +125,7 @@ export const MCConfigsPage = () => {
                 key={group.category}
                 type="button"
                 aria-pressed={isActive}
-                className={`${styles.categoryBtn} ${
-                  isActive ? styles.categoryBtnActive : ""
-                }`}
+                className={`${styles.categoryBtn} ${isActive ? styles.categoryBtnActive : ""}`}
                 onClick={() => handleCategoryChange(group.category)}
               >
                 {group.label} ({group.files.length})
@@ -156,9 +143,7 @@ export const MCConfigsPage = () => {
                 type="button"
                 role="tab"
                 aria-selected={isSelected}
-                className={`${styles.fileTab} ${
-                  isSelected ? styles.fileTabActive : ""
-                }`}
+                className={`${styles.fileTab} ${isSelected ? styles.fileTabActive : ""}`}
                 onClick={() => setSelectedFileId(file.id)}
               >
                 {file.fileName}
@@ -174,9 +159,7 @@ export const MCConfigsPage = () => {
                 ? `${activeFile.title} — ${activeFile.fileName}`
                 : activeFile.fileName}
             </h1>
-            {activeFile.summary && (
-              <p className={styles.description}>{activeFile.summary}</p>
-            )}
+            {activeFile.summary && <p className={styles.description}>{activeFile.summary}</p>}
 
             <div className={styles.legend} aria-label="Легенда статусов параметров">
               <span className={styles.legendTitle}>Давность изменений:</span>
@@ -196,18 +179,12 @@ export const MCConfigsPage = () => {
           </div>
 
           <div className={styles.controlsRow}>
-            <AgeFilterBar
-              value={ageFilter}
-              onChange={setAgeFilter}
-              counts={statusCounts}
-            />
+            <AgeFilterBar value={ageFilter} onChange={setAgeFilter} counts={statusCounts} />
 
             <button
               type="button"
               aria-pressed={onlyModified}
-              className={`${styles.modifiedToggleBtn} ${
-                onlyModified ? styles.modifiedToggleBtnActive : ""
-              }`}
+              className={`${styles.modifiedToggleBtn} ${onlyModified ? styles.modifiedToggleBtnActive : ""}`}
               onClick={() => setOnlyModified((prev) => !prev)}
             >
               Только изменённые от базы
@@ -245,8 +222,8 @@ export const MCConfigsPage = () => {
 
         <footer className={styles.footer}>
           <span>
-            <strong>Файлов:</strong> {MC_CONFIG_FILES.length} ·{" "}
-            <strong>Блоков (всего):</strong> {allBlockIds.length}
+            <strong>Файлов:</strong> {MC_CONFIG_FILES.length} · <strong>Блоков (всего):</strong>{" "}
+            {allBlockIds.length}
           </span>
           <span>
             <strong>Kinland &copy; {new Date().getFullYear()}</strong>

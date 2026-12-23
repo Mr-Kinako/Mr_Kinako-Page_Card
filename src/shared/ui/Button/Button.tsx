@@ -10,7 +10,12 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   customClass?: string;
 }
 
-export const Button = ({ children, variant = "primary", customClass, ...props }: ButtonProps) => {
+export const Button = ({
+  children,
+  variant = "primary",
+  customClass,
+  ...props
+}: ButtonProps) => {
   return (
     <button className={cn(s.button, s[variant], customClass)} {...props}>
       {children}

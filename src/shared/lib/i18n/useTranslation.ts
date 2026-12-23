@@ -14,7 +14,10 @@ type TranslationKey = NestedKeyOf<TranslationSchema>;
 export function useTranslation() {
   const { t, locale, setLocale } = useI18n();
 
-  function tString(key: TranslationKey | string, vars?: Record<string, string | number>): string {
+  function tString(
+    key: TranslationKey | string,
+    vars?: Record<string, string | number>,
+  ): string {
     const keys = key.split(".");
     let value: unknown = t;
 

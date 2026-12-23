@@ -6,8 +6,7 @@ export const pufferfishYmlConfig: McConfigFileData = {
   id: "pufferfish-yml",
   fileName: "pufferfish.yml",
   title: "Pufferfish Config",
-  summary:
-    "Оптимизации Pufferfish: асинхронный спавн, снаряды и кристаллы Края.",
+  summary: "Оптимизации Pufferfish: асинхронный спавн, снаряды и кристаллы Края.",
   blocks: [
     {
       id: "pufferfish-perf",

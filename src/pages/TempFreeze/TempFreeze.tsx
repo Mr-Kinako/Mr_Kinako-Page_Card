@@ -46,8 +46,8 @@ export const TempFreeze: React.FC = () => {
         <section className={styles.content}>
           <h1 className={styles.title}>This is a temporary freeze page.</h1>
           <p className={styles.description}>
-            The personal website is currently on hold due to upcoming global changes. Everything is
-            being rebuilt from the ground up.
+            The personal website is currently on hold due to upcoming global changes. Everything
+            is being rebuilt from the ground up.
           </p>
 
           <footer style={{ color: "color-mix(in srgb, var(--text-secondary) 42%, #00000000)" }}>

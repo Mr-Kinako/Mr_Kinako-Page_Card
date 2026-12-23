@@ -49,11 +49,7 @@ const ConfigEntryRow = ({
         <div className={styles.paramAssign}>
           <code className={styles.paramKey}>{entry.key}</code>
           <span className={styles.paramEquals}>=</span>
-          <code
-            className={`${styles.paramValue} ${
-              isModified ? styles.paramModified : ""
-            }`}
-          >
+          <code className={`${styles.paramValue} ${isModified ? styles.paramModified : ""}`}>
             {formattedValue}
           </code>
         </div>
@@ -74,13 +70,9 @@ const ConfigEntryRow = ({
 
       {(entry.description || formattedDefault !== undefined || entry.range) && (
         <div className={styles.paramMeta}>
-          {entry.description && (
-            <p className={styles.paramDesc}>{entry.description}</p>
-          )}
+          {entry.description && <p className={styles.paramDesc}>{entry.description}</p>}
           <div className={styles.paramConstraints}>
-            {formattedDefault !== undefined && (
-              <span>Default: {formattedDefault}</span>
-            )}
+            {formattedDefault !== undefined && <span>Default: {formattedDefault}</span>}
             {entry.range && <span>Range: {entry.range}</span>}
           </div>
         </div>
@@ -93,8 +85,8 @@ const ConfigEntryRow = ({
         onClose={() => setMenuPos(null)}
       />
     </li>
-  )
-}
+  );
+};
 
 export const ConfigBlockCard = ({
   block,
@@ -131,9 +123,7 @@ export const ConfigBlockCard = ({
               </span>
               {block.title}
             </span>
-            {block.subtitle && (
-              <span className={styles.blockSubtitle}>{block.subtitle}</span>
-            )}
+            {block.subtitle && <span className={styles.blockSubtitle}>{block.subtitle}</span>}
           </span>
 
           <span className={styles.blockMetaRight}>
@@ -165,12 +155,9 @@ export const ConfigBlockCard = ({
                     ? formatConfigValue(entry.defaultValue)
                     : undefined;
                 const isModified =
-                  formattedDefault !== undefined &&
-                  formattedValue !== formattedDefault;
+                  formattedDefault !== undefined && formattedValue !== formattedDefault;
                 const status =
-                  entry.status !== undefined
-                    ? resolveChangeStatus(entry.status)
-                    : null;
+                  entry.status !== undefined ? resolveChangeStatus(entry.status) : null;
 
                 return (
                   <ConfigEntryRow

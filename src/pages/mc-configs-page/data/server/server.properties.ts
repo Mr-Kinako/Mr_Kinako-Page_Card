@@ -79,8 +79,7 @@ export const serverPropertiesConfig: McConfigFileData = {
           key: "hide-online-players",
           value: true,
           defaultValue: false,
-          description:
-            "Скрывать список игроков при запросе статуса сервера клиентом.",
+          description: "Скрывать список игроков при запросе статуса сервера клиентом.",
           status: "aged",
         },
         {
@@ -119,8 +118,7 @@ export const serverPropertiesConfig: McConfigFileData = {
           key: "gamemode",
           value: "survival",
           defaultValue: "survival",
-          description:
-            "Режим игры по умолчанию (survival, creative, adventure, spectator).",
+          description: "Режим игры по умолчанию (survival, creative, adventure, spectator).",
           status: "base",
         },
         {
@@ -165,8 +163,7 @@ export const serverPropertiesConfig: McConfigFileData = {
           key: "player-idle-timeout",
           value: 0,
           defaultValue: 0,
-          description:
-            "Таймаут AFK в минутах до автоматического кика (0 — отключено).",
+          description: "Таймаут AFK в минутах до автоматического кика (0 — отключено).",
           status: "base",
         },
         {
@@ -262,8 +259,7 @@ export const serverPropertiesConfig: McConfigFileData = {
           key: "simulation-distance",
           value: 6,
           defaultValue: 10,
-          description:
-            "Дистанция тиков сущностей, ферм и редстоуна вокруг игрока (в чанках).",
+          description: "Дистанция тиков сущностей, ферм и редстоуна вокруг игрока (в чанках).",
           status: "fresh",
         },
         {
@@ -299,8 +295,7 @@ export const serverPropertiesConfig: McConfigFileData = {
           key: "initial-enabled-packs",
           value: "vanilla",
           defaultValue: "vanilla",
-          description:
-            "Список датапаков, включаемых при создании нового мира (через запятую).",
+          description: "Список датапаков, включаемых при создании нового мира (через запятую).",
           status: "base",
         },
         {

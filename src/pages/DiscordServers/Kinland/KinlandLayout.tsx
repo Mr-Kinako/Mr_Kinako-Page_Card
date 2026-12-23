@@ -48,7 +48,11 @@ export const KinlandLayout: React.FC = () => {
           <span>
             Для юзеров с главной странице существует:{" "}
             <code
-              style={{ backgroundColor: "rgba(29, 29, 33, 0.1)", fontWeight: 600, opacity: 0.6 }}
+              style={{
+                backgroundColor: "rgba(29, 29, 33, 0.1)",
+                fontWeight: 600,
+                opacity: 0.6,
+              }}
             >
               SHIFT + X
             </code>

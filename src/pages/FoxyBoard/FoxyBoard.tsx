@@ -69,7 +69,9 @@ export const FoxyBoard = ({ isTrue }: { isTrue: boolean }) => {
             </div>
 
             <div className={styles.perepheralsContainer}>
-              <h2 className={`${styles.perepheralsTitle} ${styles.boardTitles}`}>Perepherals</h2>
+              <h2 className={`${styles.perepheralsTitle} ${styles.boardTitles}`}>
+                Perepherals
+              </h2>
 
               <div className={styles.perepherals}>
                 <ul
@@ -116,7 +118,9 @@ export const FoxyBoard = ({ isTrue }: { isTrue: boolean }) => {
 
                 <li className={`${styles.gamesItem} ${styles.boardItems}`}>Osu! Lazer</li>
 
-                <li className={`${styles.gamesItem} ${styles.boardItems}`}>Casualties: Unknown</li>
+                <li className={`${styles.gamesItem} ${styles.boardItems}`}>
+                  Casualties: Unknown
+                </li>
 
                 <li className={`${styles.gamesItem} ${styles.boardItems}`}>Counter-Strike 2</li>
 

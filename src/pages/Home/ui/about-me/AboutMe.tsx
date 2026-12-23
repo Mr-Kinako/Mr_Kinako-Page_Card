@@ -62,7 +62,10 @@ export const AboutMe = ({ isOpen }: AboutMeProps) => {
           <br />
           <br />
 
-          <div className={`${s.spoiler} ${!isSpoiler ? s.visible : null}`} onClick={handleSpoiler}>
+          <div
+            className={`${s.spoiler} ${!isSpoiler ? s.visible : null}`}
+            onClick={handleSpoiler}
+          >
             <span className={`${s.spoilerText} ${!isSpoiler ? s.visible : null}`}>
               {InfoMap.spoiler}
             </span>

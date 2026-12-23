@@ -38,11 +38,10 @@ export const Overlay = ({
     if (isOpen) {
       setIsRendered(true);
       setIsClosing(false);
-
     } else if (isRendered) {
       setIsClosing(true);
     }
-  };
+  }
 
   useEffect(() => {
     if (!isClosing) return;

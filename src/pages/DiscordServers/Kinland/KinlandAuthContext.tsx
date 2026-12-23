@@ -45,9 +45,9 @@ export const KinlandAuthProvider: React.FC<{ children: React.ReactNode }> = ({ c
         if (!cancelled) setIsLoadingUser(false);
       });
 
-      return () => {
-        cancelled = true;
-      };
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const openAuthModal = useCallback(() => {

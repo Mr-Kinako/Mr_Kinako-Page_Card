@@ -39,7 +39,9 @@ export const KinlandHeader: React.FC<KinlandHeaderProps> = ({ onToggleMenu }) =>
           <NavLink
             to="/kinland"
             end
-            className={({ isActive }) => `${styles.topNavLink} ${isActive ? styles.active : ""}`}
+            className={({ isActive }) =>
+              `${styles.topNavLink} ${isActive ? styles.active : ""}`
+            }
           >
             Главная
           </NavLink>

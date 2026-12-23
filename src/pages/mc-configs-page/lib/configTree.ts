@@ -9,8 +9,7 @@ export function isEntryModifiedFromDefault(entry: ConfigEntry): boolean {
   if (entry.defaultValue !== undefined) {
     if (entry.status === "base") return false;
     return (
-      normalizeComparableValue(entry.value) !==
-      normalizeComparableValue(entry.defaultValue)
+      normalizeComparableValue(entry.value) !== normalizeComparableValue(entry.defaultValue)
     );
   }
 
@@ -28,9 +27,7 @@ export function filterConfigBlocksByModified(
   const result: ConfigBlockData[] = [];
 
   for (const block of blocks) {
-    const filteredEntries = (block.entries ?? []).filter(
-      isEntryModifiedFromDefault
-    );
+    const filteredEntries = (block.entries ?? []).filter(isEntryModifiedFromDefault);
     const filteredChildren = block.children?.length
       ? filterConfigBlocksByModified(block.children, true)
       : [];
@@ -63,9 +60,7 @@ export function collectAllBlockIds(blocks: ConfigBlockData[]): string[] {
   return ids;
 }
 
-export function buildInitialBlockOpenMap(
-  blocks: ConfigBlockData[]
-): Record<string, boolean> {
+export function buildInitialBlockOpenMap(blocks: ConfigBlockData[]): Record<string, boolean> {
   const map: Record<string, boolean> = {};
 
   const walk = (nodes: ConfigBlockData[]) => {
@@ -85,7 +80,7 @@ export function countBlockEntriesRecursive(block: ConfigBlockData): number {
   const ownCount = block.entries?.length ?? 0;
   const childrenCount = (block.children ?? []).reduce(
     (sum, child) => sum + countBlockEntriesRecursive(child),
-    0
+    0,
   );
   return ownCount + childrenCount;
 }
@@ -99,9 +94,7 @@ export function filterConfigBlocksByAge(
   }
 
   const filterNode = (node: ConfigBlockData): ConfigBlockData | null => {
-    const filteredEntries = node.entries?.filter(
-      (entry) => entry.status === filter
-    );
+    const filteredEntries = node.entries?.filter((entry) => entry.status === filter);
     const filteredChildren = node.children
       ?.map(filterNode)
       .filter((child): child is ConfigBlockData => child !== null);
@@ -117,13 +110,11 @@ export function filterConfigBlocksByAge(
     };
   };
 
-  return blocks
-    .map(filterNode)
-    .filter((block): block is ConfigBlockData => block !== null);
+  return blocks.map(filterNode).filter((block): block is ConfigBlockData => block !== null);
 }
 
 export function countEntriesByStatus(
-  blocks: ConfigBlockData[]
+  blocks: ConfigBlockData[],
 ): Record<ChangeAgeTypes, number> {
   const result: Record<ChangeAgeTypes, number> = {
     all: 0,

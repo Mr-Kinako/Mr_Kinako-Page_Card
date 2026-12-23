@@ -22,7 +22,7 @@ export const DiscordCallback = () => {
   const isExchanging = useRef(false);
 
   useEffect(() => {
-    if (!code || !state ||isExchanging.current) return;
+    if (!code || !state || isExchanging.current) return;
 
     isExchanging.current = true;
 

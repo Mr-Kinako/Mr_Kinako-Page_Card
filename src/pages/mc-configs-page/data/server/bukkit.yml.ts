@@ -26,8 +26,7 @@ export const bukkitYmlConfig: McConfigFileData = {
           key: "settings.shutdown-message",
           value: "Server closed",
           defaultValue: "Server closed",
-          description:
-            "Сообщение, которое видят игроки при остановке или перезапуске сервера.",
+          description: "Сообщение, которое видят игроки при остановке или перезапуске сервера.",
           status: "base",
         },
       ],

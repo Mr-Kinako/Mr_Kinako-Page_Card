@@ -11,11 +11,7 @@ const AGE_FILTER_OPTIONS: Array<{ id: ChangeAgeTypes; label: string }> = [
   { id: "base", label: "базовое" },
 ];
 
-export const AgeFilterBar = ({
-  value,
-  onChange,
-  counts,
-}: AgeFilterBarProps) => (
+export const AgeFilterBar = ({ value, onChange, counts }: AgeFilterBarProps) => (
   <div className={styles.filterBar} role="group" aria-label="Фильтр по статусу">
     {AGE_FILTER_OPTIONS.map((opt) => {
       const active = value === opt.id;
@@ -27,8 +23,7 @@ export const AgeFilterBar = ({
           aria-pressed={active}
           onClick={() => onChange(opt.id)}
         >
-          {opt.label}{" "}
-          <span className={styles.blockCount}>({counts[opt.id]})</span>
+          {opt.label} <span className={styles.blockCount}>({counts[opt.id]})</span>
         </button>
       );
     })}

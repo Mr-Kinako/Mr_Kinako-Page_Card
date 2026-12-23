@@ -1,18 +1,17 @@
 // scripts/validate-mc-configs.ts
 
 import { MC_CONFIG_FILES } from "../src/pages/mc-configs-page/data";
-import type { ConfigBlockData, McConfigFileData } from "../src/pages/mc-configs-page/mc-configs.types";
+import type {
+  ConfigBlockData,
+  McConfigFileData,
+} from "../src/pages/mc-configs-page/mc-configs.types";
 
 const VALID_STATUSES = new Set(["fresh", "actual", "aged", "base"]);
 
 let errors = 0;
 let warnings = 0;
 
-const checkBlock = (
-  block: ConfigBlockData,
-  fileName: string,
-  seenBlockIds: Set<string>
-) => {
+const checkBlock = (block: ConfigBlockData, fileName: string, seenBlockIds: Set<string>) => {
   if (!block.id || typeof block.id !== "string") {
     console.error(`[${fileName}] Блок без строкового id.`);
     errors += 1;
@@ -33,7 +32,7 @@ const checkBlock = (
 
     if (seenKeys.has(entry.key)) {
       console.error(
-        `[${fileName}:${block.id}] Дублирующийся ключ "${entry.key}" в одном блоке.`
+        `[${fileName}:${block.id}] Дублирующийся ключ "${entry.key}" в одном блоке.`,
       );
       errors += 1;
     }
@@ -41,7 +40,7 @@ const checkBlock = (
 
     if (entry.status !== undefined && !VALID_STATUSES.has(entry.status)) {
       console.error(
-        `[${fileName}:${block.id}.${entry.key}] Неизвестный status: "${String(entry.status)}".`
+        `[${fileName}:${block.id}.${entry.key}] Неизвестный status: "${String(entry.status)}".`,
       );
       errors += 1;
     }
@@ -51,7 +50,7 @@ const checkBlock = (
       Array.isArray(entry.value) !== Array.isArray(entry.defaultValue)
     ) {
       console.error(
-        `[${fileName}:${block.id}.${entry.key}] Несовпадение типа value и defaultValue (массив vs примитив).`
+        `[${fileName}:${block.id}.${entry.key}] Несовпадение типа value и defaultValue (массив vs примитив).`,
       );
       errors += 1;
     }
@@ -78,7 +77,7 @@ for (const file of MC_CONFIG_FILES) {
 }
 
 console.log(
-  `Проверка завершена: ошибок — ${errors}, предупреждений (пустые description) — ${warnings}.`
+  `Проверка завершена: ошибок — ${errors}, предупреждений (пустые description) — ${warnings}.`,
 );
 
 if (errors > 0) {

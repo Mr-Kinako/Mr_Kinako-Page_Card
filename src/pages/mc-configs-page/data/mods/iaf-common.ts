@@ -76,16 +76,14 @@ export const iafCommonConfig: McConfigFileData = {
           key: "griefing",
           value: false,
           defaultValue: true,
-          description:
-            "Разрешить ли диким драконам разрушать блоки при атаках и полёте.",
+          description: "Разрешить ли диким драконам разрушать блоки при атаках и полёте.",
           status: "actual",
         },
         {
           key: "softBlockGriefing",
           value: true,
           defaultValue: true,
-          description:
-            "Разрешить ли «мягкое» разрушение слабых блоков драконами.",
+          description: "Разрешить ли «мягкое» разрушение слабых блоков драконами.",
           status: "base",
         },
         {
@@ -98,8 +96,7 @@ export const iafCommonConfig: McConfigFileData = {
         {
           key: "flapNoiseDistance",
           value: 4,
-          description:
-            "Дистанция распространения звука/эффекта взмахов крыльев.",
+          description: "Дистанция распространения звука/эффекта взмахов крыльев.",
           status: "base",
         },
         {
@@ -130,8 +127,7 @@ export const iafCommonConfig: McConfigFileData = {
         {
           key: "attackDamageLightning",
           value: 3.5,
-          description:
-            "Дополнительный/модификатор урона молнией у грозовых драконов.",
+          description: "Дополнительный/модификатор урона молнией у грозовых драконов.",
           status: "base",
         },
         {
@@ -149,8 +145,7 @@ export const iafCommonConfig: McConfigFileData = {
         {
           key: "canHealFromBiting",
           value: false,
-          description:
-            "Восстанавливает ли дракон здоровье при укусе существ/добычи.",
+          description: "Восстанавливает ли дракон здоровье при укусе существ/добычи.",
           status: "base",
         },
         {
@@ -168,8 +163,7 @@ export const iafCommonConfig: McConfigFileData = {
         {
           key: "digWhenStuck",
           value: true,
-          description:
-            "Пытается ли дракон прокопать проход, если застрял при движении.",
+          description: "Пытается ли дракон прокопать проход, если застрял при движении.",
           status: "base",
         },
         {
@@ -193,8 +187,7 @@ export const iafCommonConfig: McConfigFileData = {
         {
           key: "wanderFromHomeDistance",
           value: 40,
-          description:
-            "Максимальное расстояние, на которое дракон отходит от «дома»/логова.",
+          description: "Максимальное расстояние, на которое дракон отходит от «дома»/логова.",
           status: "base",
         },
         {
@@ -219,8 +212,7 @@ export const iafCommonConfig: McConfigFileData = {
           key: "chunkLoadSummonCrystal",
           value: false,
           defaultValue: true,
-          description:
-            "Загружает ли чанк кристалл призыва дракона (при наличии механики).",
+          description: "Загружает ли чанк кристалл призыва дракона (при наличии механики).",
           status: "actual",
         },
         {
@@ -260,15 +252,13 @@ export const iafCommonConfig: McConfigFileData = {
         {
           key: "maxBrushScalesDropPerTime",
           value: 2,
-          description:
-            "Максимальное число чешуек за одно счёсывание кистью.",
+          description: "Максимальное число чешуек за одно счёсывание кистью.",
           status: "base",
         },
         {
           key: "brushTimesMul",
           value: 1.0,
-          description:
-            "Множитель частоты/кулдауна счёсывания чешуи кистью.",
+          description: "Множитель частоты/кулдауна счёсывания чешуи кистью.",
           status: "base",
         },
         {
@@ -292,22 +282,19 @@ export const iafCommonConfig: McConfigFileData = {
         {
           key: "minStageToBreakBlocks",
           value: 0,
-          description:
-            "Минимальная стадия развития дракона, с которой разрешено ломать блоки.",
+          description: "Минимальная стадия развития дракона, с которой разрешено ломать блоки.",
           status: "base",
         },
         {
           key: "avoidWaterPathfinding",
           value: false,
-          description:
-            "Избегает ли поиск пути дракона захода в воду.",
+          description: "Избегает ли поиск пути дракона захода в воду.",
           status: "base",
         },
         {
           key: "flightStamina",
           value: false,
-          description:
-            "Включает ли расход выносливости при полёте дракона.",
+          description: "Включает ли расход выносливости при полёте дракона.",
           status: "base",
         },
         {
@@ -352,13 +339,13 @@ export const iafCommonConfig: McConfigFileData = {
           key: "spawn",
           value: true,
           description: "Разрешить спавн гиппогрифов.",
-          status: "base"
+          status: "base",
         },
         {
           key: "spawnWeight",
           value: 2,
           description: "Вес спавна гиппогрифов.",
-          status: "base"
+          status: "base",
         },
         {
           key: "fightSpeedMod",
@@ -414,13 +401,13 @@ export const iafCommonConfig: McConfigFileData = {
           key: "size",
           value: 5,
           description: "Размер/масштаб пикси.",
-          status: "base"
+          status: "base",
         },
         {
           key: "maxPixiesPerVillage",
           value: 8,
           description: "Максимум пикси на одну деревню.",
-          status: "base"
+          status: "base",
         },
         {
           key: "stealItems",
@@ -485,7 +472,7 @@ export const iafCommonConfig: McConfigFileData = {
           key: "maxHealth",
           value: 50.0,
           description: "Максимальное здоровье сирены.",
-          status: "base"
+          status: "base",
         },
         {
           key: "maxSingTime",
@@ -547,7 +534,7 @@ export const iafCommonConfig: McConfigFileData = {
           key: "maxHealth",
           value: 100.0,
           description: "Максимальное здоровье горгоны.",
-          status: "base"
+          status: "base",
         },
       ],
     },
@@ -561,31 +548,31 @@ export const iafCommonConfig: McConfigFileData = {
           key: "spawnChance",
           value: 0.03333333333333333,
           description: "Шанс спавна песчаного червя (deathworm).",
-          status: "base"
+          status: "base",
         },
         {
           key: "targetSearchLength",
           value: 48,
           description: "Радиус поиска целей песчаным червём.",
-          status: "base"
+          status: "base",
         },
         {
           key: "maxHealth",
           value: 10.0,
           description: "Максимальное здоровье песчаного червя.",
-          status: "base"
+          status: "base",
         },
         {
           key: "attackDamage",
           value: 3.0,
           description: "Базовый урон атак песчаного червя.",
-          status: "base"
+          status: "base",
         },
         {
           key: "attackMonsters",
           value: true,
           description: "Атакует ли песчаный червь других монстров.",
-          status: "base"
+          status: "base",
         },
       ],
     },
@@ -599,37 +586,37 @@ export const iafCommonConfig: McConfigFileData = {
           key: "spawn",
           value: true,
           description: "Разрешить спавн василисков/кокатрисов.",
-          status: "base"
+          status: "base",
         },
         {
           key: "spawnWeight",
           value: 4,
           description: "Вес спавна кокатрисов.",
-          status: "base"
+          status: "base",
         },
         {
           key: "chickenSearchLength",
           value: 32,
           description: "Радиус поиска кур кокатрисом.",
-          status: "base"
+          status: "base",
         },
         {
           key: "eggChance",
           value: 0.03333333333333333,
           description: "Шанс появления яйца кокатриса.",
-          status: "base"
+          status: "base",
         },
         {
           key: "maxHealth",
           value: 40.0,
           description: "Максимальное здоровье кокатриса.",
-          status: "base"
+          status: "base",
         },
         {
           key: "chickensLayRottenEggs",
           value: true,
           description: "Несут ли куры гнилые яйца при условиях механики кокатриса.",
-          status: "base"
+          status: "base",
         },
       ],
     },
@@ -643,43 +630,43 @@ export const iafCommonConfig: McConfigFileData = {
           key: "spawnChance",
           value: 0.0125,
           description: "Шанс спавна птиц (stymphalian / амфитер-птиц по настройке мода).",
-          status: "base"
+          status: "base",
         },
         {
           key: "targetSearchLength",
           value: 48,
           description: "Радиус поиска целей.",
-          status: "base"
+          status: "base",
         },
         {
           key: "featherDropChance",
           value: 0.04,
           description: "Шанс выпадения перьев.",
-          status: "base"
+          status: "base",
         },
         {
           key: "featherAttackDamage",
           value: 1.0,
           description: "Урон от перьевых атак.",
-          status: "base"
+          status: "base",
         },
         {
           key: "flockLength",
           value: 40,
           description: "Радиус/размер стаи.",
-          status: "base"
+          status: "base",
         },
         {
           key: "flightHeight",
           value: 80,
           description: "Высота полёта.",
-          status: "base"
+          status: "base",
         },
         {
           key: "attackAnimals",
           value: false,
           description: "Атакуют ли животных.",
-          status: "base"
+          status: "base",
         },
       ],
     },
@@ -693,31 +680,31 @@ export const iafCommonConfig: McConfigFileData = {
           key: "spawn",
           value: true,
           description: "Разрешить спавн троллей.",
-          status: "base"
+          status: "base",
         },
         {
           key: "spawnWeight",
           value: 60,
           description: "Вес спавна троллей.",
-          status: "base"
+          status: "base",
         },
         {
           key: "dropWeapon",
           value: true,
           description: "Роняют ли тролли своё оружие при смерти.",
-          status: "base"
+          status: "base",
         },
         {
           key: "maxHealth",
           value: 50.0,
           description: "Максимальное здоровье тролля.",
-          status: "base"
+          status: "base",
         },
         {
           key: "attackDamage",
           value: 10.0,
           description: "Урон атак тролля.",
-          status: "base"
+          status: "base",
         },
       ],
     },
@@ -731,127 +718,127 @@ export const iafCommonConfig: McConfigFileData = {
           key: "spawn",
           value: true,
           description: "Разрешить спавн амфитер.",
-          status: "base"
+          status: "base",
         },
         {
           key: "spawnWeight",
           value: 50,
           description: "Вес спавна амфитер.",
-          status: "base"
+          status: "base",
         },
         {
           key: "villagerSearchLength",
           value: 48.0,
           description: "Радиус обнаружения жителей амфитерой.",
-          status: "base"
+          status: "base",
         },
         {
           key: "tameTime",
           value: 400,
           description: "Длительность/прогресс приручения.",
-          status: "base"
+          status: "base",
         },
         {
           key: "flightSpeed",
           value: 1.75,
           description: "Базовая скорость полёта.",
-          status: "base"
+          status: "base",
         },
         {
           key: "maxHealth",
           value: 50.0,
           description: "Максимальное здоровье амфитеры.",
-          status: "base"
+          status: "base",
         },
         {
           key: "attackDamage",
           value: 7.0,
           description: "Урон атак амфитеры.",
-          status: "base"
+          status: "base",
         },
         {
           key: "flightRework",
           value: false,
           description: "Включить переработанную физику/логику полёта амфитеры.",
-          status: "base"
+          status: "base",
         },
         {
           key: "constantFlightSpeed",
           value: 0.8,
           description: "Постоянная крейсерская скорость полёта.",
-          status: "base"
+          status: "base",
         },
         {
           key: "maxStamina",
           value: 200.0,
           description: "Максимальная выносливость.",
-          status: "base"
+          status: "base",
         },
         {
           key: "staminaDrainIdlePerTick",
           value: 0.25,
           description: "Расход выносливости за тик в полёте.",
-          status: "base"
+          status: "base",
         },
         {
           key: "staminaDrainPerClimbUnit",
           value: 2.0,
           description: "Расход выносливости при наборе высоты.",
-          status: "base"
+          status: "base",
         },
         {
           key: "staminaRegenGrounded",
           value: 4.0,
           description: "Восстановление выносливости на земле.",
-          status: "base"
+          status: "base",
         },
         {
           key: "glideEnterStamina",
           value: 0.0,
           description: "Порог/затрата выносливости для входа в планирование.",
-          status: "base"
+          status: "base",
         },
         {
           key: "forcedGlideAngleDegrees",
           value: 30.0,
           description: "Угол планирования в градусах.",
-          status: "base"
+          status: "base",
         },
         {
           key: "forcedClimbAngleDegrees",
           value: 45.0,
           description: "Угол набора высоты в градусах.",
-          status: "base"
+          status: "base",
         },
         {
           key: "ignoreTakeoffInputPitchDegrees",
           value: 20.0,
           description: "Порог угла наклона при взлёте.",
-          status: "base"
+          status: "base",
         },
         {
           key: "wanderMinDistance",
           value: 15.0,
           description: "Минимальная дистанция блуждания.",
-          status: "base"
+          status: "base",
         },
         {
           key: "wanderMaxDistance",
           value: 30.0,
           description: "Максимальная дистанция блуждания.",
-          status: "base"
+          status: "base",
         },
         {
           key: "wanderMinAltitude",
           value: 8,
           description: "Минимальная высота полёта при блуждании.",
-          status: "base"
+          status: "base",
         },
         {
           key: "wanderMaxAltitude",
           value: 20,
           description: "Максимальная высота полёта при блуждании.",
-          status: "base"
+          status: "base",
         },
       ],
     },
@@ -865,38 +852,38 @@ export const iafCommonConfig: McConfigFileData = {
           key: "spawnChance",
           value: 0.004,
           description: "Шанс спавна морского змея.",
-          status: "base"
+          status: "base",
         },
         {
           key: "griefing",
           value: false,
           defaultValue: true,
           description: "Разрешить ли морскому змею разрушать блоки.",
-          status: "actual"
+          status: "actual",
         },
         {
           key: "baseHealth",
           value: 20.0,
           description: "Базовое здоровье морского змея.",
-          status: "base"
+          status: "base",
         },
         {
           key: "attackDamage",
           value: 4.0,
           description: "Базовый урон морского змея.",
-          status: "base"
+          status: "base",
         },
         {
           key: "normalModifier",
           value: 1.0,
           description: "Множитель характеристик обычных морских змей.",
-          status: "base"
+          status: "base",
         },
         {
           key: "ancientModifier",
           value: 1.5,
           description: "Множитель характеристик древних морских змей.",
-          status: "base"
+          status: "base",
         },
       ],
     },
@@ -910,19 +897,19 @@ export const iafCommonConfig: McConfigFileData = {
           key: "spawn",
           value: true,
           description: "Разрешить спавн личей.",
-          status: "base"
+          status: "base",
         },
         {
           key: "spawnWeight",
           value: 4,
           description: "Вес спавна личей.",
-          status: "base"
+          status: "base",
         },
         {
           key: "spawnChance",
           value: 0.1,
           description: "Шанс спавна личей.",
-          status: "base"
+          status: "base",
         },
       ],
     },
@@ -936,7 +923,7 @@ export const iafCommonConfig: McConfigFileData = {
           key: "maxHealth",
           value: 250.0,
           description: "Максимальное здоровье гидры.",
-          status: "base"
+          status: "base",
         },
       ],
     },
@@ -950,19 +937,19 @@ export const iafCommonConfig: McConfigFileData = {
           key: "spawnChance",
           value: 0.025,
           description: "Шанс спавна гиппокампов.",
-          status: "base"
+          status: "base",
         },
         {
           key: "swimSpeedMod",
           value: 1.0,
           description: "Множитель скорости плавания.",
-          status: "base"
+          status: "base",
         },
         {
           key: "bubbleColumnImmunity",
           value: false,
           description: "Невосприимчивость к потокам пузырей.",
-          status: "base"
+          status: "base",
         },
       ],
     },
@@ -976,25 +963,25 @@ export const iafCommonConfig: McConfigFileData = {
           key: "maxHealth",
           value: 30.0,
           description: "Максимальное здоровье призрака.",
-          status: "base"
+          status: "base",
         },
         {
           key: "attackDamage",
           value: 3.0,
           description: "Урон атак призрака.",
-          status: "base"
+          status: "base",
         },
         {
           key: "fromPlayerDeaths",
           value: true,
           description: "Могут ли призраки появляться после гибели игроков.",
-          status: "base"
+          status: "base",
         },
         {
           key: "alwaysSpawnFromChest",
           value: false,
           description: "Всегда ли призывать призрака при открытии сундука в структурах.",
-          status: "base"
+          status: "base",
         },
       ],
     },
@@ -1008,115 +995,115 @@ export const iafCommonConfig: McConfigFileData = {
           key: "dragonFireAbility",
           value: true,
           description: "Способность огненного оружия/инструментов драконов.",
-          status: "base"
+          status: "base",
         },
         {
           key: "dragonIceAbility",
           value: true,
           description: "Способность ледяного оружия/инструментов драконов.",
-          status: "base"
+          status: "base",
         },
         {
           key: "dragonLightningAbility",
           value: true,
           description: "Способность грозового оружия/инструментов драконов.",
-          status: "base"
+          status: "base",
         },
         {
           key: "dragonsteelFireDuration",
           value: 15,
           description: "Длительность огненного эффекта драконьей стали.",
-          status: "base"
+          status: "base",
         },
         {
           key: "dragonBloodFireDuration",
           value: 5,
           description: "Длительность огненного эффекта крови дракона.",
-          status: "base"
+          status: "base",
         },
         {
           key: "dragonsteelFrozenDuration",
           value: 300,
           description: "Длительность заморозки у оружия из ледяной драконьей стали.",
-          status: "base"
+          status: "base",
         },
         {
           key: "dragonBloodFrozenDuration",
           value: 100,
           description: "Длительность заморозки у оружия из крови ледяного дракона.",
-          status: "base"
+          status: "base",
         },
         {
           key: "phantasmalBladeAbility",
           value: true,
           description: "Способность призрачного клинка (Phantasmal Blade).",
-          status: "base"
+          status: "base",
         },
         {
           key: "dragonLightningSearchRange",
           value: 10.0,
           description: "Радиус поиска целей для цепной молнии драконьей стали.",
-          status: "base"
+          status: "base",
         },
         {
           key: "dragonLightningDamageReduction",
           value: 0.5,
           description: "Коэффициент затухания/снижения урона молнии.",
-          status: "base"
+          status: "base",
         },
         {
           key: "dragonLightningMaxSearchCount",
           value: 10,
           description: "Максимум целей для молнии.",
-          status: "base"
+          status: "base",
         },
         {
           key: "pixieWandCooldown",
           value: 5,
           description: "Перезарядка жезла пикси.",
-          status: "base"
+          status: "base",
         },
         {
           key: "pixieChargeEffectDuration",
           value: 100,
           description: "Длительность эффекта заряда пикси.",
-          status: "base"
+          status: "base",
         },
         {
           key: "hydraHeartRegenDuration",
           value: 900,
           description: "Длительность регенерации от сердца гидры.",
-          status: "base"
+          status: "base",
         },
         {
           key: "hydraHeartNerfedBrackets",
           value: false,
           description: "Ослабленный режим работы сердца гидры.",
-          status: "base"
+          status: "base",
         },
         {
           key: "deathwormGauntletRange",
           value: 5.0,
           description: "Дальность действия перчатки песчаного червя.",
-          status: "base"
+          status: "base",
         },
         {
           key: "deathwormGauntletKnockbackMin",
           value: 0.5,
           description: "Минимальное отбрасывание у перчатки песчаного червя.",
-          status: "base"
+          status: "base",
         },
         {
           key: "deathwormGauntletKnockbackMax",
           value: 0.5,
           description: "Максимальное отбрасывание у перчатки песчаного червя.",
-          status: "base"
+          status: "base",
         },
         {
           key: "deathwormGauntletRayTargeting",
           value: false,
           description: "Нацеливание лучом (ray targeting) для перчатки песчаного червя.",
-          status: "base"
+          status: "base",
         },
       ],
     },
@@ -1130,169 +1117,171 @@ export const iafCommonConfig: McConfigFileData = {
           key: "dragonSteelBaseDamage",
           value: 18.0,
           description: "Базовый урон снаряжения/оружия из драконьей стали.",
-          status: "actual"
+          status: "actual",
         },
         {
           key: "dragonSteelBaseDurability",
           value: 8000,
           description: "Базовая прочность снаряжения из драконьей стали.",
-          status: "base"
+          status: "base",
         },
         {
           key: "dragonsteelArmorToughness",
           value: 4.0,
           description: "Показатель вязкости (toughness) брони из драконьей стали.",
-          status: "actual"
+          status: "actual",
         },
         {
           key: "dragonsteelHelmetArmor",
           value: 5,
           description: "Очки защиты шлема из драконьей стали.",
-          status: "actual"
+          status: "actual",
         },
         {
           key: "dragonsteelHelmetDurability",
           value: 1760,
           description: "Прочность шлема из драконьей стали.",
-          status: "base"
+          status: "base",
         },
         {
           key: "dragonsteelChestplateArmor",
           value: 9,
           description: "Очки защиты нагрудника из драконьей стали.",
-          status: "actual"
+          status: "actual",
         },
         {
           key: "dragonsteelChestplateDurability",
           value: 2560,
           description: "Прочность нагрудника из драконьей стали.",
-          status: "base"
+          status: "base",
         },
         {
           key: "dragonsteelLeggingsArmor",
           value: 7,
           description: "Очки защиты поножей из драконьей стали.",
-          status: "actual"
+          status: "actual",
         },
         {
           key: "dragonsteelLeggingsDurability",
           value: 2400,
           description: "Прочность поножей из драконьей стали.",
-          status: "base"
+          status: "base",
         },
         {
           key: "dragonsteelBootsArmor",
           value: 5,
           description: "Очки защиты ботинок из драконьей стали.",
-          status: "actual"
+          status: "actual",
         },
         {
           key: "dragonsteelBootsDurability",
           value: 2080,
           description: "Прочность ботинок из драконьей стали.",
-          status: "base"
+          status: "base",
         },
         {
           key: "dragonsteelArmorEnchantability",
           value: 30,
           description: "Зачаровываемость брони из драконьей стали.",
-          status: "base"
+          status: "base",
         },
         {
           key: "dragonsteelArmorKnockbackResistance",
           value: 0.1,
           description: "Сопротивление отбрасыванию брони из драконьей стали.",
-          status: "base"
+          status: "base",
         },
         {
           key: "dragonScaleBreathReduction",
           value: true,
           description: "Снижение урона дыханием драконов в чешуйчатой броне.",
-          status: "base"
+          status: "base",
         },
         {
           key: "dragonSteelBreathReduction",
           value: true,
           description: "Снижение урона дыханием драконов в броне из драконьей стали.",
-          status: "base"
+          status: "base",
         },
         {
           key: "trollProjectileReduction",
           value: true,
           description: "Снижение урона от снарядов в броне тролля.",
-          status: "base"
+          status: "base",
         },
         {
           key: "tideGuardianEffects",
           value: true,
           description: "Эффекты комплекта стража приливов (Tide Guardian).",
-          status: "base"
+          status: "base",
         },
         {
           key: "cosmeticArmorUnbreakable",
           value: false,
           description: "Неразрушимость декоративной/косметической брони.",
-          status: "base"
+          status: "base",
         },
         {
           key: "dragonScaleProtection",
           value: [5, 7, 9, 5],
           description: "Защита чешуйчатой брони по слотам [шлем, нагрудник, поножи, ботинки].",
-          status: "base"
+          status: "base",
         },
         {
           key: "trollProtection",
           value: [2, 5, 7, 3],
           description: "Защита брони тролля по слотам [шлем, нагрудник, поножи, ботинки].",
-          status: "base"
+          status: "base",
         },
         {
           key: "copperProtection",
           value: [1, 3, 4, 2],
           description: "Защита медной брони по слотам [шлем, нагрудник, поножи, ботинки].",
-          status: "base"
+          status: "base",
         },
         {
           key: "silverProtection",
           value: [1, 4, 5, 2],
           description: "Защита серебряной брони по слотам [шлем, нагрудник, поножи, ботинки].",
-          status: "base"
+          status: "base",
         },
         {
           key: "deathwormProtection",
           value: [2, 5, 7, 3],
-          description: "Защита брони песчаного червя по слотам [шлем, нагрудник, поножи, ботинки].",
-          status: "base"
+          description:
+            "Защита брони песчаного червя по слотам [шлем, нагрудник, поножи, ботинки].",
+          status: "base",
         },
         {
           key: "tideGuardianProtection",
           value: [4, 7, 8, 4],
-          description: "Защита брони стража приливов по слотам [шлем, нагрудник, поножи, ботинки].",
-          status: "base"
+          description:
+            "Защита брони стража приливов по слотам [шлем, нагрудник, поножи, ботинки].",
+          status: "base",
         },
         {
           key: "dragonScaleToughness",
           value: 2.0,
           description: "Вязкость чешуйчатой брони.",
-          status: "base"
+          status: "base",
         },
         {
           key: "trollToughness",
           value: 1.0,
           description: "Вязкость брони тролля.",
-          status: "base"
+          status: "base",
         },
         {
           key: "deathwormToughness",
           value: 1.5,
           description: "Вязкость брони песчаного червя.",
-          status: "base"
+          status: "base",
         },
         {
           key: "tideGuardianToughness",
           value: 2.5,
           description: "Вязкость брони стража приливов.",
-          status: "base"
+          status: "base",
         },
       ],
     },
@@ -1307,112 +1296,112 @@ export const iafCommonConfig: McConfigFileData = {
           value: 650.0,
           defaultValue: 1000.0,
           description: "Дистанция/порог генерации опасных структур от точки отсчёта.",
-          status: "actual"
+          status: "actual",
         },
         {
           key: "generateFireDragonCaveChance",
           value: 0.36,
           defaultValue: 0.5,
           description: "Шанс генерации пещеры огненного дракона.",
-          status: "actual"
+          status: "actual",
         },
         {
           key: "generateFireDragonRoostChance",
           value: 0.31,
           defaultValue: 0.5,
           description: "Шанс генерации логова/насеста огненного дракона.",
-          status: "actual"
+          status: "actual",
         },
         {
           key: "preventIceDragonStructuresInEnd",
           value: true,
           defaultValue: true,
           description: "Предотвратить генерацию структур ледяного дракона в Краю.",
-          status: "base"
+          status: "base",
         },
         {
           key: "generateIceDragonCaveChance",
           value: 0.31,
           defaultValue: 0.5,
           description: "Шанс генерации пещеры ледяного дракона.",
-          status: "actual"
+          status: "actual",
         },
         {
           key: "generateIceDragonRoostChance",
           value: 0.27,
           defaultValue: 0.5,
           description: "Шанс генерации логова/насеста ледяного дракона.",
-          status: "actual"
+          status: "actual",
         },
         {
           key: "generateLightningDragonCaveChance",
           value: 0.3,
           defaultValue: 0.5,
           description: "Шанс генерации пещеры грозового дракона.",
-          status: "actual"
+          status: "actual",
         },
         {
           key: "generateLightningDragonRoostChance",
           value: 0.32,
           defaultValue: 0.5,
           description: "Шанс генерации логова/насеста грозового дракона.",
-          status: "actual"
+          status: "actual",
         },
         {
           key: "generateCyclopsCaveChance",
           value: 0.33,
           defaultValue: 0.5,
           description: "Шанс генерации пещеры циклопа.",
-          status: "actual"
+          status: "actual",
         },
         {
           key: "generateGorgonTempleChance",
           value: 0.5,
           defaultValue: 0.5,
           description: "Шанс генерации храма горгоны.",
-          status: "base"
+          status: "base",
         },
         {
           key: "generateGraveYardChance",
           value: 0.5,
           defaultValue: 0.5,
           description: "Шанс генерации кладбища.",
-          status: "base"
+          status: "base",
         },
         {
           key: "generateHydraCaveChance",
           value: 0.29,
           defaultValue: 0.5,
           description: "Шанс генерации пещеры гидры.",
-          status: "actual"
+          status: "actual",
         },
         {
           key: "generateMausoleumChance",
           value: 0.5,
           defaultValue: 0.5,
           description: "Шанс генерации мавзолея.",
-          status: "base"
+          status: "base",
         },
         {
           key: "generatePixieVillageChance",
           value: 0.2,
           defaultValue: 0.2,
           description: "Шанс генерации деревни пикси.",
-          status: "base"
+          status: "base",
         },
         {
           key: "generateSirenIslandChance",
           value: 0.37,
           defaultValue: 0.5,
           description: "Шанс генерации острова сирен.",
-          status: "actual"
+          status: "actual",
         },
         {
           key: "dragonCaveYOffset",
           value: 0,
           defaultValue: 0,
           description: "Смещение по высоте (Y) для пещер драконов.",
-          status: "base"
+          status: "base",
         },
       ],
     },
@@ -1426,15 +1415,16 @@ export const iafCommonConfig: McConfigFileData = {
           key: "enableDragonSeeker",
           value: true,
           defaultValue: true,
-          description: "Включает искатели драконов (Dragon Seekers) для поиска драконов поблизости.",
-          status: "base"
+          description:
+            "Включает искатели драконов (Dragon Seekers) для поиска драконов поблизости.",
+          status: "base",
         },
         {
           key: "dreadQueenMaxHealth",
           value: 750.0,
           defaultValue: 750,
           description: "Максимальное здоровье Королевы ужаса (Dread Queen).",
-          status: "base"
+          status: "base",
         },
       ],
     },

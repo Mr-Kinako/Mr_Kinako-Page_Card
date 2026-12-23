@@ -6,8 +6,7 @@ export const paperGlobalYmlConfig: McConfigFileData = {
   id: "paper-global-yml",
   fileName: "paper-global.yml",
   title: "Paper Global Config",
-  summary:
-    "Глобальные настройки Paper: коллизии, загрузка чанков, лимиты книг и команд.",
+  summary: "Глобальные настройки Paper: коллизии, загрузка чанков, лимиты книг и команд.",
   blocks: [
     {
       id: "paper-global-gameplay",

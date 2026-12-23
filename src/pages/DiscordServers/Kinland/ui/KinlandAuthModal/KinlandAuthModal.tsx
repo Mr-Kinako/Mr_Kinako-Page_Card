@@ -24,7 +24,8 @@ export const KinlandAuthModal: React.FC = () => {
 
         <h2 className={styles.modalTitle}>Войдите через Discord</h2>
         <p className={styles.modalDescription}>
-          Чтобы получить доступ ко всем возможностям Kinland, войдите через свой Discord-аккаунт.
+          Чтобы получить доступ ко всем возможностям Kinland, войдите через свой
+          Discord-аккаунт.
         </p>
 
         <button className={styles.discordSubmitBtn} onClick={openDiscordLogin}>

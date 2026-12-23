@@ -6,8 +6,7 @@ export const purpurYmlConfig: McConfigFileData = {
   id: "purpur-yml",
   fileName: "purpur.yml",
   title: "Purpur Config",
-  summary:
-    "Настройки Purpur: механики блоков, мобов, зачарований, взрывов и поведения игрока.",
+  summary: "Настройки Purpur: механики блоков, мобов, зачарований, взрывов и поведения игрока.",
   blocks: [
     {
       id: "purpur-gameplay",
@@ -40,7 +39,8 @@ export const purpurYmlConfig: McConfigFileData = {
           key: "enchantment.anvil.allow-inapplicable-enchants",
           value: false,
           defaultValue: false,
-          description: "Разрешать накладывать несовместимые по типу предмета чары на наковальне.",
+          description:
+            "Разрешать накладывать несовместимые по типу предмета чары на наковальне.",
           status: "base",
         },
         {

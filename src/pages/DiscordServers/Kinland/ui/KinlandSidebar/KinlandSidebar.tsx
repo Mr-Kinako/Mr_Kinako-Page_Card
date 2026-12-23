@@ -47,7 +47,9 @@ export const KinlandSidebar: React.FC<KinlandSidebarProps> = ({ isOpen, onClose 
           <NavLink
             to="/kinland"
             end
-            className={({ isActive }) => `${styles.sidebarItem} ${isActive ? styles.active : ""}`}
+            className={({ isActive }) =>
+              `${styles.sidebarItem} ${isActive ? styles.active : ""}`
+            }
           >
             <span className={styles.itemIcon}>🏠</span>
             Главная

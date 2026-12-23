@@ -25,10 +25,7 @@ export default tseslint.config(
       ...reactHooks.configs.recommended.rules,
 
       // React / Fast Refresh
-      "react-refresh/only-export-components": [
-        "warn",
-        { allowConstantExport: true },
-      ],
+      "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
 
       // TypeScript строгость (прагматичная)
       "@typescript-eslint/no-explicit-any": "error",

@@ -6,9 +6,12 @@ import { Overlay } from "@/shared/ui/Overlay";
 import { useTranslation } from "@/shared/lib/i18n";
 import styles from "./Media.module.scss";
 
-const imageModules = import.meta.glob<{ default: string }>("@/assets/media/*.{jpg,jpeg,png,webp}", {
-  eager: true,
-});
+const imageModules = import.meta.glob<{ default: string }>(
+  "@/assets/media/*.{jpg,jpeg,png,webp}",
+  {
+    eager: true,
+  },
+);
 
 const mediaList = Object.entries(imageModules).map(([_, module], index) => ({
   id: index + 1,

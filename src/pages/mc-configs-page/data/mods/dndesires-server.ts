@@ -6,8 +6,7 @@ export const dndesiresServerConfig: McConfigFileData = {
   id: "dndesires-server",
   fileName: "dndesires-server.toml",
   title: "Create: Desires 2 Dream",
-  summary:
-    "Серверный конфиг Create: Desires 2 Dream: генерация мира и кинетические механизмы.",
+  summary: "Серверный конфиг Create: Desires 2 Dream: генерация мира и кинетические механизмы.",
   blocks: [
     {
       id: "server",
@@ -38,8 +37,7 @@ export const dndesiresServerConfig: McConfigFileData = {
     {
       id: "kinetics",
       title: "[kinetics]",
-      subtitle:
-        "# Parameters and abilities of Create: Desires 2 Dream's kinetic mechanisms",
+      subtitle: "# Parameters and abilities of Create: Desires 2 Dream's kinetic mechanisms",
       defaultOpen: false,
       children: [
         {
@@ -104,8 +102,7 @@ export const dndesiresServerConfig: McConfigFileData = {
             {
               id: "kinetics-stress-impact",
               title: "[kinetics.stressValues.impact]",
-              subtitle:
-                "# [in Stress Units] Individual stress impact (doubles per speed step)",
+              subtitle: "# [in Stress Units] Individual stress impact (doubles per speed step)",
               defaultOpen: false,
               entries: [
                 { key: "hydraulic_press", value: 16.0, status: "base" },
