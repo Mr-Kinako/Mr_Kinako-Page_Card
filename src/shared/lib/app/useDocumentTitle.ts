@@ -1,22 +1,19 @@
 // src/shared/lib/app/useDocumentTitle.ts
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { appData } from "@/shared/config/app";
 
 const BASE_TITLE = appData.appName;
 
 export const useDocumentTitle = (title: string) => {
-  const initialTitleRef = useRef(document.title);
-
   useEffect(() => {
+    const previousTitle = document.title;
     document.title = title;
-  }, [title]);
 
-  useEffect(() => {
     return () => {
-      // Возвращаем заголовок ТОЛЬКО если новый компонент его еще не переопределил
+      // Возвращаем заголовок только если следующий экран ещё не поставил свой
       if (document.title === title) {
-        document.title = initialTitleRef.current || BASE_TITLE;
+        document.title = previousTitle || BASE_TITLE;
       }
     };
   }, [title]);

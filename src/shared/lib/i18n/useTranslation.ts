@@ -1,6 +1,7 @@
 // src/shared/lib/i18n/useTranslation.tsx
 
-import { useI18n } from "./I18nProvider";
+import type { TranslationSchema } from "./types";
+import { useI18n } from "./context";
 
 type NestedKeyOf<T, K extends keyof T = keyof T> = K extends string
   ? T[K] extends Record<string, unknown>
@@ -8,7 +9,7 @@ type NestedKeyOf<T, K extends keyof T = keyof T> = K extends string
     : K
   : never;
 
-type TranslationKey = NestedKeyOf<import("./types").TranslationSchema>;
+type TranslationKey = NestedKeyOf<TranslationSchema>;
 
 export function useTranslation() {
   const { t, locale, setLocale } = useI18n();

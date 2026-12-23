@@ -1,6 +1,7 @@
 // src/shared/lib/theme/applyTheme.ts
 
-import { THEME_STORAGE_KEY, DEFAULT_THEME, Theme, isTheme } from "@/shared/config/theme";
+import type { Theme } from "@/shared/config/theme";
+import { THEME_STORAGE_KEY, DEFAULT_THEME, isTheme } from "@/shared/config/theme";
 import { storage } from "@/shared/lib/storage";
 
 export function getStoredTheme(): Theme {
