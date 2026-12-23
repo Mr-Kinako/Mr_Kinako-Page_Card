@@ -15,6 +15,10 @@
     {
       "source": "/kinland/(.*)",
       "destination": "/kinland/index.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ]
 }

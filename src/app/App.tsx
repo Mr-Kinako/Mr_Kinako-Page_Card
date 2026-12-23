@@ -19,6 +19,7 @@ import {
 import { KinlandAuthProvider } from "@/pages/DiscordServers/Kinland";
 import { TempFreeze } from "@/pages/TempFreeze";
 import { isMedia, isFoxyBoard, isKinland } from "./tumblers";
+import { MCConfigsPage } from "@/pages/mc-configs-page";
 
 import styles from "./App.module.scss";
 
@@ -64,6 +65,8 @@ export function Application() {
               )}
               {isMedia && <Route path="media" element={<Media isTrue={isMedia} />} />}
             </Route>
+
+            <Route path="mc-configs" element={<MCConfigsPage />} />
           </Route>
 
           <Route path="*" element={<Navigate to="/" />} />
