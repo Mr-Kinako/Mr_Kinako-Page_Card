@@ -37,7 +37,9 @@ export const MCConfigsPage = () => {
 
   const activeFileKey = activeFile?.id ?? "";
   const [prevFileKey, setPrevFileKey] = useState(activeFileKey);
-  const [openMap, setOpenMap] = useState<Record<string, boolean>>(() => buildInitialBlockOpenMap(blocks));
+  const [openMap, setOpenMap] = useState<Record<string, boolean>>(() =>
+    buildInitialBlockOpenMap(blocks),
+  );
 
   if (activeFileKey !== prevFileKey) {
     setPrevFileKey(activeFileKey);
@@ -45,7 +47,6 @@ export const MCConfigsPage = () => {
   }
 
   const [ageFilter, setAgeFilter] = useState<ChangeAgeTypes>("all");
-
 
   const allBlockIds = useMemo(() => collectAllBlockIds(blocks), [blocks]);
   const statusCounts = useMemo(() => countEntriesByStatus(blocks), [blocks]);
