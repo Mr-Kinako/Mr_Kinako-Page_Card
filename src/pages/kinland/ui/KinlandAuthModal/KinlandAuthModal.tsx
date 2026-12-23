@@ -2,7 +2,7 @@
 
 import React from "react";
 import { openDiscordLogin } from "../../api/discordAuth";
-import { useKinlandAuth } from "../../KinlandAuthContext";
+import { useKinlandAuth } from "../../useKinlandAuth";
 import { KINLAND_ASSETS } from "../assets";
 import styles from "./KinlandAuthModal.module.scss";
 

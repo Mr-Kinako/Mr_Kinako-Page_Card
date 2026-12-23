@@ -3,7 +3,6 @@
 import { BrowserRouter, Routes, Route, Navigate, Outlet } from "react-router";
 
 // import { Home } from "@/pages/Home";
-import { Media } from "@/pages/media";
 import { FoxyBoard } from "@/pages/foxy-board";
 import {
   Kinland,
@@ -18,7 +17,7 @@ import {
 
 import { KinlandAuthProvider } from "@/pages/kinland";
 import { TempFreeze } from "@/pages/temp-freeze";
-import { isMedia, isFoxyBoard, isKinland } from "./tumblers";
+import { isFoxyBoard, isKinland, isMCConfigsPage } from "./tumblers";
 import { MCConfigsPage } from "@/pages/mc-configs-page";
 
 import styles from "./App.module.scss";
@@ -63,10 +62,8 @@ export function Application() {
               {isFoxyBoard && (
                 <Route path="foxyboard" element={<FoxyBoard isTrue={isFoxyBoard} />} />
               )}
-              {isMedia && <Route path="media" element={<Media isTrue={isMedia} />} />}
+              {isMCConfigsPage && <Route path="mc-configs" element={<MCConfigsPage isTrue={isMCConfigsPage} />} />}
             </Route>
-
-            <Route path="mc-configs" element={<MCConfigsPage />} />
           </Route>
 
           <Route path="*" element={<Navigate to="/" />} />

@@ -14,7 +14,7 @@ import { AgeFilterBar } from "./ui/AgeFilterBar";
 import { ConfigBlockCard } from "./ui/ConfigBlockCard";
 import styles from "./MCConfigsPage.module.scss";
 
-export const MCConfigsPage = () => {
+export const MCConfigsPage = ({ isTrue }: { isTrue: boolean }) => {
   const [highContrast, setHighContrast] = useState(false);
   const [category, setCategory] = useState<ConfigCategory>("server");
   const [onlyModified, setOnlyModified] = useState(false);
@@ -91,6 +91,10 @@ export const MCConfigsPage = () => {
         </div>
       </main>
     );
+  }
+
+  if (!isTrue) {
+    return null;
   }
 
   return (

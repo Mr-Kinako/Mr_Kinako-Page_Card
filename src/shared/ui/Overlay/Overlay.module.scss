@@ -1,6 +1,6 @@
 // src/shared/ui/Overlay/Overlay.module.scss
 
-@use "@/styles/_mixins.scss" as mix;
+@use "@/shared/styles/_mixins.scss" as mix;
 
 .overlay {
   @include mix.glass-panel;

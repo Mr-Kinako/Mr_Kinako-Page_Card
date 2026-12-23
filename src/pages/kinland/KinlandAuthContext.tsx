@@ -2,7 +2,7 @@
 
 import React, { useState, useCallback, useEffect } from "react";
 import { useNavigate } from "react-router";
-import { kinlandApi } from "./api/kinlandApi";
+import { kinlandApi } from "./api";
 import type { DiscordUser } from "./api/types";
 import { KinlandAuthContext } from "./useKinlandAuth";
 

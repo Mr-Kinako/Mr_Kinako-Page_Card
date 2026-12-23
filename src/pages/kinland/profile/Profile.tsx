@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { useParams, useNavigate } from "react-router";
-import { useKinlandAuth } from "../KinlandAuthContext";
+import { useKinlandAuth } from "../useKinlandAuth";
 import { useDocumentTitle } from "@/shared/lib/app";
 
 export const Profile = () => {

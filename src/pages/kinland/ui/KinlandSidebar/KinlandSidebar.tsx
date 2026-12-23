@@ -3,7 +3,7 @@
 import React from "react";
 import { NavLink, useNavigate } from "react-router";
 import { GiSplitCross } from "react-icons/gi";
-import { useKinlandAuth } from "../../KinlandAuthContext";
+import { useKinlandAuth } from "../../useKinlandAuth";
 import styles from "./KinlandSidebar.module.scss";
 
 interface KinlandSidebarProps {
