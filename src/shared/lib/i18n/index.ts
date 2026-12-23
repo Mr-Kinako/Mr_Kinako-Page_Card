@@ -10,5 +10,5 @@ export const translations: Record<Locale, TranslationSchema> = {
 };
 
 export { type Locale, type TranslationSchema };
-export { I18nProvider } from "./I18nProvider";
+export { I18nContext, useI18n } from "./context";
 export { useTranslation } from "./useTranslation";
