@@ -58,14 +58,15 @@ export default tseslint.config(
       "object-shorthand": "warn",
       "no-console": ["warn", { allow: ["warn", "error"] }],
     },
-    "overrides": [
-      {
-        "files": ["scripts/**/*.ts"],
-        "rules": {
-          "no-console": "off",
-        },
-      },
-    ],
+  },
+  {
+    files: ["scripts/**/*.ts"],
+    languageOptions: {
+      globals: globals.node,
+    },
+    rules: {
+      "no-console": "off",
+    },
   },
   prettier,
 );
