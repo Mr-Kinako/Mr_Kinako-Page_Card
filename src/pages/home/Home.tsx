@@ -1,0 +1,46 @@
+// src/pages/Home/Home.tsx
+
+import { AboutMe } from "@/pages/Home/ui/about-me";
+import { useState } from "react";
+import { Footer } from "@/widgets/footer";
+import { useTranslation } from "@/shared/lib/i18n";
+import styles from "./Home.module.scss";
+
+export const Home = () => {
+  const [isActiveAboutMe, setIsActiveAboutMe] = useState(false);
+  const [isAnimating, setIsAnimating] = useState(false);
+  const { t } = useTranslation();
+
+  function toggleAboutMe() {
+    if (isAnimating) return;
+
+    setIsAnimating(true);
+    setIsActiveAboutMe((prev) => !prev);
+
+    setTimeout(() => {
+      setIsAnimating(false);
+    }, 420);
+  }
+
+  return (
+    <>
+      <div className={styles.home}>
+        <section className={styles.heroSection}>
+          <h1 className={styles.title}>Mr_Kinako</h1>
+
+          <p className={styles.subtitle}>{t("home.welcome")}</p>
+        </section>
+
+        <div className={styles.openAboutMe}>
+          <button onClick={toggleAboutMe} disabled={isAnimating}>
+            {t("home.aboutMeButton")}
+          </button>
+        </div>
+
+        <AboutMe isOpen={isActiveAboutMe} />
+      </div>
+
+      <Footer />
+    </>
+  );
+};
