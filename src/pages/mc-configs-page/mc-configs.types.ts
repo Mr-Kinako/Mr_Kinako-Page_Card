@@ -1,6 +1,6 @@
 // src/pages/mc-configs-page/mc-configs.types.ts
 
-import { ChangeStatusKey } from "./lib/changeStatus";
+import type { ChangeStatusKey } from "./lib/changeStatus";
 
 export type ConfigCategory = "server" | "mods";
 export type ChangeAgeTypes = "all" | "fresh" | "actual" | "aged" | "base";

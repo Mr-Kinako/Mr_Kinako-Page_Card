@@ -1,6 +1,6 @@
 // src/pages/mc-configs-page/ui/AgeFilterBar.tsx
 
-import { AgeFilterBarProps, ChangeAgeTypes } from "../mc-configs.types";
+import type { AgeFilterBarProps, ChangeAgeTypes } from "../mc-configs.types";
 import styles from "../MCConfigsPage.module.scss";
 
 const AGE_FILTER_OPTIONS: Array<{ id: ChangeAgeTypes; label: string }> = [

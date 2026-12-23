@@ -33,7 +33,7 @@ export const MCConfigsPage = () => {
     [categoryFiles, selectedFileId],
   );
 
-  const blocks = activeFile?.blocks ?? [];
+  const blocks = useMemo(() => activeFile?.blocks ?? [], [activeFile]);
 
   const [ageFilter, setAgeFilter] = useState<ChangeAgeTypes>("all");
   const [openMap, setOpenMap] = useState<Record<string, boolean>>(() =>

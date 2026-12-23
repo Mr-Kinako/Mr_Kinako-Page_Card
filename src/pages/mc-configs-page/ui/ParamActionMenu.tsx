@@ -19,7 +19,7 @@ const copyText = async (text: string): Promise<boolean> => {
       await navigator.clipboard.writeText(text);
       return true;
     }
-  } catch (error) {
+  } catch (_error) {
     // fallback is below
   }
 
@@ -38,7 +38,7 @@ const copyText = async (text: string): Promise<boolean> => {
     document.body.removeChild(textarea);
 
     return ok;
-  } catch (error) {
+  } catch (_error) {
     return false;
   }
 };
